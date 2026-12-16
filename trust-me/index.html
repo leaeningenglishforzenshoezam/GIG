@@ -175,8 +175,7 @@ dialog:has(.lesson){width:min(700px,96vw);padding:0;overflow:hidden}
 .lanes3 .crew{grid-area:2/1/3/-1;min-width:0;width:15vw;margin:0}
 .lanes3 .points{grid-area:1/2;justify-self:end}
 .lanes3 footer{display:flex;grid-row:3;grid-column:1/-1;justify-content:center;min-height:44px}
-.lanes3 footer .goalFaces{position:absolute;right:.8vw;top:50%;transform:translateY(-50%)}
-.lanes3 .goalFaces{grid-area:2/2;justify-self:end;font-size:1.25vw}
+.lanes3 .goalFaces{grid-area:2/1/3/-1;justify-self:end;font-size:1.25vw}
 .lanes3 .goalFaces svg{width:2.1vw}
 .lanes3 .points .explain{font-size:clamp(11px,1.35vw,18px)}
 .lanes3 .row button{min-height:44px}
@@ -442,8 +441,9 @@ function goalFaces(count){
  }).join('')
  return '<strong class="goalFaces" role="img" aria-label="'+count+' of 3 astronauts rescued">GOAL '+helmets+'</strong>'
 }
-function panel(i){let p=g.p[i],turn=!g.end&&g.t===i
-return '<article id="pilot'+i+'" style="--c:'+colors[i]+'" class="'+(turn?'active':'')+'"><header><b>PLAYER '+players[i]+'</b>'+crew(i)+points(i)+'</header><footer>'+goalFaces(p.goal)+action(i)+'</footer></article>'}
+function panel(i){
+ const p=g.p[i],turn=!g.end&&g.t===i,compact=size()===5&&i>=upper()
+return '<article id="pilot'+i+'" style="--c:'+colors[i]+'" class="'+(turn?'active':'')+'"><header><b>PLAYER '+players[i]+'</b>'+crew(i)+points(i)+'</header>'+(compact?goalFaces(p.goal):'')+'<footer>'+(compact?'':goalFaces(p.goal))+action(i)+'</footer></article>'}
 const talk=[
  ['振る・宣言する',[
  ['Whose turn is it?','誰の番？','みんな'],
