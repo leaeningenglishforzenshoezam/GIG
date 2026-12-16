@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GIG｜Games Inspire Growth｜英語学習ゲーム</title>
-<meta name="description" content="全商英検のGOIMON、英語で駆け引きを楽しむTRUST ME!、仲間のヒントでお題を当てるWORD RUSH。授業でも自習でも使える英語ゲーム集。">
+<meta name="description" content="全商英検のGOIMON、英語で駆け引きを楽しむTRUST ME!、仲間のヒントでお題を当てるWORD RUSH、暗号で金庫を開けるVAULT。授業でも自習でも使える英語ゲーム集。">
 <style>
 *{box-sizing:border-box}
 :root{--green:#245c46;--orange:#f16125;--ink:#102620}
@@ -65,6 +65,13 @@ dialog button{background:var(--green);color:white;border-radius:22px;padding:8px
 }
 @media(min-width:741px) and (max-width:950px){.info{align-items:flex-start;flex-direction:column;gap:10px}.play{align-self:stretch;text-align:center}.copy p{font-size:14px}h2{font-size:22px}}
 @media(max-width:365px){.info{font-size:12px;gap:4px}.play{padding:8px 12px}}
+.vault{background:radial-gradient(#a4ffdc20 1px,transparent 1.5px) 0 0/16px 16px,linear-gradient(135deg,#112827,#216054)}
+.vault b{margin-left:5%;font:1000 clamp(30px,5.2vw,64px)/1 Arial;letter-spacing:-.075em;color:#fff9e5;text-shadow:0 4px #153532}
+.vault img{width:39%;position:absolute;right:3%;transform:rotate(15deg)}
+.vault:after{background:#ffac62;border:0}
+.grid>a:nth-child(4) .play{background:var(--orange);color:#191c17}
+@media(min-width:741px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cover{height:clamp(160px,20vw,232px)}.info{flex-direction:row;align-items:center}.play{align-self:center}}
+@media(max-width:740px){.vault b{font-size:11vw}}
 </style>
 <header><div class="word">G<i>I</i>G</div><button onclick="document.querySelector('dialog').showModal()">先生向けガイド　↗</button></header>
 <main>
@@ -90,8 +97,12 @@ dialog button{background:var(--green);color:white;border-radius:22px;padding:8px
 </svg></div>
 <div class="copy"><h2>WORD RUSH</h2><p>答えを知らないのは、君だけ。仲間の英語を聞いて、180秒でいくつ当てられる？</p>
 <div class="info">2〜6人　／　端末1台<span class="play">PLAY　→</span></div></div></a>
+<a href="./vault/index.html">
+<div class="cover vault" aria-hidden="true"><b>VAULT</b><img src="vault/dial.svg" alt=""></div>
+<div class="copy"><h2>VAULT</h2><p>司令官の暗号は英単語と数字。英語で相談して、相手より先に自分の色の金庫を全部開けよう。</p>
+<div class="info">4〜8人　／　端末1〜2台<span class="play">PLAY　→</span></div></div></a>
 </section>
 </main>
 <footer>GIG　/　English × Gamification</footer>
-<dialog><h2>授業での使い方</h2><p><b>GOIMON　個人練習</b><br>生徒が各自の端末で級を選びます。授業の冒頭なら、全員で同じ範囲の単語クイズに取り組めます。</p><p><b>TRUST ME!　英語でのやり取り</b><br>3〜5人で向かい合い、2台で同じゲームを開きます。中央の端末で「A ゲーム盤」を開き、人数を選びます。手渡す端末では「B ダイス」を選びます。</p><p>初回は遊び方の練習後に制限時間を選べます。質問の英語は長押しで日本語訳を確認できます。</p><p><b>WORD RUSH　英語でお題当て</b><br>2〜6人で1台を使います。全商英検1級・2級の厳選名詞と簿記・会計用語から選べます。回答者は画面を仲間に向け、仲間は英語でお題を説明します。初回は練習3問から始められます。</p><form method="dialog"><button>閉じる</button></form></dialog>
+<dialog><h2>授業での使い方</h2><p><b>GOIMON　個人練習</b><br>生徒が各自の端末で級を選びます。授業の冒頭なら、全員で同じ範囲の単語クイズに取り組めます。</p><p><b>TRUST ME!　英語でのやり取り</b><br>3〜5人で向かい合い、2台で同じゲームを開きます。中央の端末で「A ゲーム盤」を開き、人数を選びます。手渡す端末では「B ダイス」を選びます。</p><p>初回は遊び方の練習後に制限時間を選べます。質問の英語は長押しで日本語訳を確認できます。</p><p><b>WORD RUSH　英語でお題当て</b><br>2〜6人で1台を使います。全商英検1級・2級の厳選名詞と簿記・会計用語から選べます。回答者は画面を仲間に向け、仲間は英語でお題を説明します。初回は練習3問から始められます。</p><p><b>VAULT　英語で連想・推理</b><br>2チームに分かれ、司令官を各1人決めます。全員で見る端末で「A」、司令官用の端末で「B」を選び、同じコードを使います。1台なら地図を見せる間は解読者が目を閉じます。</p><form method="dialog"><button>閉じる</button></form></dialog>
 </html>

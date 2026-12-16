@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAULT ｜ GIG</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fffbe9;background:radial-gradient(#c7fff412 1px,transparent 1.5px) 0 0/20px 20px,#0c2626;font:650 clamp(14px,1.8vmin,19px)/1.55 system-ui,sans-serif}
+main,header{max-width:1320px;margin:auto;width:96%}header,.row,.scores{display:flex;align-items:center;gap:10px;justify-content:space-between}header{padding:10px 0}button,a,input,select{font:inherit;color:inherit;touch-action:manipulation}button,select,input{background:#214441;border:1px solid #52746c;border-radius:12px;padding:.65em 1em;font-weight:800;min-height:46px;cursor:pointer}button:active{transform:scale(.97)}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #ffbb72}button small,small{display:block;font-size:.82em;font-weight:600}button.gold,.chosen{background:#ffb365;color:#192d28;border-color:#ffda9f}button.mint{background:#96edba;color:#12352d;border-color:#c4ffd4}
+.gig{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font:1000 clamp(27px,5.6vmin,44px)/.95 Arial,sans-serif;letter-spacing:-.09em;color:#245c46;background:#fffef9;border-radius:10px;padding:.12em .33em .12em .25em}.gig i{font-style:normal;color:#f16125}
+header strong,.tag{font:bold .88em/1.5 monospace;letter-spacing:.15em;color:#90debc}
+.home{min-height:78dvh;display:grid;place-content:center;gap:2em;width:min(940px,94%);margin:auto}
+.banner{display:flex;align-items:center;justify-content:space-around;gap:3vw}
+h1{font:1000 clamp(55px,12vw,154px)/1 Arial;letter-spacing:-.08em;margin:.05em 0 .15em;text-shadow:0 5px #40635b}
+.banner img{width:33%;max-width:265px;transform:rotate(15deg)}
+h2,h3,p{margin:.55em 0}h2{line-height:1.35;font-size:1.6em}
+.actions,.two,.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:.8em 0}.actions button{padding:1.1em .5em;font-size:1.22em}.actions small{font-size:.68em}
+.panel,dialog{background:#143633;border:1px solid #54766b;border-radius:22px;padding:clamp(16px,3vmin,34px);color:inherit;width:min(94%,620px);margin:3vh auto}
+dialog{margin:auto;max-height:92dvh}dialog::backdrop{background:#031313da;backdrop-filter:blur(4px)}
+.row>*{flex:1}.row{gap:6px}.row button{padding:.65em .3em}.wide{width:100%;margin-top:.6em}.note{padding:.8em;background:#0b2929;border-radius:10px;color:#acebcb;margin:.7em 0}.code{font:bold clamp(26px,6vw,50px)/1.4 monospace;letter-spacing:.05em;color:#ffbc75;text-align:center}input{width:100%;text-align:center;letter-spacing:.12em;font-size:1.5em}select{display:block;width:100%;margin:.6em 0}
+.scores>div{flex:1;padding:.5em .8em;border-radius:12px;border:2px solid transparent;text-align:center}.scores .now{border-color:white;box-shadow:0 0 0 2px #8edacc}.scores strong{font-size:1.14em}.scores time{font:900 1.15em monospace}.scores button{padding:.3em .55em;min-height:38px;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(4px,1vmin,11px);margin:1.5vmin 0}
+.cell{position:relative;display:grid;align-content:center;justify-items:center;line-height:1.16;overflow-wrap:anywhere;min-height:max(62px,calc((100dvh - 310px)/var(--n)));background:linear-gradient(#fffdf1,#e4e5d8);color:#112d2a;box-shadow:0 3px #738a80;border:0;padding:6px 3px;font-size:clamp(13px,1.85vw,27px)}
+.cell small{font:700 clamp(10px,1vw,15px) monospace;letter-spacing:.04em;opacity:.8;margin-bottom:3px}
+.cell span{font-size:.68em;line-height:1.25;margin-top:4px}
+.r0{background:#7ce0aa;color:#0b392b}.r1{background:#ffa263;color:#41230c}.r2{background:#738482;color:white}.r3{background:#ab344f;color:white}.marked{opacity:.49;text-decoration:line-through}
+.status{margin:10px auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}.status b{color:#ffcd90}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.toolbar button{flex:auto;padding:.5em .75em}.skills button{text-align:left}.skills b{color:#ffcc93}.skills small{margin-top:4px}
+.demo{padding:1.1em;text-align:center;border:1px dashed #86bda5;border-radius:14px;margin:1em auto;color:#ffcf93;font-size:1.1em}
+#err{color:#ffbe96}dialog h2{overflow-wrap:anywhere}footer{text-align:center;color:#afd5c9;margin:1em}
+@media(max-width:720px){.banner{flex-wrap:wrap-reverse;text-align:center}.banner img{width:40%}.banner h1{font-size:19vw}.home{gap:.65em}.actions{grid-template-columns:1fr}.scores>div{padding:.25em}.scores button{display:block;margin:4px auto}.grid{min-width:calc(var(--n)*99px)}.scroll{overflow:auto;padding-bottom:4px}.row{flex-wrap:wrap}.row button{min-width:64px}header strong{letter-spacing:0}.cell{font-size:15px}.scores{gap:5px}}
+</style>
+<header><a class="gig" href="../" aria-label="GIGに戻る">G<i>I</i>G</a><strong>VAULT　/　GIG</strong><button onclick="guide(0)">遊び方</button></header>
+<main id="app"></main><dialog id="pop"></dialog>
+<script src="../word-rush/grade1.js"></script><script src="../word-rush/grade2.js"></script><script src="core.js"></script><script src="ui.js"></script></html>
