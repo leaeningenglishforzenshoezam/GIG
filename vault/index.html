@@ -25,7 +25,26 @@ dialog{margin:auto;max-height:92dvh}dialog::backdrop{background:#031313da;backdr
 .demo{padding:1.1em;text-align:center;border:1px dashed #86bda5;border-radius:14px;margin:1em auto;color:#ffcf93;font-size:1.1em}
 #err{color:#ffbe96}dialog h2{overflow-wrap:anywhere}footer{text-align:center;color:#afd5c9;margin:1em}
 @media(max-width:720px){.banner{flex-wrap:wrap-reverse;text-align:center}.banner img{width:40%}.banner h1{font-size:19vw}.home{gap:.65em}.actions{grid-template-columns:1fr}.scores>div{padding:.25em}.scores button{display:block;margin:4px auto}.grid{min-width:calc(var(--n)*99px)}.scroll{overflow:auto;padding-bottom:4px}.row{flex-wrap:wrap}.row button{min-width:64px}header strong{letter-spacing:0}.cell{font-size:15px}.scores{gap:5px}}
+dialog:has(.lesson){padding:0;overflow:hidden}
+.lesson{display:flex;flex-direction:column;max-height:89dvh;padding:clamp(12px,2.4vmin,24px);gap:.55em}
+.lessonTop,.quick{display:flex;align-items:center;justify-content:space-between;color:#a0efc3}
+.lessonTop button,.quick button{min-height:42px;padding:.35em .75em;font-size:.9em}
+.quick{justify-content:center;gap:1em}.quick button{border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+.lessonBody{overflow:auto;min-height:0;overscroll-behavior:contain;padding:0 .2em .5em}
+.lessonBody h2{font-size:clamp(21px,3.15vmin,29px);text-wrap:balance}
+.lesson progress{width:100%;height:6px;accent-color:#ffb365;flex:none}
+.lesson .row,.lessonTop,.quick{flex:none}
+.sample{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin:.7em 0}
+.sample>*{text-align:center;font:900 1.22em Arial;padding:.62em .2em;border-radius:12px;border:0}
+.sample small{font:700 .65em system-ui;margin-top:.3em}
+.sample button:disabled{opacity:1}.sealed{background:#fffbe9;color:#142f2b}
+.utterance{font:bold 1.22em/1.3 Arial;text-align:center;color:#ffbd7b;padding:.35em}
+.ruleLine{display:grid;grid-template-columns:5.6em 1fr;gap:.8em;align-items:center;border-top:1px solid #41605b;padding:.65em 0}
+.ruleLine b{padding:.4em .1em;border-radius:8px;text-align:center}.ruleLine b:not([class^="r"]){color:#ffcb92;background:#0b2929}
+.lesson summary{cursor:pointer;color:#ffca92;padding:.6em 0}
+#practice p{color:#a0efc3}#practice button.wide{margin:0}
+@media(max-height:520px){.lesson{gap:.25em;padding:8px 14px}.lessonTop button,.quick button{min-height:34px}.lessonBody h2{margin:.2em 0}}
 </style>
 <header><a class="gig" href="../" aria-label="GIGに戻る">G<i>I</i>G</a><strong>VAULT　/　GIG</strong><button onclick="guide(0)">遊び方</button></header>
 <main id="app"></main><dialog id="pop"></dialog>
-<script src="../word-rush/grade1.js"></script><script src="../word-rush/grade2.js"></script><script src="core.js"></script><script src="ui.js"></script></html>
+<script src="../word-rush/grade1.js"></script><script src="../word-rush/grade2.js"></script><script src="core.js?v=2"></script><script src="ui.js?v=2"></script></html>

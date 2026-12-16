@@ -172,7 +172,7 @@ function revealCell(s,i){
  if(role!==s.turn&&s.left&&!s.used&&s.pt[s.turn]>=costs[role===2?'RETRY':'RECOVER']){
   s.pending=i;s.note=line;return
  }
- if(!s.left||role!==s.turn)return pass(s,line)
+ if(!s.left||role!==s.turn)return pass(s,line+(role===s.turn?' ・ 回数終了':role===2?' ・ 空':' ・ 相手が獲得')+' → 交代')
  s.note=line+' ・ 解錠成功！'
 }
 function useSkill(s,key,i){
