@@ -109,7 +109,7 @@ section:has(.clue) aside.on:nth-child(6) span{display:block;text-align:left;line
 .goal{margin-top:.7vmin;font-weight:850;color:#215942;word-break:keep-all}
 @media(max-height:480px){.lesson:has(.sample),.sample{gap:5px}.sample .line{padding:5px 12px}.lesson:has(.sample) h2{font-size:21px}.goal{margin-top:0}.sample .line strong{font-size:17px}}
 @media(max-width:480px){.sample .line{padding:14px 8px}.sample .line b{font-size:.85em}.introLine{font-size:.94em}.goal{font-size:.93em;word-break:normal}}
-</style><main id="app"></main><script src="grade1.js"></script><script src="grade2.js"></script><script src="accounting.js"></script><script src="ranges.js"></script><script src="topics.js"></script><script src="hints.js"></script><script>
+.categories button:last-child{grid-column:1/-1}.blocks small{font-size:.69em}.rangeTitle small{white-space:nowrap}</style><main id="app"></main><script src="grade1.js"></script><script src="grade2.js"></script><script src="accounting.js?nouns=1"></script><script src="topics.js?nouns=1"></script><script src="ranges.js?nouns=1"></script><script src="hints.js?nouns=1"></script><script>
 const data=`apple りんご 物 It grows on a tree and can be red or green.
 dog 犬 動物 This pet barks.
 school 学校 場所 Students go here to learn.`.split('\n').map(x=>{let [w,j,k,...h]=x.split(' ');return {w,j,k,h:h.join(' ')}})
@@ -132,7 +132,7 @@ function home(){
  inRound=false;
  clearTimeout(wait);cancelAnimationFrame(frame);active=false
  const members=names.length===n?names.map(safeName).join(' ・ '):'人数・名前を登録'
- view(`<small>CHAIN MODE　 /　 180 SEC</small><h1>WORD <i>RUSH</i></h1>
+ view(`<small>CHAIN MODE　 /　 名詞限定　 /　 180 SEC</small><h1>WORD <i>RUSH</i></h1>
  <button class="rangeLink" onclick="ranges()"><small>出題範囲</small><span>${summary()}</span><small>変更 ›</small></button>
  <button class="rangeLink" onclick="setup(null)"><small>${names.length?("参加者　"+n+"人"):"参加者"}</small><span class="memberList">${members}</span><small>変更 ›</small></button>
  <div><button class="guide" onclick="guide(0)">遊び方を見る →</button></div>`,btn('練習 3問','start(0)')+btn('本番スタート →','start(1)','go'))
@@ -182,8 +182,8 @@ const lessons=[
 ['画面を仲間に向けよう','回答者だけがお題を見ないようにします。','<span>仲間に見えるお題</span><strong>customer</strong><span>顧客・お客</span>'],
 ['英語で伝えよう','お題の単語と日本語は使わずに説明します。','<span>何と言えばいいか迷ったら、画面の英文を読もう。</span><strong>“This person buys things.”</strong>'],
 ['仲間がタップして交代','次に表示された名前の人に端末を渡します。','<span><b style="font-size:1em">CORRECT</b>　正解で交代</span><span><i>PASS</i>　2回続いたら交代</span><span>交代中は時計が止まります。</span>'],
-['ヒント1枚で −3秒','①から順にタップ。開いたヒントは残ります。','<span>① カテゴリー → ② 品詞 → ③ 関連語</span><strong>1:20 → 1:17</strong><span>④ 追加ヒント → ⑤ 最初の2文字 → ⑥ 英語の3択</span>'],
-['カテゴリーで答えを絞ろう','customer のヒントを読んでみよう。','<span>カテゴリー</span><strong>It’s a person.</strong><span>関連語　Shop, money, service.</span>'],
+['ヒント1枚で −3秒','①から順にタップ。開いたヒントは残ります。','<span>① カテゴリー → ② 場面 → ③ 関連語</span><strong>1:20 → 1:17</strong><span>④ 穴埋め → ⑤ 最初の2文字 → ⑥ 英語の3択</span>'],
+['カテゴリーで答えを絞ろう','customer のヒントを読んでみよう。','<span>カテゴリー</span><strong>It’s about people.</strong><span>関連語　Shop, money, service.</span>'],
 ['⑥で3択に挑戦','最初の2文字は全部同じ。3つとも読み上げよう。','<span>A · culture　 B · customer　 C · custom</span><strong>“Customer!”</strong>'],
 ['まずは3問、練習しよう！','正解したら、次の人が回答者です。','<span>本番はチームで180秒！</span><span>パスしたお題は最後に再挑戦できます。</span>']]
 function guide(k){

@@ -1,1483 +1,217 @@
-const topics={
- "pe": [
-  "a person",
-  "someone,people,individual,human"
- ],
- "pl": [
-  "a place",
-  "location,area,spot,visit"
- ],
- "th": [
-  "an object",
-  "thing,item,shape,material"
- ],
- "an": [
-  "an animal",
-  "nature,living,creature,wild"
- ],
- "mo": [
-  "money",
-  "pay,cash,bank,cost"
- ],
- "bu": [
-  "business",
-  "company,market,trade,deal"
- ],
- "sa": [
-  "shopping",
-  "buy,sell,store,price"
- ],
- "jo": [
-  "work",
-  "job,office,career,company"
- ],
- "ad": [
-  "advertising",
-  "brand,poster,sales,promote"
- ],
- "do": [
-  "documents",
-  "paper,write,form,sign"
- ],
- "sp": [
-  "communication",
-  "talk,words,message,speak"
- ],
- "la": [
-  "language",
-  "word,meaning,English,sentence"
- ],
- "in": [
-  "information",
-  "facts,details,news,data"
- ],
- "sc": [
-  "school",
-  "class,teacher,student,study"
- ],
- "kn": [
-  "learning",
-  "study,learn,understand,remember"
- ],
- "me": [
-  "the media",
-  "news,TV,radio,screen"
- ],
- "ar": [
-  "arts and entertainment",
-  "show,music,stage,art"
- ],
- "fo": [
-  "food",
-  "eat,kitchen,cook,taste"
- ],
- "bo": [
-  "the body",
-  "head,body,skin,face"
- ],
- "he": [
-  "health",
-  "doctor,care,hospital,sick"
- ],
- "fe": [
-  "feelings",
-  "heart,feel,mood,emotion"
- ],
- "ch": [
-  "personality",
-  "person,character,attitude,behavior"
- ],
- "be": [
-  "behavior",
-  "act,manner,habit,person"
- ],
- "re": [
-  "relationships",
-  "people,together,friend,help"
- ],
- "fa": [
-  "family",
-  "home,parents,children,relative"
- ],
- "lo": [
-  "a stage of life",
-  "age,young,old,grow"
- ],
- "li": [
-  "everyday life",
-  "day,home,routine,time"
- ],
- "cl": [
-  "clothes",
-  "wear,fashion,shirt,dress"
- ],
- "ho": [
-  "the home",
-  "house,room,furniture,inside"
- ],
- "tr": [
-  "travel",
-  "trip,journey,ticket,visit"
- ],
- "ro": [
-  "transportation",
-  "road,car,bus,ride"
- ],
- "se": [
-  "the sea",
-  "water,coast,boat,ocean"
- ],
- "de": [
-  "shipping",
-  "package,send,address,post"
- ],
- "po": [
-  "politics",
-  "country,government,leader,vote"
- ],
- "so": [
-  "society",
-  "people,community,group,social"
- ],
- "cu": [
-  "culture",
-  "history,custom,tradition,people"
- ],
- "rl": [
-  "religion",
-  "faith,belief,prayer,spirit"
- ],
- "ru": [
-  "rules",
-  "allow,follow,control,order"
- ],
- "le": [
-  "law",
-  "court,legal,judge,rights"
- ],
- "cr": [
-  "crime",
-  "police,law,steal,prison"
- ],
- "da": [
-  "danger",
-  "risk,warning,safety,harm"
- ],
- "wa": [
-  "conflict",
-  "fight,side,against,defend"
- ],
- "ga": [
-  "competition",
-  "win,game,team,score"
- ],
- "we": [
-  "weather",
-  "sky,air,temperature,wind"
- ],
- "na": [
-  "nature",
-  "earth,outside,land,environment"
- ],
- "gr": [
-  "plants",
-  "grow,leaf,flower,soil"
- ],
- "ag": [
-  "farming",
-  "field,grow,farm,food"
- ],
- "ge": [
-  "geography",
-  "map,world,country,land"
- ],
- "un": [
-  "space",
-  "star,sky,Earth,planet"
- ],
- "si": [
-  "science",
-  "experiment,test,study,lab"
- ],
- "te": [
-  "technology",
-  "machine,power,device,tool"
- ],
- "to": [
-  "a tool",
-  "use,hand,work,equipment"
- ],
- "ma": [
-  "materials",
-  "make,solid,wood,metal"
- ],
- "nu": [
-  "numbers",
-  "count,math,total,amount"
- ],
- "si2": [
-  "size and measurement",
-  "measure,big,small,amount"
- ],
- "sh": [
-  "shape",
-  "line,round,form,edge"
- ],
- "ti": [
-  "time",
-  "clock,when,day,hour"
- ],
- "fr": [
-  "frequency",
-  "often,sometimes,always,again"
- ],
- "or": [
-  "order and position",
-  "first,last,place,position"
- ],
- "di": [
-  "direction",
-  "way,left,right,move"
- ],
- "mv": [
-  "movement",
-  "move,go,body,step"
- ],
- "ac": [
-  "an action",
-  "do,act,move,something"
- ],
- "mi": [
-  "thinking",
-  "mind,idea,thought,brain"
- ],
- "dc": [
-  "making choices",
-  "choose,decide,option,plan"
- ],
- "op": [
-  "opinions",
-  "believe,think,view,idea"
- ],
- "at": [
-  "attention",
-  "notice,look,focus,watch"
- ],
- "vi": [
-  "seeing things",
-  "eye,look,see,watch"
- ],
- "so2": [
-  "sound",
-  "ear,listen,hear,noise"
- ],
- "cn": [
-  "change",
-  "become,different,new,turn"
- ],
- "up": [
-  "growth",
-  "more,bigger,increase,rise"
- ],
- "dn": [
-  "a decrease",
-  "less,smaller,lower,reduce"
- ],
- "qu": [
-  "quality",
-  "good,bad,better,standard"
- ],
- "co": [
-  "comparison",
-  "same,different,like,than"
- ],
- "ds": [
-  "describing something",
-  "quality,feature,word,describe"
- ],
- "go": [
-  "goals",
-  "try,plan,aim,success"
- ],
- "pr": [
-  "problems",
-  "trouble,hard,solve,help"
- ],
- "ef": [
-  "cause and effect",
-  "reason,result,change,because"
- ],
- "pa": [
-  "parts of a whole",
-  "piece,part,group,whole"
- ],
- "lg": [
-  "linking ideas",
-  "sentence,connect,phrase,meaning"
- ],
- "pl2": [
-  "plans",
-  "future,schedule,prepare,date"
- ],
- "sk": [
-  "skills",
-  "ability,practice,learn,can"
- ],
- "ev": [
-  "events",
-  "happen,time,occasion,day"
- ],
- "pc": [
-  "possibility",
-  "maybe,might,chance,possible"
- ],
- "tr2": [
-  "truth",
-  "real,true,fact,proof"
- ],
- "en": [
-  "effort",
-  "try,hard,work,goal"
- ],
- "su": [
-  "helping someone",
-  "care,help,support,give"
- ],
- "va": [
-  "value",
-  "important,worth,good,need"
- ],
- "mk": [
-  "making things",
-  "make,create,build,produce"
- ],
- "sl": [
-  "sleep",
-  "bed,night,morning,rest"
- ],
- "fi": [
-  "fire",
-  "hot,burn,heat,light"
- ],
- "ps": [
-  "a person at work",
-  "job,person,work,role"
- ],
- "fu": [
-  "an idea or belief",
-  "mind,think,believe,idea"
- ],
- "amount": [
-  "amount",
-  "much,many,number,total"
- ],
- "order": [
-  "organization",
-  "arrange,plan,group,order"
- ],
- "ex": [
-  "an experience",
-  "life,event,happen,feel"
- ],
- "try": [
-  "finding something",
-  "look,search,find,discover"
- ]
-}
-const topicKey={
- "absence": "sc",
- "absolute": "ds",
- "account": "mo",
- "acid": "si",
- "activity": "ac",
- "advertisement": "ad",
- "addition": "nu",
- "adopt": "dc",
- "advance": "mv",
- "advantage": "va",
- "advertise": "ad",
- "affair": "ev",
- "affect": "ef",
- "afford": "mo",
- "agent": "ps",
- "agreement": "dc",
- "agriculture": "ag",
- "aid": "su",
- "alarm": "da",
- "ambitious": "ch",
- "amusement": "ar",
- "angle": "sh",
- "anyhow": "lg",
- "apologize": "sp",
- "apparent": "tr2",
- "applicant": "pe",
- "application": "do",
- "appoint": "jo",
- "appointment": "pl2",
- "appreciate": "fe",
- "approve": "dc",
- "argue": "sp",
- "argument": "sp",
- "arise": "ev",
- "arrest": "cr",
- "article": "me",
- "artificial": "mk",
- "ash": "fi",
- "association": "so",
- "astronaut": "ps",
- "attach": "ac",
- "attract": "at",
- "attractive": "ds",
- "audience": "pe",
- "author": "ps",
- "available": "pc",
- "background": "vi",
- "bar": "th",
- "bare": "cl",
- "behave": "be",
- "belief": "fu",
- "benefit": "va",
- "bind": "ac",
- "bitter": "fo",
- "blank": "ds",
- "bless": "rl",
- "boast": "be",
- "bold": "ch",
- "border": "ge",
- "bore": "fe",
- "bother": "fe",
- "brain": "bo",
- "brake": "ro",
- "bride": "pe",
- "brief": "ti",
- "broadcast": "me",
- "bud": "gr",
- "burst": "ac",
- "calculator": "to",
- "capacity": "sk",
- "career": "jo",
- "carriage": "ro",
- "cast": "mv",
- "catalog": "sa",
- "celebrate": "ev",
- "ceremony": "ev",
- "channel": "se",
- "chapter": "pa",
- "charge": "mo",
- "charm": "ds",
- "chase": "mv",
- "childhood": "lo",
- "circumstance": "ev",
- "civilization": "cu",
- "claim": "sp",
- "clothe": "cl",
- "collar": "cl",
- "combination": "pa",
- "combine": "ac",
- "command": "ru",
- "committee": "so",
- "commodity": "bu",
- "competition": "ga",
- "compose": "pa",
- "concentrate": "at",
- "concern": "fe",
- "conclude": "mi",
- "conclusion": "mi",
- "confidence": "fe",
- "confuse": "mi",
- "confusion": "mi",
- "congratulate": "sp",
- "congratulation": "sp",
- "connect": "te",
- "connection": "re",
- "consist": "pa",
- "constant": "ti",
- "consult": "sp",
- "consumer": "pe",
- "contact": "sp",
- "content": "in",
- "continent": "ge",
- "contrast": "co",
- "copper": "ma",
- "cord": "th",
- "cough": "he",
- "crash": "ro",
- "crawl": "mv",
- "crime": "cr",
- "cruel": "ch",
- "cultivate": "ag",
- "cultural": "cu",
- "cure": "he",
- "current": "ti",
- "curve": "sh",
- "dare": "en",
- "debt": "mo",
- "decision": "dc",
- "decorate": "ho",
- "decrease": "dn",
- "defeat": "ga",
- "defend": "wa",
- "delay": "ti",
- "delicate": "qu",
- "deny": "sp",
- "describe": "la",
- "description": "la",
- "detail": "in",
- "determine": "dc",
- "development": "up",
- "devil": "rl",
- "digest": "bo",
- "dine": "fo",
- "director": "ps",
- "discount": "sa",
- "display": "vi",
- "distinct": "co",
- "disturb": "be",
- "dive": "mv",
- "domestic": "ge",
- "drawer": "ho",
- "due": "ti",
- "dumb": "mi",
- "economic": "mo",
- "economical": "mo",
- "editor": "ps",
- "effective": "ef",
- "embarrass": "fe",
- "emergency": "da",
- "employee": "pe",
- "employer": "pe",
- "employment": "jo",
- "encourage": "su",
- "engage": "ac",
- "environment": "na",
- "envy": "fe",
- "essential": "va",
- "estimate": "nu",
- "evidence": "tr2",
- "evil": "fu",
- "exhibition": "ar",
- "existence": "fu",
- "expand": "up",
- "expense": "mo",
- "expert": "pe",
- "explore": "tr",
- "extend": "cn",
- "extension": "cn",
- "extent": "si2",
- "extra": "amount",
- "extreme": "ds",
- "eyesight": "vi",
- "failure": "go",
- "faith": "rl",
- "fancy": "mi",
- "fare": "ro",
- "fashionable": "cl",
- "fate": "fu",
- "fearful": "fe",
- "fierce": "ds",
- "figure": "nu",
- "flame": "fi",
- "flash": "vi",
- "flour": "fo",
- "fluent": "la",
- "fold": "ac",
- "forehead": "bo",
- "frank": "ch",
- "freezer": "ho",
- "frequent": "fr",
- "frost": "we",
- "fuel": "te",
- "funeral": "ev",
- "garbage": "na",
- "generation": "lo",
- "generous": "ch",
- "ghost": "rl",
- "glance": "vi",
- "globe": "ge",
- "goods": "sa",
- "grammar": "la",
- "grave": "pl",
- "grief": "fe",
- "guarantee": "bu",
- "guilty": "le",
- "halfway": "or",
- "handicap": "pr",
- "harmful": "da",
- "harmony": "ar",
- "hesitate": "dc",
- "hire": "jo",
- "holy": "rl",
- "honesty": "ch",
- "hook": "to",
- "horizon": "ge",
- "horn": "an",
- "human": "pe",
- "humid": "we",
- "humorous": "ch",
- "ideal": "va",
- "identify": "try",
- "imitate": "be",
- "imitation": "mk",
- "impress": "ef",
- "impression": "op",
- "improve": "cn",
- "improvement": "cn",
- "include": "pa",
- "income": "mo",
- "incredible": "ds",
- "independence": "so",
- "indicate": "sp",
- "individual": "pe",
- "inferior": "co",
- "inform": "sp",
- "initial": "or",
- "injure": "he",
- "injury": "he",
- "innocence": "le",
- "innocent": "le",
- "inquire": "sp",
- "inquiry": "sp",
- "insist": "sp",
- "inspect": "at",
- "instrument": "to",
- "insurance": "mo",
- "intention": "pl2",
- "investigate": "try",
- "investigation": "try",
- "investment": "mo",
- "invoice": "do",
- "involve": "re",
- "issue": "pr",
- "item": "sa",
- "jail": "pl",
- "journal": "do",
- "judgment": "dc",
- "justice": "le",
- "keen": "ds",
- "labor": "jo",
- "lawyer": "ps",
- "leak": "mv",
- "lean": "mv",
- "leather": "ma",
- "lecture": "sc",
- "librarian": "ps",
- "license": "do",
- "liquid": "si",
- "literature": "la",
- "local": "ge",
- "locate": "ge",
- "luxurious": "qu",
- "luxury": "va",
- "majority": "amount",
- "manufacture": "mk",
- "mass": "amount",
- "maximum": "amount",
- "mayor": "ps",
- "means": "ac",
- "medical": "he",
- "memorize": "kn",
- "mention": "sp",
- "merit": "va",
- "method": "ac",
- "minimum": "amount",
- "minority": "amount",
- "miracle": "ev",
- "miserable": "fe",
- "modest": "ch",
- "monthly": "fr",
- "moral": "be",
- "moreover": "lg",
- "motion": "mv",
- "mutual": "re",
- "mysterious": "ds",
- "mystery": "pr",
- "neat": "order",
- "negative": "op",
- "neglect": "be",
- "neighborhood": "pl",
- "nephew": "fa",
- "niece": "fa",
- "normal": "co",
- "nuclear": "si",
- "obedient": "ch",
- "observation": "at",
- "observe": "at",
- "occasional": "fr",
- "occupation": "jo",
- "occupy": "or",
- "occur": "ev",
- "omit": "ac",
- "opportunity": "pc",
- "oppose": "op",
- "oral": "la",
- "organization": "so",
- "organize": "order",
- "otherwise": "lg",
- "oxygen": "si",
- "parcel": "de",
- "passage": "pl",
- "paste": "th",
- "pause": "ti",
- "pavement": "ro",
- "payment": "mo",
- "performance": "ar",
- "permanent": "ti",
- "permission": "ru",
- "persuade": "sp",
- "philosophy": "fu",
- "pigeon": "an",
- "pile": "amount",
- "planet": "un",
- "poison": "da",
- "policy": "po",
- "political": "po",
- "politician": "ps",
- "politics": "po",
- "positive": "op",
- "possibility": "pc",
- "poverty": "mo",
- "praise": "sp",
- "pray": "rl",
- "preparation": "pl2",
- "pretend": "be",
- "principle": "fu",
- "process": "or",
- "profession": "jo",
- "professor": "ps",
- "profit": "mo",
- "project": "pl2",
- "pronounce": "la",
- "pronunciation": "la",
- "proposal": "sp",
- "provide": "su",
- "purchase": "sa",
- "qualification": "sk",
- "radar": "te",
- "rapid": "mv",
- "rate": "nu",
- "ray": "vi",
- "reasonable": "mi",
- "receiver": "te",
- "recipe": "fo",
- "recognition": "mi",
- "recommend": "sp",
- "recreation": "ar",
- "reduce": "dn",
- "refer": "sp",
- "reflect": "vi",
- "regret": "fe",
- "relationship": "re",
- "reliable": "ch",
- "relieve": "su",
- "religion": "rl",
- "religious": "rl",
- "rely": "re",
- "replace": "cn",
- "represent": "so",
- "representative": "ps",
- "research": "kn",
- "resemble": "co",
- "reservation": "pl2",
- "responsibility": "jo",
- "responsible": "be",
- "retire": "jo",
- "reward": "va",
- "rid": "ac",
- "ripe": "fo",
- "risk": "da",
- "rob": "cr",
- "robber": "pe",
- "role": "ar",
- "route": "tr",
- "rubber": "ma",
- "ruin": "ef",
- "sacrifice": "va",
- "sake": "lg",
- "satisfaction": "fe",
- "satisfactory": "qu",
- "scale": "si2",
- "scholar": "pe",
- "scholarship": "sc",
- "score": "ga",
- "scream": "so2",
- "seize": "ac",
- "seldom": "fr",
- "select": "dc",
- "sensible": "ch",
- "sensitive": "ch",
- "series": "or",
- "severe": "ds",
- "shade": "na",
- "shallow": "si2",
- "shame": "fe",
- "shortage": "amount",
- "sightseeing": "tr",
- "signature": "do",
- "silly": "ch",
- "similar": "co",
- "sincere": "ch",
- "situation": "ev",
- "skill": "sk",
- "skillful": "sk",
- "soil": "na",
- "solution": "pr",
- "sorrow": "fe",
- "source": "ef",
- "spite": "lg",
- "spoil": "ef",
- "staff": "jo",
- "stare": "vi",
- "starve": "he",
- "steady": "ds",
- "steep": "sh",
- "stock": "bu",
- "stormy": "we",
- "strain": "fe",
- "stretch": "mv",
- "struggle": "en",
- "stupid": "mi",
- "substitute": "cn",
- "suggestion": "sp",
- "suitable": "qu",
- "sum": "nu",
- "superior": "co",
- "surround": "or",
- "survive": "da",
- "suspect": "mi",
- "swallow": "bo",
- "symbol": "la",
- "sympathy": "fe",
- "tank": "wa",
- "task": "jo",
- "technical": "te",
- "technique": "sk",
- "technology": "te",
- "telescope": "to",
- "temple": "pl",
- "tend": "fr",
- "theory": "si",
- "thermometer": "to",
- "throughout": "ti",
- "thus": "lg",
- "tidy": "order",
- "transfer": "mv",
- "transportation": "ro",
- "treasure": "va",
- "tube": "th",
- "typical": "co",
- "ugly": "ds",
- "uneasy": "fe",
- "unfortunate": "ev",
- "universal": "ds",
- "universe": "un",
- "urge": "sp",
- "urgent": "ti",
- "variety": "co",
- "victory": "ga",
- "virus": "he",
- "vote": "po",
- "voyage": "se",
- "wage": "mo",
- "wander": "mv",
- "weave": "mk",
- "welfare": "so",
- "wheel": "ro",
- "wisdom": "mi",
- "worm": "an",
- "worthy": "va",
- "ability": "sk",
- "accent": "la",
- "accept": "dc",
- "according to": "lg",
- "ache": "he",
- "action": "ac",
- "active": "ch",
- "actor": "ps",
- "actress": "ps",
- "actual": "tr2",
- "admire": "fe",
- "admit": "sp",
- "adult": "pe",
- "adventure": "tr",
- "afterward": "ti",
- "aim": "go",
- "altogether": "amount",
- "amount": "amount",
- "ancient": "ti",
- "anger": "fe",
- "anxious": "fe",
- "appearance": "vi",
- "apply": "jo",
- "approach": "mv",
- "army": "wa",
- "arrange": "pl2",
- "arrangement": "pl2",
- "arrival": "tr",
- "ashamed": "fe",
- "aside": "di",
- "atomic": "si",
- "attempt": "en",
- "attention": "at",
- "attitude": "ch",
- "avenue": "ro",
- "average": "nu",
- "avoid": "da",
- "aware": "mi",
- "awful": "qu",
- "backward": "di",
- "baggage": "tr",
- "balance": "mv",
- "band": "ar",
- "bathe": "li",
- "battle": "wa",
- "bay": "se",
- "beast": "an",
- "bend": "sh",
- "besides": "lg",
- "bill": "mo",
- "bit": "amount",
- "blame": "sp",
- "blood": "bo",
- "bloom": "gr",
- "blossom": "gr",
- "blouse": "cl",
- "bomb": "da",
- "boring": "fe",
- "bowl": "fo",
- "breast": "bo",
- "breathe": "bo",
- "brick": "ma",
- "broad": "si2",
- "bury": "ac",
- "bush": "gr",
- "button": "th",
- "buyer": "pe",
- "cancel": "pl2",
- "cancer": "he",
- "careless": "ch",
- "casual": "cl",
- "cause": "ef",
- "chairman": "ps",
- "character": "ch",
- "charming": "ds",
- "chat": "sp",
- "cheer": "su",
- "choice": "dc",
- "citizen": "pe",
- "climate": "we",
- "collection": "pa",
- "comb": "th",
- "comfort": "fe",
- "commercial": "bu",
- "communicate": "sp",
- "communication": "sp",
- "compare": "co",
- "complain": "sp",
- "complete": "go",
- "composition": "la",
- "consider": "mi",
- "contain": "pa",
- "control": "order",
- "convenience": "li",
- "convenient": "li",
- "cooperate": "re",
- "cooperation": "re",
- "cottage": "pl",
- "courage": "ch",
- "create": "mk",
- "creature": "an",
- "credit": "mo",
- "crew": "jo",
- "crop": "ag",
- "curious": "ch",
- "customer": "pe",
- "dam": "th",
- "damage": "ef",
- "dash": "mv",
- "daytime": "ti",
- "deaf": "bo",
- "deal": "bu",
- "deck": "se",
- "declare": "sp",
- "degree": "si2",
- "delight": "fe",
- "deliver": "de",
- "delivery": "de",
- "demand": "sp",
- "democracy": "po",
- "democratic": "po",
- "depth": "si2",
- "desert": "ge",
- "desire": "fe",
- "dessert": "fo",
- "destroy": "ef",
- "develop": "up",
- "difference": "co",
- "difficulty": "pr",
- "direct": "di",
- "direction": "di",
- "dirt": "ho",
- "disagree": "op",
- "disappear": "cn",
- "disappoint": "fe",
- "disc": "te",
- "disco": "ar",
- "discovery": "try",
- "discussion": "sp",
- "disease": "he",
- "dislike": "fe",
- "district": "ge",
- "doubtful": "op",
- "dramatic": "ds",
- "drill": "sk",
- "drown": "da",
- "dull": "fe",
- "dust": "ho",
- "eager": "fe",
- "earnest": "ch",
- "economy": "mo",
- "educate": "sc",
- "education": "sc",
- "effect": "ef",
- "effort": "en",
- "electricity": "te",
- "electronic": "te",
- "employ": "jo",
- "enemy": "pe",
- "entire": "amount",
- "entrance": "pl",
- "envelope": "de",
- "error": "pr",
- "essay": "sc",
- "etiquette": "be",
- "event": "ev",
- "evident": "tr2",
- "exact": "qu",
- "examine": "at",
- "excellent": "qu",
- "exchange": "sa",
- "excitement": "fe",
- "exist": "fu",
- "exit": "pl",
- "experience": "ex",
- "experiment": "si",
- "export": "bu",
- "express": "sp",
- "expression": "la",
- "faithful": "ch",
- "familiar": "kn",
- "farther": "di",
- "fasten": "ac",
- "fault": "pr",
- "favor": "su",
- "feather": "an",
- "feed": "an",
- "female": "pe",
- "festival": "ev",
- "fireplace": "ho",
- "firm": "bu",
- "fit": "si2",
- "flat": "sh",
- "flight": "tr",
- "float": "mv",
- "flood": "na",
- "foggy": "we",
- "force": "si",
- "forecast": "we",
- "forever": "ti",
- "forgive": "re",
- "formal": "be",
- "former": "ti",
- "forth": "di",
- "fortunate": "ev",
- "fortune": "ev",
- "fountain": "th",
- "frame": "th",
- "freedom": "so",
- "freeze": "cn",
- "friendship": "re",
- "frighten": "fe",
- "further": "amount",
- "gain": "up",
- "general": "ds",
- "geography": "ge",
- "giant": "pe",
- "government": "po",
- "gradual": "cn",
- "graduate": "sc",
- "graduation": "sc",
- "grain": "ag",
- "grand": "ds",
- "grateful": "fe",
- "greet": "sp",
- "grocer": "ps",
- "growth": "up",
- "hammer": "to",
- "handle": "jo",
- "handy": "qu",
- "harbor": "pl",
- "harm": "da",
- "harvest": "ag",
- "hate": "fe",
- "heaven": "rl",
- "height": "si2",
- "helpful": "su",
- "historical": "cu",
- "honor": "va",
- "hopeful": "fe",
- "however": "lg",
- "humor": "ar",
- "image": "vi",
- "imagination": "mi",
- "immediate": "ti",
- "impatient": "fe",
- "import": "bu",
- "importance": "va",
- "increase": "up",
- "independent": "ch",
- "industrial": "bu",
- "industry": "bu",
- "influence": "ef",
- "informal": "be",
- "instance": "in",
- "instant": "ti",
- "instead": "lg",
- "instruct": "sp",
- "instruction": "in",
- "intelligent": "mi",
- "intend to": "pl2",
- "interior": "ho",
- "interview": "jo",
- "introduction": "sp",
- "inventor": "ps",
- "jealous": "fe",
- "jewel": "va",
- "journalist": "ps",
- "kneel": "mv",
- "knowledge": "kn",
- "label": "in",
- "lack": "amount",
- "lane": "ro",
- "latter": "or",
- "leisure": "li",
- "length": "si2",
- "level": "si2",
- "liberty": "so",
- "likely": "pc",
- "limit": "amount",
- "liter": "si2",
- "lively": "ds",
- "lock": "th",
- "loose": "ds",
- "lord": "pe",
- "loss": "mo",
- "magnet": "si",
- "maid": "ps",
- "male": "pe",
- "manage": "jo",
- "marriage": "fa",
- "material": "ma",
- "measure": "si2",
- "media": "me",
- "melt": "cn",
- "mental": "mi",
- "misunderstand": "mi",
- "moonlight": "un",
- "movement": "mv",
- "muddy": "na",
- "muscle": "bo",
- "mustache": "bo",
- "nationality": "ge",
- "native": "ge",
- "needle": "to",
- "nervous": "fe",
- "nonsense": "la",
- "note": "do",
- "notice": "in",
- "novel": "la",
- "object": "th",
- "occasion": "ev",
- "odd": "co",
- "officer": "ps",
- "official": "ru",
- "operate": "te",
- "operation": "te",
- "opinion": "op",
- "opposite": "co",
- "ordinary": "co",
- "origin": "ti",
- "original": "or",
- "outline": "in",
- "overcome": "en",
- "owe": "mo",
- "owner": "pe",
- "pack": "tr",
- "pain": "he",
- "palace": "pl",
- "pale": "vi",
- "pan": "fo",
- "particular": "ds",
- "path": "pl",
- "patience": "ch",
- "patient": "pe",
- "pattern": "sh",
- "peaceful": "so",
- "per": "nu",
- "perfect": "qu",
- "perform": "ar",
- "permit": "ru",
- "personal": "re",
- "photographer": "ps",
- "physical": "bo",
- "pillow": "ho",
- "plain": "ds",
- "pleasure": "fe",
- "polish": "ac",
- "pollution": "na",
- "population": "so",
- "postage": "de",
- "pour": "ac",
- "powder": "ma",
- "powerful": "ds",
- "practical": "va",
- "precious": "va",
- "prefer": "dc",
- "prepare": "pl2",
- "press": "ac",
- "pressure": "si",
- "prevent": "da",
- "principal": "ps",
- "prison": "pl",
- "private": "re",
- "produce": "mk",
- "product": "sa",
- "production": "mk",
- "professional": "jo",
- "progress": "up",
- "promise": "sp",
- "proper": "qu",
- "propose": "sp",
- "protect": "da",
- "protection": "da",
- "prove": "tr2",
- "proverb": "la",
- "public": "so",
- "publish": "me",
- "punctual": "ti",
- "punish": "ru",
- "pure": "qu",
- "purpose": "go",
- "quality": "qu",
- "quantity": "amount",
- "quarrel": "wa",
- "rare": "fr",
- "realize": "go",
- "receipt": "do",
- "recent": "ti",
- "recognize": "mi",
- "recover": "he",
- "refuse": "dc",
- "regard": "op",
- "relation": "re",
- "relative": "fa",
- "remain": "ti",
- "remark": "sp",
- "remarkable": "ds",
- "remind": "mi",
- "remove": "ac",
- "rent": "mo",
- "repair": "ac",
- "require": "ru",
- "reserve": "pl2",
- "respect": "fe",
- "result": "ef",
- "review": "kn",
- "rhythm": "ar",
- "root": "gr",
- "rough": "ds",
- "rub": "ac",
- "rude": "be",
- "safety": "da",
- "salary": "mo",
- "salesman": "ps",
- "satisfy": "fe",
- "save": "mo",
- "scarce": "amount",
- "schedule": "pl2",
- "scientific": "si",
- "scold": "sp",
- "screen": "te",
- "search": "try",
- "secretary": "ps",
- "section": "pa",
- "seed": "gr",
- "seek": "try",
- "selfish": "ch",
- "seller": "ps",
- "sense": "bo",
- "separate": "pa",
- "serious": "ds",
- "settle": "pr",
- "sew": "ac",
- "shake": "mv",
- "share": "re",
- "shell": "an",
- "shock": "fe",
- "shot": "so2",
- "sight": "vi",
- "silence": "so2",
- "slice": "fo",
- "slide": "mv",
- "slight": "amount",
- "slope": "ge",
- "smooth": "ds",
- "society": "so",
- "solve": "pr",
- "somewhere": "pl",
- "soul": "rl",
- "souvenir": "tr",
- "spare": "th",
- "specialist": "pe",
- "spirit": "fu",
- "splendid": "qu",
- "spread": "mv",
- "square": "sh",
- "standard": "qu",
- "statement": "sp",
- "statue": "ar",
- "steel": "ma",
- "sticky": "ds",
- "stiff": "ds",
- "stir": "fo",
- "stomach": "bo",
- "strength": "bo",
- "stress": "fe",
- "strict": "ru",
- "string": "th",
- "successful": "go",
- "suffer": "he",
- "suggest": "sp",
- "suit": "qu",
- "sunrise": "ti",
- "sunset": "ti",
- "supply": "bu",
- "support": "su",
- "surface": "sh",
- "sweat": "bo",
- "switch": "te",
- "system": "order",
- "tale": "la",
- "tax": "mo",
- "telegram": "sp",
- "temperature": "we",
- "term": "ti",
- "thankful": "fe",
- "therefore": "lg",
- "thief": "cr",
- "thread": "ma",
- "thunder": "we",
- "tight": "ds",
- "tip": "or",
- "tire": "bo",
- "title": "la",
- "toe": "bo",
- "ton": "si2",
- "tongue": "bo",
- "total": "nu",
- "tough": "pr",
- "tourist": "pe",
- "towel": "ho",
- "trade": "bu",
- "tradition": "cu",
- "traditional": "cu",
- "translate": "la",
- "treat": "be",
- "treatment": "he",
- "triangle": "sh",
- "trick": "be",
- "trousers": "cl",
- "trunk": "gr",
- "trust": "re",
- "unable": "sk",
- "union": "jo",
- "unite": "re",
- "unless": "lg",
- "unusual": "co",
- "upper": "or",
- "upset": "fe",
- "useless": "va",
- "vacuum": "si",
- "valuable": "va",
- "value": "va",
- "various": "co",
- "vitamin": "he",
- "waken": "sl",
- "warn": "da",
- "waste": "mo",
- "wealth": "mo",
- "wealthy": "mo",
- "wedding": "ev",
- "weekly": "fr",
- "weep": "fe",
- "weigh": "si2",
- "well-known": "so",
- "whatever": "lg",
- "wheat": "ag",
- "whenever": "ti",
- "wherever": "pl",
- "whichever": "dc",
- "whisper": "sp",
- "whoever": "pe",
- "width": "si2",
- "willing": "ch",
- "wire": "ma",
- "worth": "va",
- "wound": "he",
- "wrap": "ac",
- "youth": "lo",
- "give up": "en",
- "look for": "try",
- "pick up": "ac",
- "try on": "cl",
- "take out": "ac",
- "throw away": "ho",
- "get off": "ro",
- "stay up": "sl",
- "hang up": "sp",
- "turn on": "te",
- "get on": "ro",
- "get along with": "re",
- "get up": "sl",
- "hear from": "sp",
- "put away": "order",
- "put on": "cl",
- "use up": "amount",
- "wake up": "sl",
- "watch out": "da",
- "look after": "su",
- "take care of": "su",
- "find out": "try",
- "take off": "cl",
- "stand for": "la",
- "look up": "kn",
- "fall asleep": "sl",
- "catch a cold": "he",
- "get lost": "tr",
- "make a decision": "dc",
- "take part in": "ga",
- "apple": "fo",
- "dog": "an",
- "school": "pl"
-}
-Object.assign(topicKey,{belief:'mi',crime:'le',decrease:'cn',politics:'so',possibility:'mi',religion:'cu',technology:'si',transportation:'tr',action:'be',amount:'nu',attention:'mi',cause:'pr',communication:'la',direction:'ge',effect:'cn',effort:'go',experience:'li',geography:'sc',growth:'cn',media:'in',movement:'ac',object:'ma',quality:'co',society:'re',value:'mo',wherever:'ge',somewhere:'ge',kneel:'mv',generation:'so',female:'bo',male:'bo',human:'so',worthy:'va',opportunity:'pc',agent:'pe',tank:'wa',disco:'pl',increase:'cn',discount:'sa',willing:'ch',employer:'pe',crew:'jo',competition:'ga',commercial:'me',fare:'mo'})
-topics.ga[0]='games and rivals'
-const details={
-apple:'fruit, red, pie',dog:'pet, bark, tail',school:'class, teacher, homework',
-opportunity:'chance, time, success',prevent:'stop, avoid, danger',persuade:'talk, convince, change',available:'free, ready, use',increase:'more, rise, grow',decrease:'less, drop, fall',reservation:'table, hotel, book',employee:'boss, pay, office',absence:'missing, class, attendance',absolute:'total, complete, certain',acid:'lemon, sour, chemistry',
-'give up':'stop, try, quit','look for':'search, find, missing','pick up':'lift, hand, floor','try on':'clothes, size, mirror','take out':'remove, bag, inside','throw away':'trash, bin, rubbish','get off':'train, exit, stop','stay up':'night, late, awake','hang up':'phone, call, end','turn on':'switch, light, power','get on':'bus, train, board','get along with':'friends, relationship, harmony','get up':'morning, bed, alarm','hear from':'news, message, letter','put away':'tidy, toys, shelf','put on':'wear, coat, jacket','use up':'finish, empty, none','wake up':'morning, alarm, sleep','watch out':'careful, warning, danger','look after':'baby, care, protect','take care of':'help, child, support','find out':'discover, secret, truth','take off':'shoes, remove, door','stand for':'letters, meaning, symbol','look up':'dictionary, search, word','fall asleep':'bed, night, tired','catch a cold':'sneeze, nose, sick','get lost':'map, way, confused','make a decision':'choose, options, plan','take part in':'team, event, join'}
-function topicCards(q){
- const w=q.w,[name,words]=topics[topicKey[w]]
- const type=/^an? /.test(name)?"It's ":"It's about "
- const related=businessHints[w]?.r||details[w]||words.split(',').filter(v=>v.toLowerCase()!==w).slice(0,3).join(', ')
- return [{kind:'category',value:type+name+'.'},{kind:'related',value:'Think of '+related+'.'}]
-}
+// Word | category | scene | related words | sentence with a gap
+const nounHints = new Map(`absence|school|Your desk is empty today.|sick,class,teacher|Please explain your ___ yesterday.
+account|money|You're at a bank for the first time.|savings,card,number|I'd like to open an ___.
+advertisement|shopping|You see it before an online video.|poster,brand,sale|I saw an ___ for new shoes.
+agriculture|work|You're visiting a farm.|rice,fields,tractors|Many farmers work in ___.
+alarm|safety|Smoke fills the hallway.|ring,warning,sound|The fire ___ went off.
+appointment|plans|You call the dentist.|doctor,time,date|I'd like to make an ___.
+astronaut|jobs|You see this person on the moon.|rocket,suit,stars|She trained to be an ___.
+audience|entertainment|You're looking out from the stage.|people,seats,clap|The ___ loved the show.
+author|jobs|Look at the name on a book cover.|story,write,novel|Who is the ___ of this book?
+applicant|jobs|A company is looking for new staff.|form,job,interview|Each ___ sent a résumé.
+brain|the body|You're solving a difficult puzzle.|head,memory,ideas|Use your ___ to solve it.
+brake|transport|A light turns red in front of you.|pedal,slow,foot|Step on the ___.
+bride|a wedding|She walks down the aisle.|dress,ring,groom|Here comes the ___!
+calculator|school|The numbers are too big to add in your head.|keys,plus,total|May I use a ___ on the test?
+catalog|shopping|You're choosing a gift at home.|pages,photos,prices|I ordered it from a ___.
+ceremony|school|All the students gather in the gym.|speech,diploma,stage|Our graduation ___ is in March.
+channel|TV|You pick up the remote.|program,number,news|Can we change the ___?
+chapter|books|You open a book to a new section.|pages,title,story|Read the first ___ by Friday.
+competition|sports|Several schools want the same trophy.|team,prize,win|We entered a swimming ___.
+childhood|life|You find an old photo of yourself at age five.|toys,kids,memories|I spent my ___ in Nara.
+consumer|shopping|A shop asks what you like to buy.|goods,price,choice|The survey shows changes in ___ behavior.
+contact|communication|Your best friend moves abroad.|phone,email,message|We stayed in ___ for years.
+continent|geography|You're looking at a world map.|land,countries,ocean|Asia is the largest ___.
+cough|health|Your throat hurts in a quiet classroom.|cold,sound,mouth|I have a bad ___.
+crime|the law|Someone stole a bike.|police,law,prison|Stealing is a ___.
+debt|money|You borrowed more than you could pay back.|loan,bank,interest|He paid off his ___.
+decision|choices|Two schools have accepted you.|choose,options,final|I need to make a ___.
+director|jobs|Someone shouts “Action!” on a movie set.|camera,actors,film|Who was the ___ of that movie?
+discount|shopping|It's a sale day at the mall.|cheap,price,percent|Do you offer a student ___?
+copper|materials|Look at a Japanese ten-yen coin.|metal,wire,brown|This wire is made of ___.
+drawer|furniture|You're looking for a pen at your desk.|pull,handle,inside|Open the top ___.
+employee|jobs|You get a name tag on your first day.|boss,worker,salary|Each ___ gets a uniform.
+employer|jobs|Someone offers you a job.|company,hire,pay|My ___ pays for my train pass.
+exhibition|art|You're at a museum for a special event.|gallery,paintings,visitors|We went to a photo ___.
+eyesight|health|A nurse asks you to read small letters.|glasses,chart,see|My ___ is getting worse.
+fare|travel|You're getting off a bus.|ticket,coins,ride|How much is the train ___?
+flame|fire|It's time to blow out the candles.|heat,light,burn|The wind blew out the ___.
+flour|food|You're making pancakes.|wheat,white,powder|Add a cup of ___.
+forehead|the body|Someone checks if you have a fever.|face,hair,eyebrows|She put her hand on my ___.
+freezer|the kitchen|You've just bought frozen food.|ice,cold,door|Put the ice cream in the ___.
+fuel|transport|Your car stops at a gas station.|tank,engine,energy|We're running out of ___.
+garbage|the home|It's collection day in your neighborhood.|bag,waste,bin|Please take out the ___.
+hook|fishing|You're putting bait on a fishing line.|fish,metal,curve|The fish got off the ___.
+globe|geography|Your teacher spins a model of Earth.|map,round,world|Find Japan on the ___.
+grammar|language|Your teacher corrects your English sentence.|verbs,tense,rules|I made a ___ mistake.
+horn|animals|You see a rhino at the zoo.|head,hard,point|A rhino has a ___ on its nose.
+income|money|You plan your monthly budget.|job,salary,earn|What is your annual ___?
+injury|health|A player leaves the field early.|pain,doctor,accident|He missed a game with a knee ___.
+horizon|nature|You're watching the sun go down at sea.|sky,line,distance|The sun sank below the ___.
+goods|shopping|A truck arrives at a store.|products,boxes,sell|This shop sells sports ___.
+instrument|music|You join the school band.|play,guitar,piano|Do you play a musical ___?
+invoice|business|A company wants to be paid for an order.|bill,date,total|We sent an ___ to the customer.
+lawyer|jobs|Someone needs help in court.|law,judge,client|I need to speak to a ___.
+leather|materials|You're trying on a pair of boots.|skin,bag,cow|This belt is made of ___.
+lecture|education|Students listen and take notes in a hall.|teacher,college,talk|I attended a ___ on history.
+librarian|jobs|You can't find a book on the shelf.|borrow,desk,books|Ask the ___ for help.
+license|documents|You pass your driving test.|card,car,permission|Can I see your driver's ___?
+mayor|jobs|The city has just held an election.|city,hall,leader|She was elected ___ of our city.
+insurance|money|You're planning for a possible accident.|risk,cost,cover|Do you have travel ___?
+jail|the law|The police have arrested someone.|bars,cell,guard|He spent a night in ___.
+nephew|family|Your brother has a baby boy.|son,aunt,uncle|My sister's son is my ___.
+niece|family|Your sister has a baby girl.|daughter,aunt,uncle|My brother's daughter is my ___.
+oxygen|science|A diver goes underwater with a tank.|air,lungs,gas|We need ___ to live.
+parcel|delivery|The doorbell rings on your birthday.|box,mail,wrap|A ___ arrived for you.
+pavement|transport|You're walking next to a busy road in London.|feet,street,walk|Stay on the ___.
+payment|money|You're at the checkout.|cash,card,total|We accept ___ by card.
+performance|entertainment|The curtain opens and the music starts.|stage,actors,clap|What a great ___!
+permission|rules|You ask before borrowing a bike.|ask,allow,yes|You need your parents' ___.
+pigeon|animals|You see gray birds near a station.|wings,park,bread|A ___ landed on the bench.
+planet|space|You study the solar system.|Earth,sun,orbit|Which ___ has rings?
+professor|jobs|Students meet this person at a university.|research,lecture,teacher|She's a ___ of economics.
+profit|business|A shop sells a ¥300 item for ¥500.|sales,costs,money|The shop made a ___.
+project|school|Your group has a month to finish something.|team,plan,deadline|We worked on a science ___.
+pronunciation|language|You listen and repeat a difficult word.|mouth,sound,speak|How can I improve my ___?
+recipe|food|You want to make a cake for the first time.|steps,ingredients,cook|Follow this ___.
+reservation|travel|You're checking in at a hotel.|book,room,date|I have a ___ under Tanaka.
+reward|money|You return a lost dog to its family.|thanks,find,prize|The owner offered a ___.
+research|science|You're collecting data for a report.|study,facts,investigate|We did ___ on sleep.
+radar|technology|You work in an airport control tower.|waves,screen,plane|We tracked the plane on ___.
+risk|safety|You ride a bike without a helmet.|danger,chance,accident|Don't take that ___.
+robber|crime|A person runs out of a bank with stolen cash.|money,mask,police|The police caught the bank ___.
+route|travel|Your map shows three ways to get there.|road,path,directions|Which ___ is the fastest?
+rubber|materials|You stretch a band around some papers.|elastic,tires,bounce|These boots are made of ___.
+score|sports|You check the numbers after a match.|points,win,game|What was the final ___?
+shade|nature|It's very hot and sunny outside.|tree,cool,shadow|Let's sit in the ___.
+signature|documents|Someone hands you a pen and a form.|name,write,pen|We need your ___ here.
+soil|nature|You're planting seeds in a pot.|earth,roots,grow|The ___ is dry.
+staff|work|You ask for help in a department store.|team,workers,uniform|This door is for ___ only.
+shortage|shopping|Every store has run out of rice.|lack,need,supply|There's a ___ of rice.
+stock|shopping|A customer asks for another size.|shelf,store,items|Is this still in ___?
+telescope|science|It's a clear night and you want to see Mars.|lens,stars,far|Look through the ___.
+temple|religion|You're visiting a large Buddha in Nara.|monk,bell,Buddha|We visited a Buddhist ___.
+thermometer|health|You feel sick and want to check for a fever.|degrees,temperature,measure|Use a ___ to check your temperature.
+treasure|stories|A pirate follows a map marked with an X.|gold,chest,island|They found buried ___.
+vote|politics|It's time to choose a class leader.|election,paper,choose|Each student gets one ___.
+wage|work|You're comparing part-time jobs.|hour,pay,money|What's the minimum ___?
+wheel|transport|You're fixing a bicycle.|round,tire,turn|The front ___ came off.
+worm|animals|You're digging in a garden after rain.|long,soil,small|A bird ate a ___.
+victory|sports|The team lifts the trophy.|win,champion,cheer|We celebrated our ___.
+technology|science|New devices change how we live.|computers,robots,phones|Our school uses the latest ___.
+accent|language|You hear English from different countries.|sound,region,speak|She has a British ___.
+actor|jobs|You recognize a face in a movie.|role,film,stage|Who's your favorite ___?
+adult|people|A child needs someone older to come along.|age,parent,grown-up|Children must come with an ___.
+arrival|travel|Your friend's plane is about to land.|airport,time,reach|What is your ___ time?
+baggage|travel|You wait by a moving belt at the airport.|suitcase,carry,heavy|Where can I pick up my ___?
+band|music|Your friends play guitar and drums together.|singer,concert,group|We started a rock ___.
+bill|money|You've finished eating at a restaurant.|total,pay,waiter|Could we have the ___?
+anger|feelings|Someone breaks your phone and laughs.|mad,red,shout|He couldn't hide his ___.
+bay|geography|Land surrounds the water on three sides.|sea,coast,boats|The hotel looks out over the ___.
+adventure|travel|You explore a cave for the first time.|journey,exciting,unknown|What an amazing ___!
+blossom|plants|It's spring in Japan.|pink,flower,tree|The trees are in full ___.
+blouse|clothes|You're choosing a top to wear with a skirt.|shirt,sleeves,buttons|She wore a white ___.
+bowl|the kitchen|You're serving soup.|round,dish,spoon|I'd like a ___ of rice.
+brick|materials|A builder puts small red blocks together.|wall,clay,house|The house is made of ___.
+buyer|shopping|Someone wants your old bike.|money,price,seller|I found a ___ for my bike.
+button|technology|You're waiting for an elevator.|press,round,finger|Push the red ___.
+comb|everyday objects|Your hair is messy in the morning.|teeth,hair,brush|I need a ___ for my hair.
+collection|hobbies|You keep every ticket from every concert.|set,hobby,display|This is my stamp ___.
+cottage|buildings|You're staying in the countryside.|small,house,woods|We rented a ___ by the lake.
+courage|feelings|You're scared but you speak up anyway.|brave,fear,heart|It takes ___ to say no.
+customer|people|Someone walks into your shop.|shop,money,service|The ___ asked for a refund.
+dam|water|You're looking at a lake behind a huge wall.|river,water,power|They built a ___ across the river.
+delivery|shopping|Your pizza comes right to your door.|order,driver,package|Is home ___ free?
+desert|geography|You're riding a camel in the Sahara.|sand,dry,hot|They crossed the ___.
+dessert|food|The waiter offers you cake after dinner.|sweet,ice cream,fruit|What's for ___?
+discussion|communication|Your group shares ideas in class.|talk,topic,opinions|We had a group ___.
+disease|health|A doctor explains why people are sick.|illness,medicine,symptoms|Doctors are studying this rare ___.
+dust|the home|You wipe an old shelf.|tiny,dirty,cloth|There was ___ on the desk.
+crew|work|You're on a ship far from land.|captain,sailors,team|The captain thanked the ___.
+crop|farming|A farmer looks at a field of rice.|plant,field,harvest|Rice is an important ___ in Japan.
+electricity|energy|All the lights go out in a storm.|power,plug,wire|Turn off the lights to save ___.
+entrance|places|You're about to go into a building.|door,front,enter|Meet me at the main ___.
+envelope|mail|You finish writing a letter.|stamp,address,paper|Put the letter in an ___.
+exit|places|You want to leave a busy station.|door,sign,out|Where's the nearest ___?
+experiment|science|You mix two liquids in science class.|test,lab,result|We did an ___ with water.
+festival|events|You see food stalls and fireworks.|music,summer,crowds|Our school ___ is in October.
+flight|travel|You're at the airport checking your gate.|plane,ticket,pilot|My ___ to London was delayed.
+flood|weather|Heavy rain makes a river overflow.|water,streets,rain|The ___ damaged many homes.
+forecast|weather|You wonder if you need an umbrella tomorrow.|rain,news,tomorrow|Did you see the weather ___?
+feather|birds|You find something soft under a tree.|wing,light,bird|A white ___ fell from the sky.
+fountain|places|Water shoots up in the middle of a square.|park,spray,coins|Let's meet by the ___.
+friendship|relationships|You stay close even after changing schools.|trust,help,together|Our ___ began in April.
+geography|school|Your teacher shows you a world map.|rivers,countries,mountains|We studied Africa in ___ class.
+graduation|school|It's your last day of high school.|March,diploma,goodbye|What will you do after ___?
+hammer|tools|You're hanging a picture on the wall.|nail,hit,handle|I need a ___ and some nails.
+harbor|places|Fishing boats return to shore.|ships,sea,port|The ship entered the ___.
+harvest|farming|The rice is ready to be picked.|autumn,crops,farm|We had a good ___ this year.
+height|measurement|You're standing against a wall at a health check.|tall,measure,centimeters|What is the ___ of this tower?
+giant|stories|Someone in a fairy tale is taller than a house.|huge,person,tall|Jack ran away from the ___.
+government|politics|A country announces a new national policy.|leaders,laws,country|The ___ raised taxes.
+interview|jobs|You wear a suit and answer questions.|company,job,questions|I have a job ___ tomorrow.
+inventor|jobs|Someone creates a machine nobody has seen before.|idea,new,machine|Who was the ___ of the telephone?
+journalist|jobs|Someone asks questions for a newspaper.|news,report,write|She works as a ___.
+label|shopping|You're checking the size inside a shirt.|tag,price,information|Read the ___ before washing.
+lock|safety|You're leaving your bike at a station.|key,door,safe|The key fits this ___.
+magnet|science|Something holds a note on the fridge.|iron,metal,stick|This ___ picks up paper clips.
+marriage|relationships|Two people decide to spend their lives together.|couple,ring,wedding|They celebrated 20 years of ___.
+moonlight|nature|The sky is clear and it's midnight.|night,silver,sky|We walked in the ___.
+jewel|value|You open a small box with a ring inside.|diamond,stone,shine|There was a red ___ in the crown.
+lane|places|You're walking along a narrow country road.|path,road,small|We walked down a quiet ___.
+muscle|the body|You lift weights at the gym.|arm,strong,exercise|I pulled a ___ in my leg.
+mustache|appearance|Someone is shaving above his mouth.|hair,lip,face|He grew a ___.
+needle|tools|A button has come off your shirt.|thread,sew,sharp|Do you have a ___ and thread?
+novel|books|You get lost in a long story.|characters,fiction,author|I'm reading a mystery ___.
+owner|people|You find a lost dog with a name tag.|belong,pet,person|Who is the ___ of this car?
+patient|health|A doctor calls someone from the waiting room.|hospital,nurse,sick|The doctor examined the ___.
+photographer|jobs|Someone tells everyone to smile at a wedding.|camera,pictures,lens|We hired a professional ___.
+pillow|the home|You're about to fall asleep.|bed,soft,head|I need a softer ___.
+pollution|the environment|Factory smoke fills the sky.|dirty,air,water|Cars cause air ___.
+population|society|You count everyone living in a town.|city,people,number|What's the ___ of Japan?
+principal|school|This person gives a speech at assembly.|head,school,teachers|I went to the ___'s office.
+prison|the law|A judge sends someone away for ten years.|cell,bars,guard|He spent years in ___.
+product|shopping|A company puts something new on sale.|factory,design,sell|This is our most popular ___.
+promise|communication|You say you'll definitely keep a secret.|trust,word,keep|Don't break your ___.
+proverb|language|Someone says “Time is money.”|saying,wisdom,old|Do you know this English ___?
+receipt|shopping|You need proof to return a shirt.|paper,shop,total|Can I have a ___, please?
+relative|family|Your aunt visits for New Year's Day.|uncle,cousin,family|She's a distant ___ of mine.
+quarrel|relationships|Two friends are shouting at each other.|angry,fight,words|I had a ___ with my brother.
+quality|shopping|You compare two bags at the same price.|good,poor,materials|These shoes are of high ___.
+pressure|science|You check the air in a bicycle tire.|air,push,force|Check the tire ___.
+rent|money|You pay the landlord every month.|apartment,home,monthly|How much is the ___?
+salary|work|You check your bank account on payday.|job,money,monthly|She earns a good ___.
+schedule|plans|You're checking when you're free this week.|time,calendar,plans|Let me check my ___.
+screen|technology|You watch a video on your phone.|display,picture,glass|My phone ___ is cracked.
+seed|plants|You're starting a garden.|small,grow,soil|Plant a ___ in the pot.
+seller|shopping|You're offering your old phone online.|buyer,price,shop|Contact the ___ before ordering.
+shell|animals|You crack an egg for breakfast.|outside,hard,egg|Remove the ___ before eating.
+slice|food|You're cutting a loaf of bread.|knife,thin,piece|Would you like a ___ of pizza?
+slope|geography|You're skiing down a mountain.|hill,steep,down|This ___ is too steep.
+silence|sound|Everyone stops talking at once.|quiet,still,noise|We sat in complete ___.
+souvenir|travel|You buy a key ring on a school trip.|gift,remember,shop|I brought back a ___ from Kyoto.
+statue|art|You see a stone figure in front of the station.|person,stone,park|There's a ___ of a dog outside.
+stomach|the body|You've eaten too much.|food,hungry,pain|My ___ hurts.
+sunrise|time|You get up before dawn.|morning,east,light|We woke up early to watch the ___.
+sunset|time|The sky turns orange in the evening.|west,evening,sky|We watched the ___ from the beach.
+switch|the home|You reach for the wall in the dark.|light,on,off|Where is the light ___?
+tax|money|It's added to the price at checkout.|government,price,percent|Does the price include ___?
+temperature|weather|You check how hot it is outside.|degrees,hot,cold|The ___ rose to 35 degrees.
+thief|crime|Someone secretly takes your wallet.|steal,police,money|The ___ ran away.
+thunder|weather|You see lightning and then hear a loud noise.|storm,sound,rain|I heard a clap of ___.
+tourist|travel|Someone visits Nara to see the deer.|visitor,camera,trip|The city has a ___ information center.
+towel|the home|You just got out of the shower.|dry,bath,soft|I need a clean ___.
+triangle|shapes|You draw a shape with three corners.|three,lines,sides|Draw a ___.
+trousers|clothes|You're getting dressed for school.|legs,belt,pockets|I bought a pair of ___.
+vitamin|health|You eat oranges to stay healthy.|food,nutrient,fruit|Oranges contain ___ C.
+wedding|events|A couple exchanges rings in front of guests.|bride,groom,ceremony|We went to their ___.
+wheat|farming|A farmer grows grain to make flour.|bread,grain,field|This bread is made from ___.
+wire|materials|You see a thin metal line inside a cable.|metal,electricity,thin|This ___ is made of copper.
+wound|health|You cut your knee and need a bandage.|skin,blood,hurt|The nurse cleaned the ___.
+trade|business|Japan sells cars to other countries.|export,import,goods|Ships are important for international ___.
+apple|food|You're picking fruit in autumn.|fruit,red,pie|I ate an ___.
+dog|animals|You take your pet for a walk.|bark,tail,pet|My ___ loves to bark.
+school|education|You go there on weekday mornings.|class,teacher,homework|I walk to ___ every day.`.split('\n').map(line=>{
+ const [word,topic,scene,words,blank]=line.split('|')
+ return [word,{topic,scene,related:words.split(',').join(', '),blank}]
+}))
