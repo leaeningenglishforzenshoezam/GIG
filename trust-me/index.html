@@ -1,0 +1,863 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>TRUST ME! • Table game</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10223b;color:white;font:600 clamp(13px,1.65vmin,20px) system-ui;touch-action:manipulation;user-select:none;background-image:radial-gradient(#ffffff15 1px,transparent 1px);background-size:17px 17px}main{min-height:100dvh;display:grid;place-content:center;text-align:center;gap:2.5vmin;padding:2vmin}button{font:inherit;font-weight:850;background:#fffaf0;color:#11223a;border:none;border-radius:12px;padding:.85em 1.35em;cursor:pointer;box-shadow:0 4px #0003;min-height:43px}button:active{transform:translateY(3px);box-shadow:none}h1,h2,p{margin:0}h1{font:italic 1000 13vmin/.95 Arial;letter-spacing:-.075em;text-shadow:0 .055em #3561ae}em,.gold{color:#ffcf48}small{font-size:.83em;opacity:.8}.yellow{background:#ffcf48}.muted{background:#284260;color:white}.row,nav,header,footer,.track{display:flex;align-items:center;justify-content:center;gap:1vmin;flex-wrap:wrap}.choice{font-size:2.6vmin;width:34vmin;padding:1.8em .5em;border-radius:20px}.choice small{display:block;margin-top:8px;font-size:.68em}svg{width:11vmin;filter:drop-shadow(0 6px #0003);transform:rotate(-14deg)}.board{padding:1vmin;display:grid;grid-template-rows:1fr auto 1fr;gap:1vmin;height:100dvh;min-height:570px}.side{display:grid;grid-template-columns:1fr 1fr;gap:1vmin}.flip{transform:rotate(180deg)}aside{grid-column:span 2;display:flex;justify-content:space-evenly;align-items:center;font-size:clamp(14px,2vmin,25px);gap:.4em}aside small{display:block;color:#b8cce5;font-weight:500}article{display:grid;align-content:space-evenly;background:var(--c);color:#10223b;border-radius:2.4vmin;padding:1vmin 2vmin;gap:.6vmin;position:relative}header,footer{justify-content:space-between}header b{font:1000 3vmin Arial;letter-spacing:-.04em}header button,footer button{padding:.5em .8em;background:#ffffff99}footer strong{font-size:2vmin}.track{gap:.45vmin;flex-wrap:nowrap}.track i{flex:1;background:#ffffff75;display:grid;place-items:center;height:5vmin;font:900 1.8vmin Arial;border-radius:9px}.track .here{background:#11223b;color:white;box-shadow:0 0 0 3px white;border-radius:50%}.active{box-shadow:inset 0 0 0 5px white}.dark{background:#11223b;color:white;font:900 italic 2.6vmin Arial;padding:.55em 1.3em}nav{justify-content:space-around;padding:.65vmin}nav b{font:1000 italic 3.4vmin Arial;letter-spacing:-.06em}nav button{padding:.65em 1em}.num{font:900 3vmin Arial;min-width:5.5vmin;padding:.45em}.die{font:1000 22vmin Arial;margin:2vmin auto;border-radius:5vmin;background:ivory;color:#10223b;width:32vmin;line-height:32vmin;box-shadow:0 1vmin #c7c4b8;animation:pop .25s}@keyframes pop{from{transform:rotate(-15deg) scale(.6)}}dialog{background:#fff9ed;color:#10223b;border:0;border-radius:22px;padding:3vmin;width:min(580px,95vw);line-height:1.7}dialog::backdrop{background:#071527dc}dialog button{margin:5px}dialog p{margin:1em 0}table{width:100%;text-align:center}#msg{color:#ffcf48}
+@media(max-aspect-ratio:1/1){aside{font-size:1.85vw}header b,nav b{font-size:2.6vw}nav{font-size:1.65vw}article{padding:1vw}footer strong{font-size:1.8vw}.dark{font-size:2.4vw}header,footer{font-size:1.6vw}}
+
+.board{grid-template-rows:1fr 1fr;gap:0;padding:0 1vmin;min-height:600px}
+.side{grid-template-rows:auto 1fr auto;gap:.8vmin;padding:.9vmin 0;border-top:1px solid #42607f}
+.side nav{grid-column:span 2;display:grid;grid-template-columns:1fr auto 1fr;gap:1vw;padding:0 .6vw}
+nav>div:last-child{text-align:right}nav>div:first-child{font-size:clamp(13px,1.55vw,21px)}
+nav button{padding:.45em .85em;font-size:clamp(14px,1.5vw,21px)}
+nav strong{font-size:min(2.2vw,3.3vmin);color:var(--c);white-space:nowrap}
+nav strong span{color:white;margin-left:1vw}
+nav strong i{display:inline-block;background:#ffcf48;color:#10223b;font:1000 4vmin Arial;padding:.05em .45em;border-radius:10px}
+aside{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-size:min(1.96vw,2.8vmin);gap:0;letter-spacing:-.03em;padding:.4vmin 0}
+aside div+div{border-left:1px solid #45607a}
+aside small{color:#ddeaff;font-size:min(1.56vw,2.15vmin);opacity:1;letter-spacing:0}
+article{padding:.8vmin 1.4vmin;gap:.4vmin}
+article header,article footer{flex-wrap:nowrap;font-size:min(1.95vw,2.5vmin)}
+header b{font-size:min(2.55vw,3.5vmin)}header button{font-size:.9em}
+.track i{font-size:2.5vmin;height:5.6vmin}.track .here{border-radius:10px}
+footer{min-height:max(46px,7vmin)}footer strong{font-size:min(1.8vw,2.5vmin);white-space:nowrap}
+footer .row{gap:.55vw;flex-wrap:nowrap}
+footer .num{min-width:max(44px,5vw);padding:.28em;font-size:3.6vmin}
+.dark{font-size:3vmin;padding:.44em 1em}
+.active{box-shadow:inset 0 0 0 4px #fff}
+@media(max-width:820px){footer strong{font-size:1.65vw}.side nav{gap:.3vw}nav button{padding:.4em}.side nav>div:first-child{font-size:1.55vw}}
+
+.board{grid-template-rows:1fr auto 1fr;min-height:620px}
+.side{border:0}
+.race{display:grid;grid-template-columns:repeat(10,1fr);gap:.42vw;background:#0a192f;border-radius:1.6vmin;padding:.6vmin}
+.space{display:grid;justify-items:center;align-content:space-evenly;background:#243c59;border-radius:1.1vmin;height:25vmin;max-height:26dvh}
+.space:nth-child(odd){background:#2c4768}
+.space:first-child{background:#435a73}
+.space:last-child{background:#ffcf48;color:#10223b}
+.space span{font:900 min(3.9vmin,3.4vw)/1 Arial}
+.space:first-child span{font-size:2vw;letter-spacing:-.04em}
+.space span:first-child,.pieces b:nth-child(-n+2){transform:rotate(180deg)}
+.pieces{display:grid;grid-template-columns:repeat(2,min(4.1vw,6.3vmin));grid-template-rows:repeat(2,min(4.1vw,6.3vmin));gap:.36vw}
+.pieces b{display:grid;place-items:center;border-radius:50%;background:var(--c);color:#0a192f;font:1000 min(2.65vw,4vmin)/1 Arial;box-shadow:inset 0 0 0 2px #ffffff90,0 2px 3px #0005}
+article{align-content:space-evenly}
+@media(max-height:700px){.side{gap:.4vmin;padding:.45vmin 0}article{padding:.4vmin 1.4vmin}.space{height:23vmin}.pieces{grid-template-rows:repeat(2,5.6vmin);grid-template-columns:repeat(2,5.6vmin)}}
+
+.points{display:flex;align-items:center;gap:.5vw;white-space:nowrap}
+.points button{padding:0;width:clamp(44px,5.8vmin,62px);min-height:44px;font-size:clamp(21px,3vmin,32px)}
+.points .explain{font-size:clamp(12px,1.45vw,21px);width:auto;background:none;box-shadow:none}
+.explain small{border:1px solid;border-radius:50%;padding:0 .12em}
+.points output{font:900 clamp(18px,2.6vmin,30px) Arial;text-align:center;min-width:2ch}
+.points button:disabled{opacity:.4;box-shadow:none;cursor:default}
+article header{gap:.3vw;font-size:min(1.75vw,2.3vmin)}
+@media(max-width:900px){article header b{font-size:2.1vw}.explain small{display:none}.points{gap:.35vw}}
+@media(max-width:710px){article header{flex-wrap:wrap}.board{min-height:790px}.points{margin:auto}}
+.scores{border-collapse:collapse;margin:1em 0}.scores td{padding:.4em 0;border-top:1px solid #11223b22}.scores b{display:inline-block;border-radius:50%;width:2em;line-height:2em}.scores .leader{background:#ffe49c}.scores strong{font-size:1.25em}.points output{font-size:clamp(16px,2.3vmin,26px)}
+
+.side aside{grid-template-columns:repeat(5,1fr);font-size:min(2.05vw,2.95vmin);letter-spacing:-.035em}
+.side aside div:last-child{color:#ffcf48}
+dialog:has(.book){width:min(760px,95vw);padding:2vmin}
+.book header{position:sticky;top:0;background:#fff9ed;z-index:1}
+.book .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:.8em 0}
+.book .tabs button{padding:.4em .15em;margin:0}
+.book section div{display:grid;grid-template-columns:6em 1.3fr 1fr;align-items:center;text-align:left;gap:.5em;padding:.65em .3em;border-top:1px solid #d4d4cd}
+.book section b{font-size:1.2em;line-height:1.25}
+.book section small{color:#254f72;text-align:center}
+@media(max-width:550px){.book .tabs{grid-template-columns:repeat(2,1fr)}.book section div{grid-template-columns:5em 1fr}.book span{grid-column:2}}
+.side aside{padding:1vmin 0;font-size:min(2.05vw,3.1vmin);line-height:1.25}
+.side aside div{padding:0 .18vw}
+.board button{white-space:nowrap}footer .row .dark:not(.num){font-size:min(2vw,2.7vmin);padding:.5em .7em}
+.crew{display:flex;flex:1;min-width:11vw;max-width:21vw;gap:.08vw;align-items:center;margin:0 .45vw}
+.slot{position:relative;flex:1;min-width:0;aspect-ratio:36/44;display:grid;place-items:center}
+.slot svg{display:block;width:100%;height:auto;filter:none;transform:none}
+.slot.empty:before{content:"";width:38%;aspect-ratio:1;border-radius:50%;background:#10223b30}
+article header b{font-size:min(2.05vw,3vmin);white-space:nowrap}
+article{isolation:isolate}
+article.lost{z-index:2;animation:flash .55s ease-out}
+.drift{position:absolute;inset:0;pointer-events:none;z-index:4;animation:fly 1.25s ease-in-out both}
+.drift i{position:absolute;color:#fff;left:-20%;top:0;text-shadow:0 1px 4px #11223b;animation:spark .9s both}
+.drift i:nth-child(3){left:98%;top:65%;animation-delay:.12s}
+.drift i:last-child{left:65%;top:-34%;animation-delay:.22s}
+article.last .drift{animation-duration:1.7s}
+article.last{animation:flash 1.5s ease-out}
+.outTag{background:#11223b;color:white;letter-spacing:.12em;padding:.36em 1em;border-radius:2em}
+.last .outTag{animation:stamp .55s .38s both}
+@keyframes flash{0%,40%{box-shadow:inset 0 0 0 5px #fffcde,inset 0 0 40px #fff9}100%{box-shadow:none}}
+@keyframes fly{0%{transform:translateY(0)}25%{transform:translateY(-2vmin) rotate(-16deg) scale(1.65)}60%{opacity:1;transform:translate(2vmin,-6vmin) rotate(80deg) scale(1.3)}100%{opacity:0;transform:translate(4vmin,-12vmin) rotate(210deg) scale(.25)}}
+@keyframes stamp{0%{opacity:0;transform:scale(1.5)}70%{transform:scale(.9)}100%{opacity:1;transform:none}}
+@keyframes spark{from{opacity:0}30%{opacity:1}to{opacity:0;transform:translateY(-1em)}}
+@media(prefers-reduced-motion:reduce){.drift{display:none}article.lost,.last .outTag{animation:none}}
+@media(max-width:710px){.crew{min-width:21vw}}
+footer .row .dark:not(.num){font-size:min(1.8vw,2.5vmin);padding:.5em .55em}footer .row button:not(.dark){padding:.5em}
+.side aside.exchange{grid-template-columns:2fr 2fr 1fr;align-items:center}
+.exchange small{font-size:.65em;color:#c7dffd;letter-spacing:.07em}
+.side aside.exchange{grid-template-columns:2.35fr 1.1fr 1.3fr 1fr;font-size:min(1.75vw,2.55vmin);padding:.3vmin 0}
+.exchange small{font-size:.78em;letter-spacing:.04em;font-weight:850;opacity:1}
+.side aside.exchange div{padding:0 .45vw}
+
+.hint{position:relative;display:block;cursor:help;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hint [role=tooltip]{position:absolute;z-index:8;bottom:calc(100% + 1.5em);left:50%;transform:translateX(-50%);width:max-content;max-width:34vw;background:#fff9ed;color:#10223b;padding:.5em .85em;border-radius:.7em;box-shadow:0 3px 14px #08132855;font:600 clamp(13px,1.9vmin,19px)/1.45 system-ui;letter-spacing:normal;visibility:hidden;pointer-events:none}
+.hint [role=tooltip]::after{content:"";position:absolute;top:99%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#fff9ed}
+.hint.holding [role=tooltip]{visibility:visible;transition:visibility 0s .35s}
+.hint.hovered [role=tooltip]{visibility:visible}
+.hint:focus-visible [role=tooltip]{visibility:visible}
+nav button.screenToggle{vertical-align:middle;padding:0;width:44px;height:44px;margin-right:1vw;font:700 26px/1 system-ui}
+nav .screenToggle[aria-pressed=true]{color:#ffcf48}
+html:fullscreen .board{height:100dvh;padding-inline:max(1vmin,env(safe-area-inset-left),env(safe-area-inset-right))}
+.guide{line-height:1.48}
+.guide h2{font-size:1.3em}
+.guide ul{padding-left:1.3em}
+#minutes{font:inherit;padding:.5em;border-radius:8px;background:white;color:#11223b}
+.side nav{grid-template-columns:1fr auto 1fr}
+nav>div:last-child{display:flex;justify-content:flex-end;gap:.55vw}
+nav .dockBtn{background:#1c3852;color:#a2f3ff;border:1px solid #75bfd1;border-radius:16px 16px 6px 6px;font-size:min(1.4vw,2vmin);padding:.35em .6em}
+time{font-variant-numeric:tabular-nums;color:#ffda78}
+dialog:has(.station){width:min(760px,94vw);background:#10223b;color:white}
+.bays{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;margin-top:1em}
+.bay{border:2px solid var(--c);border-radius:40px 40px 12px 12px;padding:1em .1em .4em;text-align:center;background:#213b56;color:var(--c)}
+.bay div{height:12vmin;display:flex;align-items:center;justify-content:center;font-size:1.35em}
+.bay svg{width:6vmin;transform:none}
+.bay.next{background:#ffda67;color:#10223b;border-color:white}
+.side{position:relative}
+.arrival{position:absolute;z-index:8;pointer-events:none;top:1%;left:50%;transform:translateX(-50%);border-radius:18px;background:#0a1932;border:3px solid var(--c);padding:.6em 1.2em;display:flex;align-items:center;gap:1em;color:#ffda67;font-size:3vmin;white-space:nowrap;animation:dockFade 1.85s both}
+.arrival small{color:var(--c);font-size:.65em}
+.arrival svg{width:7vmin;animation:land .8s both}
+@keyframes land{from{transform:translate(-18vw,6vh) rotate(-70deg) scale(.45)}to{transform:rotate(0)}}
+@keyframes dockFade{0%,100%{opacity:0}12%,84%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.arrival,.arrival svg{animation:none}}
+dialog:has(.lesson){width:min(700px,96vw);padding:0;overflow:hidden}
+.lesson{display:flex;flex-direction:column;max-height:88dvh;font-size:clamp(16px,2.1vmin,20px);line-height:1.6;font-weight:500}
+.lessonHead,.lessonNav{display:flex;justify-content:space-between;align-items:center;padding:.45em 1em;background:#11223b;color:white}
+.lessonHead button{background:transparent;box-shadow:none;color:white;padding:.4em;font-size:.86em}
+.lesson progress{display:block;flex:none;width:100%;height:6px;accent-color:#ffcf48;border:0}
+.lesson progress::-webkit-progress-bar{background:#d6dce4}
+.lesson progress::-webkit-progress-value{background:#ffbf28}
+.lessonBody{padding:1em 1.45em;overflow:auto;text-align:left;min-height:0}
+.lessonBody h2{font-size:1.38em;line-height:1.35;margin-bottom:.6em}
+.lessonBody p{margin:.7em 0}
+.scene{padding:.7em .9em;background:#e0eef7;border-radius:12px;margin:.6em 0}
+.fleet{display:flex;align-items:center;justify-content:center;gap:1em;font-weight:800}
+.fleet svg{width:64px;--c:#ff907a}
+.lines{display:grid;grid-template-columns:auto 1fr;gap:.5em .9em}
+.lines small{display:block}
+.lessonNav button{padding:.6em 1.3em}
+.signal{background:radial-gradient(ellipse at top right,#245073,#11223b 75%);color:#fff9ef;border-radius:16px;padding:1em;margin:.8em 0;line-height:1.7}
+.signal b{color:#ffdc77}
+.seats{display:grid;grid-template-columns:repeat(8,1fr);gap:.4em;margin:.6em 0}
+.seats span{border-radius:50% 50% 8px 8px;color:#11223b;background:#dcf1ff;text-align:center;line-height:2;font-weight:900}
+.lessonBody h2{font-size:1.32em}
+.report h2{font-size:1.3em}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
+.compare div{border-radius:12px;padding:.65em;background:#e5eee9;font-size:.95em}
+.compare div:last-child{background:#ffecb5;box-shadow:inset 0 0 0 2px #e9ad23}
+.compare b,.compare small{display:block}
+.compare b{margin:.25em 0}
+.goalFaces{display:flex;align-items:center;gap:.15vw}
+.goalFaces svg{width:min(2.7vw,4vmin);height:auto;transform:none;filter:none;stroke:#10223b;stroke-width:1.8}
+.goalFaces .waiting{opacity:.23;filter:grayscale(1)}
+@media(max-width:900px){footer .goalFaces{font-size:1.4vw}.goalFaces svg{width:2.35vw}}
+.endList{display:grid;grid-template-columns:1fr auto;margin-top:.4em}
+.endList>*{padding:.4em 0;border-top:1px solid #11223b24}
+.endList b{padding-left:.7em;color:#165078;text-align:right;align-content:center}
+@media(max-width:540px){.endList{grid-template-columns:1fr}.endList span:empty{display:none}.endList b{border:0;padding:0 0 .4em;text-align:left}}
+</style>
+<div id="app"></div><dialog id="modal"></dialog>
+<script>
+const $=id=>document.getElementById(id),A=$('app'),M=$('modal'),players='ABCD',colors=['#ff907a','#82baff','#63dbb8','#d2a7ff'],key='trustTable1'
+let g=JSON.parse(localStorage.getItem(key)||'null'),backup,face,concealed=false
+const btn=(label,action,c='')=>'<button class="'+c+'" onclick="'+action+'">'+label+'</button>',closeBtn=btn('閉じる','M.close()','muted')
+function pop(html){M.classList.toggle("flip",upside);M.innerHTML=html;if(!M.open)M.showModal();M.scrollTop=0}
+function home(){upside=false;A.innerHTML='<main><center><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#fff9e9"/><circle cx="25" cy="25" r="10"/><circle cx="75" cy="75" r="10"/><circle cx="50" cy="50" r="12" fill="#fa624a"/></svg></center><h1>TRUST <em>ME!</em></h1><p>4 PLAYERS　 /　 2 TABLETS　 /　 1 BLUFF</p><div class=row>'+btn('A　ゲーム盤<small>'+(g?'続きから遊ぶ':'テーブルの中央に置く')+'</small>','start()','choice yellow')+btn('B　ダイス<small>手番の人に回す</small>','dice()','choice')+'</div><div>'+btn('遊び方','rules()','muted')+' '+btn('発話集','phrases(0,false)','muted')+'</div></main>'}
+function seats(owners=[]){
+ const cells=Array.from({length:8},(_,i)=>{
+  const owner=owners[i]
+  return owner==null?'<span>○</span>':'<span style="background:'+colors[owner]+'">'+players[owner]+'</span>'
+ })
+ return '<div class="seats" aria-label="定員8人、現在'+owners.length+'人">'+cells.join('')+'</div>'
+}
+const lessons=[
+ ['救出指令','「こちら月面基地。聞こえますか？」',`
+  <div class="signal">流星群が接近中。宇宙ステーションはまもなく月を離れます。<br><b>乗れるのは、あと8人です。</b>${seats()}</div>
+  <p>4人がそれぞれ救出隊の隊長になります。各隊に宇宙飛行士が7人います。<b>4チームで、たった8席を共有</b>します。</p>
+  <p>無線から聞こえたのは “Trust me!”（信じて！）。でも、ほかの隊長は先に席を取るため、嘘をつくかもしれません。</p>`],
+ ['目標','宇宙飛行士を1人ずつ送ろう',`
+  <div class="scene fleet">${astronaut()}<div>自分の色の駒を9マス進めると<br>1人が到着し、得点が入ります。</div></div>
+  <p>4チームの到着順で、最初の人は2点、次は4点。遅いほど高得点で、8人目は16点です。</p>
+  <p>宇宙飛行士は隊ごとに色の違う帰還キーを1本ずつ持っています。<b>同じ色のキーが3本そろうと、緊急ワープが自動で始まります。</b>空席があっても試合終了。その隊に＋10点です。</p>
+  <p>最後に合計点が一番高い隊が優勝です。</p>`],
+ ['準備','4人で向かい合って座ろう',`
+  <div class="scene"><b>端末A　ゲーム盤</b><br>机の中央に横向きで置きます。自分の手前にある色と文字（A〜D）を確認しましょう。</div>
+  <div class="scene"><b>端末B　ダイス</b><br>もう1台で同じページを開き「B　ダイス」を選びます。最初はプレイヤーAに渡します。</div>
+  <p>ここからは<b>あなたがA</b>になって、最初の1ターンを試しましょう。</p>`],
+ ['練習　自分の番','出目は2。今回は4と言ってみよう',`
+  <p>端末Bで <b>ROLL !</b> を押し、自分だけが出目を見たら「出目を隠す」を押します。</p>
+  <div class="signal">実際の出目　⚁ 2<br><b>“I rolled a four!”</b>　4が出たよ！</div>
+  <p>端末Aの自分の枠で、<b>口に出した数字［4］</b>を押します。端末どうしは通信しないので、自分で入力します。</p>
+  <p>言えるのは1〜4。正直に言っても、嘘をついてもOK。<b>×なら必ず嘘</b>をつきます。</p>`],
+ ['練習　質問と返答','Aのあなたは、朝ごはんをどう答える？',`
+  <p>今朝食べたのは<b>パンだけ</b>。ゲーム盤が質問役に選んだCが、あなたに聞きます。</p>
+  <div class="scene"><b>C　What did you have for breakfast?</b><br>朝ごはんは何を食べた？</div>
+  <div class="compare">
+    <div>出目は2 →「2」と言ったら<b>本当のことを話す</b>I had bread.<small>パンを食べたよ。</small></div>
+    <div>出目は2 →「4」と言ったら<b>作り話をする</b>I had rice.<small>ご飯を食べたよ。</small></div>
+  </div>
+  <p><b>今回は「4」と言ったので、右の答えを声に出そう。</b><br>追加質問にも作り話で答えます。質問の意味は英文を長押しして確認できます。</p>`],
+ ['練習　聞き手の番','今度はCの立場で選んでみよう',`
+  <p>Aは「4が出た」「ごはんを食べた」と言いました。でも、あなたは今朝Aと一緒に朝食をとり、Aがパンしか食べていないことを知っています。</p>
+  <div class="row">${btn('信じて待つ','tryCall(false)','muted')}${btn('DOUBT!　疑う','tryCall(true)','yellow')}</div>
+  <div class="scene" id="outcome" aria-live="polite">押すと結果が分かります。両方試してみよう。</div>
+  <p>本番で疑うときは <b>DOUBT!</b> を早押し。信じる人は押さずに待ちます。誰も疑わなければAが <b>No one doubts me!</b> を押し、4マス進みます。</p>`],
+ ['練習　答え合わせ','ダウトが出たら、実際の出目を公開',`
+  <p>Aが端末Bで「出目を公開」を押し、ゲーム盤で<b>実際の出目［2］</b>を押します。</p>
+  <div class="scene"><b>今回は嘘 → Cが4マス進む</b><br>Aは今の駒を失います。</div>
+  <div class="scene"><b>もし本当に4なら → Aが4マス進む</b><br>最初に疑ったCが今の駒を失います。</div>
+  <p>進む数はいつも<b>宣言した数</b>。駒を失った人は次の駒でスタートから。駒が尽きたら交代順から外れます。</p>
+  <p>端末Bで「次の人へ」を押し、盤面に出た人に渡します。順番はA → B → C → Dです。</p>`],
+ ['勝利条件','最後に合計点を比べよう',`
+  <p><b>到着点 ＋ ボーナス ＋ 声かけ</b> の合計が最高の人が優勝。同点なら一緒に優勝です。</p>
+  <div class="scene"><b>次のどれかで試合終了</b>
+    <div class="endList">
+      <span>同じチームの3人がゴールする</span><b>そのチームに＋10点</b>
+      <span>全チームで合計8人がゴールする</span><span></span>
+      <span>駒が残っているチームが1つになる</span><b>そのチームに＋10点</b>
+      <span>制限時間が来る</span><span></span>
+    </div>
+  </div>
+  <p>日本語が出たら <b>“English, please!”</b> と促そう。声をかけた人が自分の <b>Points ＋</b> を押して毎回1点。間違えたら「−」で戻せます。</p>
+  <p>空席と次の得点は <b>SPACE STATION</b> で見られます。</p>`],
+ ['まとめ　出発前の最終通信','「こちら月面基地。各隊、応答せよ」',`
+  <div class="signal">流星群の先頭が月の裏側に到達。<br>「空席は全隊合わせて<b>8席</b>。同じ隊の<b>帰還キーが3本</b>そろい次第、緊急ワープに入る」</div>
+  <div class="scene lines">
+   <b>宣言</b><span>出目を隠し、英語で1〜4を宣言。盤面で言った数を押す。</span>
+   <b>会話</b><span>ASKの人が質問。<b>数字が本当なら答えも本当、嘘なら作り話。</b></span>
+   <b>判定</b><span>疑う人は <b>DOUBT!</b>　誰も押さなければ宣言者が <b>No one doubts me!</b></span>
+   <b>交代</b><span>端末Bで「次の人へ」を押し、次の隊長に渡す。</span>
+  </div>
+  <p>無線の向こうで、A隊の隊長が笑った。<br>「<b>Trust me!</b>」　最初の宣言は、本当か、嘘か。</p>
+  <p><b>試合が始まったら、プレイヤーAが端末Bで「ROLL !」を押そう。</b></p>`]
+
+]
+function report(){
+ const count=g.docks.length
+ const leader=players[g.p.findIndex(p=>p.bonus)]
+ const opening={
+  rescue:leader+'隊の3人目が帰還キーを差し込むと、同じ色のランプが3つ点灯。「緊急ワープ、開始！」流星群が迫る中、ステーションは一瞬で月の軌道を離れました。',
+  full:'8人目のブーツが床に触れました。「全席、搭乗完了！」最後のハッチが閉じます。',
+  survival:leader+'隊から最後の通信が入りました。「こちら'+leader+'隊。これより基地へ戻ります」',
+  time:'帰還時刻です。管制室のカウントダウンがゼロになり、ハッチが閉じました。',
+  empty:'最後の隊が活動を終えました。管制室が救出信号を止めます。'
+ }[g.end]
+ const closing=count?'窓の向こうに、青い地球が見えます。船内から最後の通信が届きました。<br>“Thanks for bringing us home.”':'船内は静かなまま。月面基地から次の救出船へ、みんなの交信記録が送られました。'
+ pop(`<section class="report"><h2>月面基地より　帰還報告</h2><p>${opening}</p>
+ <div class="signal">搭乗 ${count} / 8人${seats(g.docks)}${closing}</div>
+ <p>今回の優勝　<b>${winners().join('・')}隊　${Math.max(...g.p.map(total))}点</b></p>
+ <div>${btn('得点の内訳','menu()','yellow')}${btn('上下を反転','upside=!upside;report()')}${closeBtn}</div></section>`)
+}
+function endStory(delay=0){
+ const match=g
+ setTimeout(()=>{
+  if(match===g&&g.end&&A.querySelector('.board')&&!M.open)report()
+ },delay)
+}
+function tryCall(doubt){
+ $('outcome').textContent=doubt?
+ '見抜いた！ 出目は2。宣言した4と違うので、Cが4マス進み、Aは駒を1つ失います。':
+ 'ほかの人も信じたら、Aが4マス進みます。嘘でもダウトされなければ成功です。'
+}
+function rules(index=0,launch=false){
+ const [label,title,body]=lessons[index]
+ const last=index===lessons.length-1
+ const step=n=>'rules('+n+','+launch+')'
+ const back=index?btn('戻る',step(index-1)):closeBtn
+ const next=last?btn(launch?'時間を選ぶ':'閉じる',launch?'setup()':'M.close()','yellow'):
+  btn('次へ　→',step(index+1),'yellow')
+ const skip=last?'':launch?btn('説明をスキップ','setup()'):closeBtn
+ pop(`<section class="lesson"><div class="lessonHead"><b>${index+1} / ${lessons.length}　${label}</b>${skip}</div>
+ <progress value="${index+1}" max="${lessons.length}"></progress>
+ <div class="lessonBody"><h2>${title}</h2>${body}</div>
+ <div class="lessonNav">${index?back:'<span></span>'}${next}</div></section>`)
+}
+function selectedMinutes(){return Number($('minutes').value)}
+const alive=p=>p.left>0
+const endNames={rescue:'3人救出',full:'全8枠に到着',survival:'最後の1人',time:'時間終了',empty:'全員の駒が終了'}
+const victoryGuide=`<div class="guide">
+<h2>試合終了時に合計点が一番高い人が優勝</h2>
+<p><b>到着点 ＋ ボーナス ＋ 声かけ</b>　同点は同順位</p>
+<p>定員は4チーム合わせて8人。全員共通の到着順で <b>2・4・6・8・10・12・14・16点</b>。到着した宇宙飛行士はステーションに残ります。英語での声かけは1回1点、上限なし。</p>
+<b>次のいずれかで試合終了</b>
+<ul><li>同じ隊の帰還キーが3本そろい緊急ワープ → その隊に <b>＋10点</b></li>
+<li>8枠すべてに到着 → 加算なし</li>
+<li>残り駒のある人が1人 → その人に <b>＋10点</b></li>
+<li>時間切れ → その時点の確定点で集計</li></ul>
+<small>同時なら上から優先。メニューやステーションを開いている間も時間は進みます。</small></div>`
+function start(){
+ if(!g?.docks)return rules(0,true)
+ M.close()
+ if(!expire())draw()
+}
+function setup(reset=false){
+ const notice=g&&!g.docks?'旧版の到着順は記録されていないため、新しい試合を開始します。旧版の勝利点と声かけ点はシリーズに引き継ぎます。':
+ reset?'開始するとシリーズの全記録を消去します。':g&&!g.end?'開始すると現在の試合分を取り消します。':''
+ const choices=[0,5,10,15,20,30].map(n=>'<option value="'+n+'" '+(n===(g?.minutes??0)?'selected':'')+'>'+(n?n+'分':'時間無制限')+'</option>').join('')
+ pop('<h2>救出指令</h2><div class="signal">「流星群が接近中。各隊、救出を開始せよ」<br><b>ステーションの定員は4チームで8人</b>'+seats()+'</div><p>到着点 ＋ ボーナス ＋ 声かけの合計で優勝が決まります。<br>同じ隊の3人が到着すると、帰還キーがそろい自動でワープ！<br>8席満員・最後の1隊・時間切れでも終了。<br>3人救出と最後の1隊は達成者に＋10点です。</p><small>開始後はメニューを開いていても時間が進みます。</small><br>'+(reset?'':btn('遊び方を確認','rules(0,true)'))+'<p>'+notice+'</p><label>制限時間　<select id="minutes">'+choices+'</select></label><div>'+btn('試合開始','begin(selectedMinutes(),'+reset+')','yellow')+closeBtn+'</div>')
+}
+function begin(minutes,reset){
+ M.close()
+ backup=null
+ const previous=reset?null:g
+ const p=Array.from(players,(_,i)=>{
+  const old=previous?.p[i]
+  let carry=old?.carry||0
+  if(previous?.end)carry+=total(old)
+  if(old&&!previous.docks)carry=old.w*10+old.cp
+  return {x:0,left:7,goal:0,round:0,carry,bonus:0,arrival:0}
+ })
+ g={t:0,n:1,p,docks:[],minutes,deadline:minutes?Date.now()+minutes*60000:0}
+ draw()
+}
+function remainingTime(){
+ const seconds=Math.max(0,Math.ceil((g.deadline-Date.now())/1000))
+ return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+}
+function expire(){
+ if(!g?.deadline||g.end||Date.now()<g.deadline)return false
+ g.end='time'
+ delete g.d
+ delete g.q
+ delete g.prompt
+ backup=null
+ M.close()
+ draw()
+ endStory()
+ return true
+}
+setInterval(()=>{
+ if(!g?.deadline||g.end||!A.querySelector('.board')||expire())return
+ for(const clock of A.querySelectorAll('time'))clock.textContent=remainingTime()
+},250)
+function playing(){return !g.end&&!expire()}
+function station(){
+ const bays=Array.from({length:8},(_,index)=>{
+  const owner=g.docks[index]
+  const next=index===g.docks.length&&!g.end
+  const suit=astronaut().replace('fill="#fffdf3"','fill="var(--c)"')
+  const pilot=owner==null?(next?'NEXT':'·'):suit+' '+players[owner]
+  return '<div class="bay '+(next?'next':'')+'" style="--c:'+(colors[owner]||'#bdd5eb')+'"><small>DOCK '+(index+1)+'</small><div>'+pilot+'</div><strong>+'+2*(index+1)+' PTS</strong></div>'
+ }).join('')
+ pop('<section class="station" lang="en"><header><h2>SPACE STATION · '+g.docks.length+' / 8</h2>'+btn('Close','M.close()')+'</header><div class="bays">'+bays+'</div></section>')
+}
+function celebrate(i){
+ for(const side of A.querySelectorAll('.side')){
+  const note=document.createElement('div')
+  note.className='arrival'
+  note.style.setProperty('--c',colors[i])
+  note.innerHTML=astronaut()+'<div><small>PLAYER '+players[i]+' · DOCK '+g.docks.length+'</small><br>+'+g.docks.length*2+' POINTS!</div>'
+  side.append(note)
+  setTimeout(()=>note.remove(),1900)
+ }
+}
+function astronaut(){
+ return `<svg aria-hidden="true" viewBox="0 0 36 44" fill="#fffdf3" stroke="#10223b" stroke-width="2" stroke-linejoin="round">
+ <path d="M10 22Q3 22 2 32Q3 36 7 34L11 30L9 41Q13 44 17 41L18 35L20 41Q25 44 28 41L25 30L30 34Q35 34 34 30L27 22Z"/>
+ <path d="M11 23V33H25V23" fill="#cedeee"/>
+ <path d="M14 27H22V31H14Z" fill="var(--c)"/>
+ <rect x="3" y="2" width="30" height="23" rx="11"/>
+ <rect x="7" y="8" width="22" height="13" rx="6" fill="#142b49"/>
+ <path d="M10 14Q11 10 16 11" fill="none" stroke="#c5f4ff" stroke-linecap="round"/>
+ <path d="M20 18Q25 18 26 14" stroke="var(--c)" fill="none"/>
+ </svg>`
+}
+function crew(i){
+ const n=g.p[i].left
+ return '<span class="crew" role="img" aria-label="'+n+' astronauts remaining">'+
+ Array.from({length:7},(_,j)=>'<span class="slot '+(j<n?'on':'empty')+'">'+(j<n?astronaut():'')+'</span>').join('')+'</span>'
+}
+function showLoss(i){
+ draw()
+ if(i==null)return
+ const card=$('pilot'+i)
+ const slot=card.querySelectorAll('.slot')[JSON.parse(backup).p[i].left-1]
+ const out=!alive(g.p[i])
+ card.classList.add('lost')
+ if(out)card.classList.add('last')
+ const fx=document.createElement('span')
+ fx.className='drift'
+ fx.setAttribute('aria-hidden','true')
+ fx.innerHTML=astronaut()+'<i>✦</i><i>✦</i><i>✦</i>'
+ slot.appendChild(fx)
+ setTimeout(()=>{fx.remove();card.classList.remove('lost','last')},1800)
+}
+function goalFaces(count){
+ const helmets=Array.from({length:3},(_,index)=>{
+  const state=index<count?'rescued':'waiting'
+  return `<svg class="${state}" aria-hidden="true" viewBox="0 0 36 30">
+   <rect x="1" y="11" width="34" height="12" rx="4" fill="#7f96ac"/>
+   <rect x="4" y="2" width="28" height="26" rx="12" fill="#fffaf0"/>
+   <rect x="7" y="8" width="22" height="16" rx="7" fill="#12253d"/>
+   <path d="M12 16v2m12-2v2m-9 1q3 4 6 0" stroke="#fff" stroke-linecap="round" fill="none"/>
+   <path d="M12 12h5" stroke="var(--c)" stroke-linecap="round"/>
+  </svg>`
+ }).join('')
+ return '<strong class="goalFaces" role="img" aria-label="'+count+' of 3 astronauts rescued">GOAL '+helmets+'</strong>'
+}
+function panel(i){let p=g.p[i],turn=!g.end&&g.t===i
+return '<article id="pilot'+i+'" style="--c:'+colors[i]+'" class="'+(turn?'active':'')+'"><header><b>PLAYER '+players[i]+'</b>'+crew(i)+points(i)+'</header><footer>'+goalFaces(p.goal)+action(i)+'</footer></article>'}
+const talk=[
+ ['振る・宣言する',[
+ ['Whose turn is it?','誰の番？','みんな'],
+ ['It’s my turn.','私の番だよ','手番'],
+ ['What did you roll?','何が出た？','聞き手'],
+ ['I rolled a __.','〜が出たよ','手番'],
+ ['Pass me the tablet, please.','タブレットを回して','手番'],
+ ['I got a four!','4が出た！','手番']]],
+ ['信じる・疑う',[
+ ['Are you sure?','本当に？','聞き手'],
+ ['Trust me!','信じて！','手番'],
+ ['I believe you.','信じるよ','聞き手'],
+ ['I doubt it!','怪しいな！','聞き手'],
+ ['Why are you smiling?','どうして笑ってるの？','聞き手'],
+ ['I always smile!','いつも笑ってるよ！','手番'],
+ ['You said that last time.','前もそう言ったよね','聞き手'],
+ ['I’m telling the truth.','本当のことを言ってるよ','手番']]],
+ ['ダウト・公開',[
+ ['Show us!','見せて！','聞き手'],
+ ['Here you go.','どうぞ','手番'],
+ ['Let’s see.','見てみよう','みんな'],
+ ['Was I right?','当たってた？','挑戦者'],
+ ['I actually rolled a two.','実は2が出たんだ','手番'],
+ ['I got an X.','×が出たよ','手番']]],
+ ['ダウト成功',[
+ ['I knew it!','やっぱり！','挑戦者'],
+ ['You caught me!','ばれた！','手番'],
+ ['Nice catch!','よく見抜いたね！','みんな'],
+ ['I was bluffing.','はったりだったよ','手番']]],
+ ['ダウト失敗',[
+ ['I told you!','言ったでしょ！','手番'],
+ ['I was wrong.','外れたよ','挑戦者'],
+ ['My mistake!','勘違いだった！','挑戦者'],
+ ['You were right.','君が正しかったね','挑戦者']]],
+ ['ゴール・交代',[
+ ['I made it!','ゴールした！','到着した人'],
+ ['Nice move!','うまいね！','みんな'],
+ ['You’re up!','次は君だよ！','みんな'],
+ ['My turn!','私の番！','次の人'],
+ ['One more to go!','あと1つ！','みんな'],
+ ['Move ahead three spaces.','3マス進んで','みんな']]],
+ ['試合終了',[
+ ['Good game!','いい試合だった！','みんな'],
+ ['That was close!','接戦だったね！','みんな'],
+ ['You won!','君の勝ち！','みんな'],
+ ['Play again?','もう一度やる？','みんな'],
+ ['What’s the score?','得点はどうなった？','みんな']]],
+ ['英語で助け合う',[
+ ['English, please!','英語でお願い！','みんな'],
+ ['Let me try again.','もう一度言ってみるね','みんな'],
+ ['Can you say that again?','もう一度言ってくれる？','みんな'],
+ ['A little slower, please.','もう少しゆっくりお願い','みんな'],
+ ['How do you say that in English?','それは英語で何て言う？','みんな']]]
+]
+function phase(){
+ if(g?.end)return 6
+ if(g?.q!=null)return 2
+ if(g?.d)return 1
+ return g?.reaction||0
+}
+const questions = [
+  ["What did you have for breakfast?", "朝食は何だった？", "I had …", "How was it?"],
+  ["What did you drink this morning?", "今朝何を飲んだ？", "I drank …", "How much?"],
+  ["What did you eat last night?", "昨夜何を食べた？", "I ate …", "Who made it?"],
+  ["What time did you get up today?", "今朝は何時に起きた？", "I got up at …", "Is that early for you?"],
+  ["What did you do after dinner?", "夕食後に何をした？", "I …", "For how long?"],
+  ["What did you do last Sunday?", "この前の日曜に何をした？", "I …", "Who were you with?"],
+  ["Where did you go last weekend?", "先週末どこに行った？", "I went to …", "What did you do there?"],
+  ["What did you do before bed?", "寝る前に何をした？", "I …", "For how long?"],
+  ["When did you go to bed last night?", "昨夜は何時に寝た？", "I went to bed at …", "Is that late for you?"],
+  ["How did you get to school today?", "今日はどうやって登校した？", "I came …", "How long did it take?"],
+  ["What do you usually do after school?", "放課後は普段何をする？", "I usually …", "How often?"],
+  ["What do you do on rainy days?", "雨の日は何をする？", "I usually …", "Why?"],
+  ["How do you relax?", "どうやってリラックスする？", "I …", "When?"],
+  ["Where do you usually study?", "普段どこで勉強する？", "I study …", "Why there?"],
+  ["What do you do on the train?", "電車の中で何をする？", "I usually …", "Why?"],
+  ["What do you do when you’re bored?", "暇なときは何をする？", "I …", "Tell me more!"],
+  ["What do you do during breaks?", "休み時間は何をする？", "I usually …", "With whom?"],
+  ["What do you do first in the morning?", "朝一番に何をする？", "First, I …", "What comes next?"],
+  ["What do you do on your days off?", "休みの日は何をする？", "I usually …", "Who joins you?"],
+  ["How do you practice English?", "英語をどう練習している？", "I …", "How often?"],
+  ["What’s your favorite food?", "好きな食べ物は？", "I love …", "Why?"],
+  ["What’s your favorite drink?", "好きな飲み物は？", "I like …", "Hot or cold?"],
+  ["What snack do you like best?", "一番好きなおやつは？", "I love …", "Where do you buy it?"],
+  ["What food do you dislike?", "苦手な食べ物は？", "I don’t like …", "Why?"],
+  ["What fruit do you like best?", "一番好きな果物は？", "I like …", "How often do you eat it?"],
+  ["What’s your favorite dessert?", "好きなデザートは？", "My favorite is …", "Where can I get it?"],
+  ["What do you put on toast?", "トーストに何をのせる？", "I put …", "What else?"],
+  ["What can you cook?", "何を作れる？", "I can make …", "How do you make it?"],
+  ["What do you like in a rice ball?", "好きなおにぎりの具は？", "I like …", "Why?"],
+  ["What do you order at a café?", "カフェで何を注文する？", "I order …", "How much is it?"],
+  ["What music do you listen to?", "どんな音楽を聴く？", "I listen to …", "When?"],
+  ["What song do you know by heart?", "歌詞を覚えている曲は？", "I know …", "Who sings it?"],
+  ["What’s your favorite movie?", "好きな映画は？", "I love …", "What’s it about?"],
+  ["What do you watch online?", "ネットで何を見る？", "I watch …", "How often?"],
+  ["What games do you play?", "どんなゲームをする？", "I play …", "Who do you play with?"],
+  ["What sport do you like watching?", "見るのが好きなスポーツは？", "I like watching …", "Which team?"],
+  ["What sport do you like playing?", "するのが好きなスポーツは？", "I like playing …", "Where?"],
+  ["What are you good at?", "得意なことは？", "I’m good at …", "How did you learn?"],
+  ["What makes you laugh?", "どんなことで笑う？", "I laugh when …", "Can you give an example?"],
+  ["What do you like to draw?", "何を描くのが好き？", "I like drawing …", "Why?"],
+  ["What’s your favorite season?", "好きな季節は？", "I like …", "What do you do then?"],
+  ["What weather do you like best?", "好きな天気は？", "I like …", "Why?"],
+  ["What’s your favorite animal?", "好きな動物は？", "I love …", "Have you seen one?"],
+  ["What’s your favorite color?", "好きな色は？", "I like …", "What do you own in that color?"],
+  ["What’s your favorite month?", "好きな月は？", "I like …", "What happens then?"],
+  ["What’s your favorite day of the week?", "好きな曜日は？", "I like …", "Why?"],
+  ["What’s your favorite school event?", "好きな学校行事は？", "I like …", "What do you do there?"],
+  ["Where do you like to sit in class?", "教室のどの辺に座りたい？", "I like sitting …", "Why there?"],
+  ["What do you keep in your pencil case?", "筆箱には何が入っている？", "I have …", "How many?"],
+  ["What do you like about your school?", "学校の好きなところは？", "I like …", "Tell me more!"],
+  ["What was the last movie you saw?", "最後に見た映画は？", "I saw …", "Who was in it?"],
+  ["What was the last song you heard?", "最後に聴いた曲は？", "It was …", "Where did you hear it?"],
+  ["What was the last thing you drew?", "最後に描いたものは？", "I drew …", "When?"],
+  ["What was the last game you played?", "最後に遊んだゲームは？", "I played …", "How did it go?"],
+  ["What did you do at lunch yesterday?", "昨日の昼休みに何をした？", "I …", "Where?"],
+  ["What did you like as a child?", "小さい頃は何が好きだった？", "I liked …", "Do you still like it?"],
+  ["What did you play as a child?", "小さい頃は何をして遊んだ？", "I played …", "With whom?"],
+  ["What did you do last summer?", "この前の夏に何をした？", "I …", "How was it?"],
+  ["What did you learn yesterday?", "昨日何を学んだ？", "I learned …", "Was it hard?"],
+  ["What was your first class today?", "今日の最初の授業は？", "It was …", "What did you do?"],
+  ["Which do you prefer, rice or bread?", "ご飯とパン、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, tea or coffee?", "紅茶とコーヒー、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, pizza or burgers?", "ピザとハンバーガー、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, apples or oranges?", "りんごとオレンジ、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, sweet or salty snacks?", "甘いおやつと塩味のおやつ、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, hot or cold drinks?", "温かい飲み物と冷たい飲み物、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, ramen or udon?", "ラーメンとうどん、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, cake or ice cream?", "ケーキとアイス、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, cooking or eating out?", "自炊と外食、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, chocolate or candy?", "チョコとあめ、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, dogs or cats?", "犬と猫、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, summer or winter?", "夏と冬、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, spring or fall?", "春と秋、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, the beach or the mountains?", "海と山、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, sunrise or sunset?", "朝日と夕日、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, rain or snow?", "雨と雪、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, mornings or evenings?", "朝と夕方、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, cities or small towns?", "都会と小さな町、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, trains or buses?", "電車とバス、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, walking or cycling?", "徒歩と自転車、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, reading or watching movies?", "読書と映画鑑賞、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, singing or dancing?", "歌うことと踊ること、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, drawing or taking photos?", "絵を描くことと写真撮影、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, baseball or soccer?", "野球とサッカー、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, running or swimming?", "走ることと泳ぐこと、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, team or individual sports?", "団体競技と個人競技、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, watching or playing sports?", "スポーツ観戦と実際にすること、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, board games or video games?", "ボードゲームとテレビゲーム、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, comedy or horror?", "コメディーとホラー、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, zoos or aquariums?", "動物園と水族館、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, texting or calling?", "メッセージと電話、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, books or e-books?", "紙の本と電子書籍、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, pens or pencils?", "ペンと鉛筆、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, math or English?", "数学と英語、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, art or music?", "美術と音楽、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, speaking or writing?", "話すことと書くこと、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, studying alone or in a group?", "一人での勉強とグループ学習、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, online or in-store shopping?", "ネット通販と店舗での買い物、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, staying in or going out?", "家で過ごすことと外出、どちらが好き？", "I prefer …", "Why?"],
+  ["Which do you prefer, planning or improvising?", "計画を立てることとその場で決めること、どちらが好き？", "I prefer …", "Why?"]
+]
+function pick(items){
+ return items[Math.floor(Math.random()*items.length)]
+}
+function prepareQuestion(){
+ if(g.prompt?.version===2)return
+ const counts=g.askCounts||[0,0,0,0]
+ const listeners=g.p.map((p,i)=>i).filter(i=>i!==g.t&&alive(g.p[i]))
+ const fewest=Math.min(...listeners.map(i=>counts[i]))
+ const asker=g.prompt?.asker??pick(listeners.filter(i=>counts[i]===fewest))
+ const pool=questions.map((_,id)=>id)
+ if(!g.remaining?.length)g.remaining=pool
+ const id=pick(g.remaining.filter(id=>id!==g.lastPrompt))??g.remaining[0]
+ g.prompt={asker,id,version:2}
+}
+const followJapanese = {
+  "Can you give an example?": "例えば？",
+  "Do you still like it?": "今でも好き？",
+  "For how long?": "どのくらいの時間？",
+  "Have you seen one?": "見たことはある？",
+  "Hot or cold?": "温かいのと冷たいの、どっち？",
+  "How did it go?": "どうだった？",
+  "How did you learn?": "どうやって覚えたの？",
+  "How do you make it?": "どうやって作るの？",
+  "How long did it take?": "どのくらいかかった？",
+  "How many?": "いくつ？",
+  "How much is it?": "いくら？",
+  "How much?": "どのくらいの量？",
+  "How often do you eat it?": "どれくらいの頻度で食べる？",
+  "How often?": "どれくらいの頻度で？",
+  "How was it?": "どうだった？",
+  "Is that early for you?": "いつもより早い？",
+  "Is that late for you?": "いつもより遅い？",
+  "Tell me more!": "もっと教えて！",
+  "Was it hard?": "難しかった？",
+  "What comes next?": "次は何をするの？",
+  "What did you do there?": "そこで何をしたの？",
+  "What did you do?": "何をしたの？",
+  "What do you do then?": "そのとき何をするの？",
+  "What do you do there?": "そこで何をするの？",
+  "What do you own in that color?": "その色のもので何を持っている？",
+  "What else?": "ほかには？",
+  "What happens then?": "そのとき何があるの？",
+  "What’s it about?": "どんな内容？",
+  "When?": "いつ？",
+  "Where can I get it?": "どこで買える？",
+  "Where did you hear it?": "どこで聴いたの？",
+  "Where do you buy it?": "どこで買うの？",
+  "Where?": "どこで？",
+  "Which team?": "どのチーム？",
+  "Who do you play with?": "誰と遊ぶの？",
+  "Who joins you?": "誰と一緒にするの？",
+  "Who made it?": "誰が作ったの？",
+  "Who sings it?": "誰が歌っているの？",
+  "Who was in it?": "誰が出演していたの？",
+  "Who were you with?": "誰と一緒だった？",
+  "Why there?": "どうしてそこなの？",
+  "Why?": "どうして？",
+  "With whom?": "誰と？"
+}
+function hint(english,japanese){
+ return '<span class="hint" tabindex="0">'+english+'<span role="tooltip" lang="ja">'+japanese+'</span></span>'
+}
+for(const type of ['pointerover','pointerout']){
+ A.addEventListener(type,event=>{
+  if(event.pointerType!=='mouse')return
+  event.target.closest('.hint')?.classList.toggle('hovered',type==='pointerover')
+ })
+}
+const heldHints=new Map()
+function releaseHint(event){
+ const element=heldHints.get(event.pointerId)
+ if(!element)return
+ heldHints.delete(event.pointerId)
+ element.classList.remove('holding')
+}
+A.addEventListener('pointerdown',event=>{
+ const element=event.target.closest('.hint')
+ if(!element||event.pointerType==='mouse')return
+ element.setPointerCapture(event.pointerId)
+ heldHints.set(event.pointerId,element)
+ element.classList.add('holding')
+})
+for(const type of ['pointerup','pointercancel','lostpointercapture']){
+ window.addEventListener(type,releaseHint,true)
+}
+window.addEventListener('blur',()=>{
+ for(const pointerId of heldHints.keys())releaseHint({pointerId})
+})
+A.addEventListener('contextmenu',event=>{
+ if(event.target.closest('.hint'))event.preventDefault()
+})
+function exchange(){
+ const {asker,id}=g.prompt
+ const [question,translation,starter,follow]=questions[id]
+ return '<div><small style="color:'+colors[asker]+'">PLAYER '+players[asker]+' · ASK</small>'+hint(question,translation)+'</div>'+
+ '<div><small style="color:'+colors[g.t]+'">PLAYER '+players[g.t]+' · ANSWER</small>'+starter+'</div>'+
+ '<div><small>ASK MORE</small>'+hint(follow,followJapanese[follow])+'</div><div>English, please!</div>'
+}
+function strip(){
+ const k=phase()
+ if(k===1&&g.prompt)return exchange()
+ let list=talk[k][1].slice(0,4)
+ if(k===3||k===4||k===5)list=[...list.slice(0,2),talk[0][1][2],talk[0][1][3]]
+ list.push(talk[7][1][0])
+ return list.map(([en])=>'<div>'+en+'</div>').join('')
+}
+function phrases(k=phase(),fromMenu=true){
+ const current=k===1&&g.prompt?questions[g.prompt.id]:null
+ const help=current?'<p><b>'+current[0]+'</b><br>'+current[1]+'<br>'+current[2]+'　／　'+current[3]+'</p>':''
+
+ const tabs=talk.map(([label],i)=>btn(label,'phrases('+i+','+fromMenu+')',i===k?'yellow':'muted')).join('')
+ const lines=talk[k][1].map(([en,ja,who])=>'<div><small>'+who+'</small><b>'+en+'</b><span>'+ja+'</span></div>').join('')
+ pop('<div class="book"><header><h2>発話集</h2><div>'+(fromMenu?btn('メニュー','menu()'):'')+closeBtn+'</div></header><div class="tabs">'+tabs+'</div>'+help+'<section>'+lines+'</section></div>')
+ M.scrollTop=0
+}
+function side(top){return '<section class="side '+(top?'flip':'')+'">'+bar(top)+(top?panel(1)+panel(0):panel(3)+panel(2))+'<aside class="'+(phase()===1&&g.prompt?'exchange':'')+'">'+strip()+'</aside></section>'}
+let upside=false
+function action(i){
+ if(g.end)return winners().includes(players[i])?'WINNER':''
+ if(!alive(g.p[i]))return '<span class="outTag">OUT</span>'
+ if(g.q!=null)return i===g.q?'DOUBT!':''
+if(g.t!==i)return g.d?btn('DOUBT!','doubt('+i+')','dark'):'TOTAL '+total(g.p[i])
+if(g.d)return '<div class=row>'+btn('Edit','declare(0)')+btn('No one doubts me!','resolveTurn(true)','dark')+'</div>'
+return '<div class=row>'+[1,2,3,4].map(n=>btn(n,'declare('+n+')','num dark')).join('')+'</div>'
+}
+function isFullScreen(){
+ return Boolean(document.fullscreenElement || document.webkitFullscreenElement)
+}
+function screenButton(top,withText=false){
+ const active=isFullScreen()
+ const label=active?'全画面表示を終了':'全画面表示'
+ const icon=active?'⤢':'⛶'
+ return '<button class="muted screenToggle" data-text="'+withText+'" aria-pressed="'+active+'" aria-label="'+label+'" title="'+label+'" onclick="toggleScreen('+top+')">'+(withText?label:icon)+'</button>'
+}
+function updateScreenButtons(){
+ const active=isFullScreen()
+ const label=active?'全画面表示を終了':'全画面表示'
+ document.querySelectorAll('.screenToggle').forEach(button=>{
+  button.title=label
+  button.setAttribute('aria-label',label)
+  button.setAttribute('aria-pressed',String(active))
+  button.textContent=button.dataset.text==='true'?label:(active?'⤢':'⛶')
+ })
+}
+async function toggleScreen(top){
+ upside=top
+ if(M.open)M.close()
+ const root=document.documentElement
+ try{
+  if(isFullScreen()){
+   const leave=document.exitFullscreen || document.webkitExitFullscreen
+   await leave.call(document)
+  }else if(root.requestFullscreen){
+   await root.requestFullscreen({navigationUI:'hide'})
+  }else if(root.webkitRequestFullscreen){
+   root.webkitRequestFullscreen()
+  }else{
+   showScreenHelp()
+  }
+ }catch{
+  showScreenHelp()
+ }
+ updateScreenButtons()
+}
+function showScreenHelp(){
+ pop('<h2>全画面表示を切り替えられませんでした</h2><p>iPadでは試遊リンクをSafariで直接開き、もう一度お試しください。</p><p>Safariの共有メニューで「ホーム画面に追加」を選び、「Webアプリとして開く」をオンにして起動する方法もあります。</p>'+closeBtn)
+}
+for(const event of ['fullscreenchange','webkitfullscreenchange']){
+ document.addEventListener(event,updateScreenButtons)
+}
+document.addEventListener('webkitfullscreenerror',showScreenHelp)
+function bar(top){
+ const state=g.d?'says <i>'+g.d+'</i>':'Say a number'
+ const center=g.end?'WIN · '+winners().join(' & '):'PLAYER '+players[g.t]+'<span>'+state+'</span>'
+ const clock=g.deadline&&!g.end?'<time>'+remainingTime()+'</time>':g.end?'END':'TURN '+g.n
+ const controls=g.q!=null?btn('Check roll','openAt('+top+',judge)','yellow'):btn(g.end?'Results':'Menu','openAt('+top+',menu)',g.end?'yellow':'muted')
+ return '<nav><div>'+screenButton(top)+clock+'</div><strong style="--c:'+(g.end?'#ffcf48':colors[g.t])+'">'+center+'</strong><div>'+btn('SPACE STATION','openAt('+top+',station)','dockBtn')+controls+'</div></nav>'
+}
+function openAt(top,fn){upside=top;fn()}
+function race(){
+ const cell=j=>{
+ const label=j===0?'START':j===9?'9 ⚑':j
+ const tokens=[0,1,3,2].map(i=>{
+ const p=g.p[i]
+ return alive(p)&&p.x===j?'<b style="--c:'+colors[i]+'">'+players[i]+'</b>':'<u></u>'
+ }).join('')
+ return '<div class="space"><span>'+label+'</span><div class="pieces">'+tokens+'</div><span>'+label+'</span></div>'
+ }
+ return '<section class="race" aria-label="Shared track">'+Array.from({length:10},(_,j)=>cell(j)).join('')+'</section>'
+}
+function draw(){if(g.d)prepareQuestion();localStorage.setItem(key,JSON.stringify(g));A.innerHTML='<div class=board lang=en>'+side(true)+race()+side(false)+'</div>'}
+function points(i){
+ if(g.end)return '<b>'+total(g.p[i])+' PTS</b>'
+ const n=g.p[i].round||0
+ return '<div class="points"><button class="explain" onclick="openAt('+ (i<2) +',pointHelp)">Points <small>?</small></button><button aria-label="'+players[i]+' minus one point" '+(n?'':'disabled')+' onclick="minus('+i+',false)">−</button><output>'+n+'</output><button aria-label="'+players[i]+' plus one point" onclick="cp('+i+')">＋</button></div>'
+}
+function pointHelp(){pop('<h2>ポイント</h2><p>日本語が出たら “English, please!” と声をかけよう。<br>声をかけた人の「＋」を押すと1点。<br>押し間違えたら「−」で1点戻せます。</p><p>日本語を話した人の減点はありません。<br>声かけは回数制限なし。盤面の数字は今の試合分です。<br>到着点、ボーナス、声かけの合計で優勝が決まります。</p>'+closeBtn)}
+function cp(i){
+ if(!playing())return
+ const p=g.p[i]
+
+ p.round=(p.round||0)+1
+
+ draw()
+}
+function declare(d){if(!playing())return;g.d=d;if(d)prepareQuestion();draw()}
+function doubt(i){if(!playing())return;if(g.q!=null||!g.d||i===g.t)return;g.q=i;draw();openAt(g.t<2,judge)}
+function judge(){pop('<div class=flip><h2>'+players[g.q]+' DOUBT!　'+players[g.t]+' says '+g.d+'</h2>Show us!</div><hr><h2>'+players[g.q]+' calls DOUBT!</h2><p>'+players[g.t]+' says '+g.d+'.<br>Show the die on B. Tap the real roll.</p>'+[1,2,3,4,'×'].map(n=>btn(n,'resolveTurn('+ (n===g.d)+')','num yellow')).join('')+'<p>'+btn('Undo DOUBT','delete g.q;M.close();draw()','muted')+'</p>')}
+function resolveTurn(truth){if(!playing()||!g.d)return;M.close();backup=JSON.stringify(g);let a=truth?g.t:g.q,b=truth?g.q:g.t,p=g.p[a]
+if(b!=null){
+ g.p[b].x=0
+ g.p[b].left--
+}
+p.x+=g.d
+const arrived=p.x>=9
+if(arrived){
+ p.x=0
+ p.goal++
+ p.left--
+ g.docks.push(a)
+ p.arrival+=2*g.docks.length
+}
+if(g.prompt){
+ g.askCounts??=[0,0,0,0]
+ g.askCounts[g.prompt.asker]++
+ g.lastPrompt=g.prompt.id
+ g.remaining=g.remaining.filter(id=>id!==g.prompt.id)
+ delete g.prompt
+}
+
+g.reaction=g.q!=null?(truth?4:3):p.x===0?5:0;delete g.q;delete g.d
+finishTurn(a)
+showLoss(b)
+if(arrived)celebrate(a)
+if(g.end)endStory(1900)
+}
+function finishTurn(i){
+ const rescuers=g.p.map((p,index)=>alive(p)?index:null).filter(index=>index!=null)
+ if(g.p[i].goal===3){
+  g.end='rescue'
+  g.p[i].bonus=10
+ }else if(g.docks.length===8){
+  g.end='full'
+ }else if(rescuers.length===1){
+  g.end='survival'
+  g.p[rescuers[0]].bonus=10
+ }else if(!rescuers.length){
+  g.end='empty'
+ }else{
+  do{g.t=(g.t+1)%4}while(!alive(g.p[g.t]))
+  g.n++
+ }
+}
+const total=p=>p.arrival+p.bonus+p.round
+function winners(){
+ const best=Math.max(...g.p.map(total))
+ return Array.from(players).filter((letter,i)=>total(g.p[i])===best)
+}
+function standings(series=false){
+ const rows=g.p.map((p,i)=>({i,p,score:total(p)+(series?p.carry:0)})).sort((a,b)=>b.score-a.score)
+ return rows.map(({i,p,score})=>{
+  const rank=1+rows.filter(x=>x.score>score).length
+  const detail=series?[p.carry,total(p)]:[p.arrival,p.bonus,p.round]
+  return '<tr class="'+(rank===1?'leader':'')+'"><td>'+rank+'位</td><td><b style="background:'+colors[i]+'">'+players[i]+'</b></td>'+
+   detail.map(value=>'<td>'+value+'</td>').join('')+'<td><strong>'+score+'点</strong></td></tr>'
+ }).join('')
+}
+function menu(series=false){
+ const title=g.end?endNames[g.end]+'　優勝 '+winners().join('・'):'対戦中'
+ const headings=series?'<th>前回まで<th>今回':'<th>到着<th>ボーナス<th>声かけ'
+ pop('<h2>'+title+'</h2>'+btn('今回の得点','menu(false)',series?'':'yellow')+btn('シリーズ累計','menu(true)',series?'yellow':'')+
+ '<table class="scores"><tr><th>順位<th>PLAYER'+headings+'<th>合計</tr>'+standings(series)+'</table>'+
+ (g.end?btn('帰還報告','report()','yellow'):'')+btn('勝利条件','pop(victoryGuide+closeBtn)','muted')+btn('宇宙ステーション','station()')+screenButton(upside,true)+
+ btn('発話集','phrases()')+btn('遊び方','rules()')+btn('ホーム','M.close();home()')+
+ (backup?btn('前の手番に戻す','undo()'):'')+btn(g.end?'次の試合へ':'この試合をやり直す','setup()','yellow')+
+ btn('全消去','setup(true)')+closeBtn)
+}
+function minus(i){
+ if(!playing()||!g.p[i].round)return
+ g.p[i].round--
+ draw()
+}
+function undo(){
+ if(!backup||expire())return
+ const old=JSON.parse(backup)
+ old.p.forEach((p,i)=>p.round=g.p[i].round)
+ g=old
+ backup=null
+ M.close()
+ if(!expire())draw()
+}
+function guidance(){
+ if(face==='×')return 'Say 1–4 → LIE<br>どの数字でも作り話で答えよう'
+ const others=['1','2','3','4'].filter(n=>n!==face)
+ return 'Say '+face+' → TRUTH　正直に答える<br>Say '+others.join(', ')+' → LIE　作り話で答える'
+}
+function dice(){A.innerHTML='<main><b class=gold>TRUST ME!　 /　 SECRET DICE</b><div class=die>'+(face&&!concealed?face:'?')+'</div><h2>'+(!face?'自分だけに見えるようにしよう':concealed?'I rolled a __. Trust me!':guidance())+'</h2><p>'+(!face?'1　2　3　4　×　×':concealed?'DOUBT が出たら公開しよう':'1〜4のどれかを英語で宣言しよう')+'</p><div>'+(!face?btn('ROLL !','roll()','choice yellow'):concealed?btn('出目を公開','concealed=false;dice()','yellow'):btn('出目を隠す','concealed=true;dice()','yellow'))+(face?btn('次の人へ','face=null;concealed=false;dice()','muted'):'')+'</div><div>'+btn('ホーム','home()','muted')+'</div></main>'}
+function roll(){if(face)return;face='1234××'[Math.floor(Math.random()*6)];dice()}
+home()
+</script></html>

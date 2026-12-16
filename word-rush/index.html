@@ -1,0 +1,218 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GIG • WORD RUSH</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#063f37;color:#103d36;font:600 clamp(15px,2.3vmin,22px) system-ui;text-align:center;background-image:radial-gradient(#ffffff16 1px,transparent 1px);background-size:20px 20px}main{min-height:100dvh;display:grid;align-content:center;padding:3vmin;gap:2vmin;margin:auto;max-width:1150px}header,footer{display:flex;align-items:center;justify-content:space-between;color:white;gap:10px}b{font:1000 italic 1.45em Arial;letter-spacing:-1px}i{color:#ff8d43}section{background:#fffbed;border-radius:26px;padding:4vmin;box-shadow:0 6px #032e27}h1,h2{font:1000 italic clamp(44px,12vmin,124px)/1 Arial;letter-spacing:-.065em;margin:3vmin 0}h2{font-size:clamp(32px,7vmin,80px)}small{font-weight:800;letter-spacing:.08em;color:#137963}button{border:none;border-radius:16px;color:#073c34;background:#d6efdf;padding:.85em 1.1em;cursor:pointer;font:800 1em system-ui;touch-action:manipulation}button:active{transform:translateY(3px)}button:hover{filter:brightness(.95)}.go{background:#ff9149}.yes{background:#83efb3}footer button{flex:1;font-size:1.15em}header button{background:#ffffff20;color:white;padding:.5em}article{display:grid;grid-template-columns:repeat(3,1fr);gap:1vmin;margin-top:2vmin}aside{border-radius:14px;background:#eaeae0;color:#626962;display:grid;align-content:center;gap:4px;padding:1.6vmin}aside.on{color:#054e3d;background:#d1f4dc;animation:pop .25s}strong{font-size:1.23em}p{line-height:1.65;margin:2vmin}summary{cursor:pointer}hr{border:1px dashed #14564325;margin:3vmin auto}em{font-style:normal;background:#ffdfb9;padding:.3em .8em;border-radius:30px;display:inline-block}progress{width:100%;height:7px;accent-color:#ff944a}details{margin-top:3vmin} @keyframes pop{50%{transform:scale(1.04)}}@media(orientation:portrait){article{grid-template-columns:1fr}aside{padding:3vw}section{padding:6vw 3vw}footer button{padding:1em .4em}h1{font-size:15vw}}@media(max-height:500px){section{padding:2vmin}h1,h2{margin:1vmin}footer button{padding:.55em}main{gap:1.5vmin}aside{padding:1vmin}}
+
+.word{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;touch-action:manipulation;font:1000 clamp(27px,5.6vmin,44px)/.95 Arial,sans-serif;letter-spacing:-.09em;color:#245c46;background:#fffef9;border-radius:10px;padding:.12em .33em .12em .25em}
+.word:focus-visible{outline:3px solid #ff9149;outline-offset:3px}.word i{font-style:normal;color:#f16125}
+.guide{margin-top:3vmin;background:none;color:#245c46;text-decoration:underline;text-underline-offset:5px;padding:.45em}
+.lesson{display:grid;align-content:center;gap:2.3vmin;min-height:45vmin}
+.lesson h2{font:900 clamp(22px,5.4vmin,55px)/1.3 system-ui;margin:0;letter-spacing:-.04em}
+.demo{border-radius:16px;background:#d6efdf;display:grid;gap:1vmin;padding:2.6vmin;justify-items:center;align-content:center;min-height:17vmin}
+.demo strong{font:900 clamp(20px,4.5vmin,46px)/1.2 Arial,sans-serif}
+.demo span{font-size:1.05em}.demo i{font-style:normal;color:#ad3a0c}
+.dots{display:flex;gap:7px;justify-content:center}.dots span{background:#cddbd2;height:7px;width:22px;border-radius:10px}.dots .current{background:#f16125}
+@media(max-height:500px){.guide{margin:0}hr{margin:1vmin}section{border-radius:16px}.lesson{gap:1.6vmin}header{font-size:14px}}
+
+.categories,.blocks{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3vmin}
+.blocks{grid-template-columns:repeat(6,1fr)}
+.categories button,.blocks button,.all{padding:clamp(8px,2vmin,20px) 3px;border-radius:12px}
+.categories small,.blocks small{display:block;color:inherit;font-size:.78em;margin-top:3px;letter-spacing:0}
+.selected{background:#245c46;color:white}
+.selected:before{content:'✓ ';color:#ffbc7c}
+.rangeTitle{font-size:1.25em;margin-bottom:1.8vmin}
+.all{width:100%;margin-bottom:1.3vmin}
+.rangeLink{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:2vmin auto;max-width:560px;width:100%;padding:.8em;font-size:.95em}
+.rangeLink small{letter-spacing:0;white-space:nowrap}
+@media(max-width:600px){.categories{grid-template-columns:1fr}.blocks{grid-template-columns:repeat(3,1fr)}}
+@media(max-height:500px){.rangeLink{margin:1vmin auto;padding:.6em}.blocks button,.all{padding:6px}.rangeTitle{font-size:1em}.all{width:70%}h1{font-size:10vmin}}
+aside.on:nth-child(2){background:#ffe2bb}aside.on:nth-child(3){background:#d8edff}aside.on{line-height:1.25;overflow-wrap:anywhere}aside.on small{letter-spacing:0}aside.on span{font-weight:700} @media(max-height:460px){article{margin-top:1vmin}aside{font-size:clamp(13px,3.7vmin,17px)}}
+h1{font-size:min(12vmin,13.5vw,124px);white-space:nowrap}@media(max-height:500px){h1{font-size:10vmin}}
+.clue{margin-top:1vmin;font-weight:750;font-size:1.14em;line-height:1.22;border-radius:14px}
+aside.on div{font-weight:700}aside.on div span{display:block;text-align:left}aside.on:nth-child(3) div{margin:auto}
+section:has(.clue){padding:2vmin}section:has(.clue) h2{margin:1vmin auto}
+@media(orientation:portrait){section:has(.clue) aside{padding:1.7vmin}section:has(.clue) article{gap:1.6vmin}}
+@media(orientation:landscape) and (max-height:510px){main:has(.clue){gap:1vmin;padding:1.2vmin 3vmin}section:has(.clue){padding:1vmin 2vmin}section:has(.clue) h2{margin:0 auto;font-size:min(9vmin,7vw)!important}.clue{margin:0;font-size:1em;padding:.15em .5em}section:has(.clue) article{margin-top:1vmin}section:has(.clue) aside{padding:.7vmin;gap:1px}main:has(.clue) footer button{padding:.42em}}
+aside:not(.on){padding:0;background:transparent;display:flex}
+.hintBtn{width:100%;min-height:3.6em;border:2px solid #479b73;background:#e1f6e9;display:grid;place-content:center;gap:.22em;padding:.4em .1em;line-height:1.25}
+.hintBtn small{color:#a43b0e;font-size:.86em;letter-spacing:0}
+.hintBtn:disabled{background:#eee;border-color:#ccc;color:#555;cursor:default}
+.hintBtn:disabled small{color:#555}
+#clock{font-variant-numeric:tabular-nums}
+@keyframes spend{0%,55%{background:#ff9149;color:#112c23}100%{background:transparent}}
+.spent{animation:spend .7s;border-radius:6px}
+@media(orientation:portrait){.hintBtn{min-height:3.3em;display:flex;align-items:center;justify-content:space-between;padding:.5em 1em}}
+section:has(.clue) article{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;margin-top:1.3vmin}
+aside.on:nth-child(6) div{margin:auto}
+aside.on:nth-child(6){background:#d8edff}
+aside.on:nth-child(4),aside.on:nth-child(5){background:#ffedcf}
+section:has(.clue) aside{padding:0;min-height:3.8em}
+section:has(.clue) aside.on{padding:.35em;line-height:1.16}
+section:has(.clue) .hintBtn{min-height:3.8em}
+@media(orientation:portrait){section:has(.clue) article{grid-template-columns:repeat(2,minmax(0,1fr))}section:has(.clue) .hintBtn{display:grid;padding:.35em;justify-content:center}}
+@media(orientation:landscape) and (max-height:550px){section:has(.clue) aside,section:has(.clue) .hintBtn{min-height:2.9em}section:has(.clue) .hintBtn{padding:.35em .1em;display:flex;align-items:center;justify-content:center;gap:.5em}section:has(.clue) aside.on{font-size:clamp(12px,3.4vmin,16px);padding:.25em}section:has(.clue) aside.on small{font-size:.82em}section:has(.clue) aside.on div span{display:inline-block;margin-right:.4em}section:has(.clue) h2{display:inline-block;margin-right:.4em}section:has(.clue)>small{display:block}}
+.hintBtn:disabled{color:#64716d;background:#eeeee7;border:1px solid #d4d9d0}.hintBtn:disabled small{color:#64716d}.hintBtn:not(:disabled){background:#ffddac;border:2px solid #ed7e2e}
+@media(max-height:550px) and (orientation:landscape){section:has(.clue) .hintBtn{flex-wrap:wrap;gap:.12em .4em}}
+footer button:disabled{opacity:.58;cursor:default}header button,.guide,.rangeLink,.categories button,.blocks button,.all{min-height:48px}
+footer{gap:clamp(18px,5vw,64px)}
+footer button{min-height:clamp(60px,10vmin,92px);padding:.6em .3em;font-size:clamp(18px,3vmin,30px)}
+.memberList{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.roster h2,.turnName{font:900 clamp(24px,5vmin,48px)/1.2 system-ui;letter-spacing:0;margin:0}
+.roster,.handoff{max-width:750px;margin:auto}
+.numbers,.names{display:grid;gap:clamp(8px,1.6vmin,16px);margin:2vmin auto}
+.numbers{grid-template-columns:repeat(5,1fr)}
+.numbers button{padding:.4em 0;min-height:52px;border-radius:12px}
+.numbers [aria-pressed=true]{background:#245c46;color:white}
+.names{grid-template-columns:repeat(2,minmax(0,1fr))}
+.names label{display:flex;align-items:center;gap:8px}
+.names label span{color:#245c46}
+.names input{font:600 max(16px,1em) system-ui;width:100%;min-width:0;padding:12px 8px;min-height:50px;border:2px solid #91b8a6;border-radius:12px;background:white;color:#103d36}
+.names input:focus,button:focus-visible{outline:3px solid #ed7927;outline-offset:2px}
+#notice{font-size:.85em;color:#245c46}.error{color:#a32c12!important}
+.turnName{font-size:clamp(32px,7vmin,74px);overflow-wrap:anywhere;margin:1.6vmin auto 3vmin}
+.handoff p{overflow-wrap:anywhere}
+.role{display:block;margin-top:2vmin;color:#167052}
+.turn{display:block;overflow-wrap:anywhere;font-size:1em;line-height:1.25;letter-spacing:0}
+.turn span{display:inline-block;margin:0 .5em}
+main:has(.clue) footer{gap:clamp(26px,8vw,98px);padding-top:clamp(6px,1vmin,16px)}
+main:has(.clue) footer button{display:flex;justify-content:center;align-items:center;gap:.38em;font-size:clamp(21px,3.5vmin,36px);min-height:clamp(68px,12vmin,108px);padding:.45em .1em;border:2px solid transparent}
+main:has(.clue) footer button span{font:900 .62em Arial}
+main:has(.clue) footer .pass{background:#ffdec1;border-color:#ff9d55;color:#7f3506;flex:.82}
+main:has(.clue) footer .correct{background:#8af3ad;color:#053f31;flex:1.18}
+main:has(.clue) section article{gap:clamp(9px,1.7vmin,18px)}
+main:has(.clue) section article .hintBtn{min-height:clamp(60px,10vmin,96px);font-size:1.05em}
+main:has(.clue) footer{position:sticky;bottom:0;background:#063f37;z-index:1;padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:520px){.names{grid-template-columns:1fr}.names input{padding:9px;min-height:46px}.names{gap:7px}main:has(.clue) footer button{flex-direction:column;gap:3px}.rangeLink{padding:.75em .5em}.turn{font-size:14px}}
+@media(orientation:landscape) and (max-height:550px){
+ main:has(.clue) footer button{min-height:56px;padding:.25em}
+ main:has(.clue) section article .hintBtn{min-height:48px}
+ main:has(.clue) section article{gap:8px 12px}
+ main:has(.clue) footer{padding-top:4px}
+ main:has(.clue) header button{min-height:44px}
+ main:has(.clue) .turn{font-size:13px}
+ .roster h2{font-size:21px}.numbers,.names,.roster p{margin:5px auto}
+ .numbers button,.names input{min-height:44px;padding:5px}
+ .roster p{font-size:14px}
+ footer button{min-height:52px}
+}
+section:has(.clue) h2.longTerm{font-size:clamp(20px,6vmin,52px)!important;line-height:1.07;letter-spacing:-.03em;text-wrap:balance}
+section:has(.clue) aside.on:nth-child(6) span{display:block;text-align:left;line-height:1.25}
+@media(orientation:portrait){section:has(.clue) aside.on:nth-child(6) span{font-size:.92em}}
+.introLine{display:inline-block}
+.demo:has(.sample){padding:0;background:transparent}
+.sample{width:100%;display:grid;gap:1.4vmin;justify-items:center}
+.sample .prompt{font-size:.91em}.sample .prompt strong{font-size:1.25em}
+.sample .line{display:flex;align-items:center;gap:1.8vmin;background:#d6efdf;width:min(100%,760px);padding:1.9vmin 3vmin;border-radius:16px 16px 16px 3px}
+.sample .reply{background:#ffe0ba;border-radius:16px 16px 3px 16px}
+.sample .line span{font-size:.87em;min-width:3.2em;flex-shrink:0}
+.sample .line strong{font-size:clamp(16px,min(4.1vw,4vmin),36px);text-align:left}
+.sample .line b{font:800 1em system-ui;color:#176145;margin-left:auto;white-space:nowrap}
+.goal{margin-top:.7vmin;font-weight:850;color:#215942;word-break:keep-all}
+@media(max-height:480px){.lesson:has(.sample),.sample{gap:5px}.sample .line{padding:5px 12px}.lesson:has(.sample) h2{font-size:21px}.goal{margin-top:0}.sample .line strong{font-size:17px}}
+@media(max-width:480px){.sample .line{padding:14px 8px}.sample .line b{font-size:.85em}.introLine{font-size:.94em}.goal{font-size:.93em;word-break:normal}}
+</style><main id="app"></main><script src="grade1.js"></script><script src="grade2.js"></script><script src="accounting.js"></script><script src="ranges.js"></script><script src="topics.js"></script><script src="hints.js"></script><script>
+const data=`apple りんご 物 It grows on a tree and can be red or green.
+dog 犬 動物 This pet barks.
+school 学校 場所 Students go here to learn.`.split('\n').map(x=>{let [w,j,k,...h]=x.split(' ');return {w,j,k,h:h.join(' ')}})
+let n=4,deck,miss,mode,left,turn,skip,active,last,age,q,count,frame,wait,ok
+let inRound=false
+function leaveForGig(){
+ if(!inRound)return true
+ const leave=window.confirm('ゲームを終了してGIGの一覧に戻りますか？')
+ if(!leave&&active)last=performance.now()
+ return leave
+}
+const view=(body,buttons='',top='CHAIN MODE')=>{app.innerHTML='<header><a class="word" href="../" aria-label="GIGのゲーム一覧に戻る" title="GIGのゲーム一覧に戻る" onclick="return leaveForGig()">G<i>I</i>G</a>'+top+'<button onclick="pauseGame()">Ⅱ 中断</button></header><section>'+body+'</section><footer>'+buttons+'</footer>';if(typeof window!=='undefined')window.scrollTo(0,0)}
+const btn=(label,action,cls='')=>'<button class="'+cls+'" onclick="'+action+'">'+label+'</button>'
+let names=[],draftNames=[],pendingMode=null
+function safeName(name){
+ return name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+}
+function player(i){return safeName(names[i])}
+function home(){
+ inRound=false;
+ clearTimeout(wait);cancelAnimationFrame(frame);active=false
+ const members=names.length===n?names.map(safeName).join(' ・ '):'人数・名前を登録'
+ view(`<small>CHAIN MODE　 /　 180 SEC</small><h1>WORD <i>RUSH</i></h1>
+ <button class="rangeLink" onclick="ranges()"><small>出題範囲</small><span>${summary()}</span><small>変更 ›</small></button>
+ <button class="rangeLink" onclick="setup(null)"><small>${names.length?("参加者　"+n+"人"):"参加者"}</small><span class="memberList">${members}</span><small>変更 ›</small></button>
+ <div><button class="guide" onclick="guide(0)">遊び方を見る →</button></div>`,btn('練習 3問','start(0)')+btn('本番スタート →','start(1)','go'))
+ document.querySelector('header').lastChild.replaceWith('2〜6人・1台')
+}
+function setup(m){
+ pendingMode=m
+ draftNames=Array.from({length:6},(_,i)=>names[i]||'')
+ roster(n)
+}
+function roster(size){
+ const options=[2,3,4,5,6].map(x=>'<button aria-pressed="'+(size===x)+'" onclick="roster('+x+')">'+x+'人</button>').join('')
+ const fields=draftNames.slice(0,size).map((value,i)=>`<label><span>${i+1}</span><input aria-label="${i+1}人目の名前" autocomplete="off" maxlength="10" placeholder="ニックネーム" value="${safeName(value)}" oninput="draftNames[${i}]=this.value;clearError()" enterkeyhint="${i+1===size?'done':'next'}" onkeydown="advanceField(event,${i},${size})"></label>`).join('')
+ const action=pendingMode===null?'決定':pendingMode===0?'練習へ →':'本番へ →'
+ view(`<div class="roster"><h2>メンバー登録</h2><div class="numbers">${options}</div><p>${size===2?'2人で交互に答えます。':'座っている順に、時計回りで入力。'}</p><div class="names">${fields}</div><div id="notice" role="status">名前はページを再読み込みすると消えます。</div></div>`,btn('戻る','home()')+btn(action,'register('+size+')','go'),'WORD RUSH')
+ const close=document.querySelector('header button');close.textContent='閉じる';close.onclick=home
+}
+function advanceField(e,i,size){
+ if(e.key!=='Enter'||e.isComposing||e.keyCode===229)return
+ e.preventDefault()
+ if(i+1<size)document.querySelectorAll('.names input')[i+1].focus()
+ else e.target.blur()
+}
+function clearError(){
+ const msg=document.getElementById('notice')
+ msg.textContent='名前はページを再読み込みすると消えます。';msg.className=''
+}
+function register(size){
+ const values=draftNames.slice(0,size).map(x=>x.trim())
+ const keys=values.map(x=>x.normalize('NFKC').toLowerCase().replace(/[\s\u200b-\u200f]/g,''))
+ const bad=keys.findIndex((v,i)=>!v||keys.indexOf(v)!==i)
+ if(bad!==-1){
+  const msg=document.getElementById('notice')
+  msg.textContent=keys[bad]?'同じ名前です。区別できる名前にしてください。':(bad+1)+'人目の名前を入力してください。'
+  msg.className='error';document.querySelectorAll('.names input')[bad].focus();return
+ }
+ names=values;n=size;draftNames=[]
+ if(pendingMode===null)home();else start(pendingMode)
+}
+const lessons=[
+['英語のヒントで、<wbr>お題を当てよう！','<span class="introLine">お題が見える仲間が英語で説明し、</span><span class="introLine">見えない1人が英語で答えます。</span>',
+`<div class="sample"><div class="prompt">仲間だけに見えるお題　<strong>customer</strong>（お客さん）</div>
+<div class="line"><span>仲間</span><strong>“This person buys things.”</strong></div>
+<div class="line reply"><span>回答者</span><strong>“Customer!”</strong><b>✓ 正解</b></div>
+<div class="goal">交代しながら、<wbr>180秒でチームの正解数を伸ばそう！</div></div>`],
+['名前を登録しよう','2〜6人で1台。ニックネームでOK！','<span>2人なら交互に回答</span><strong>ユイ　⇄　ソラ</strong><span>3人以上は時計回りに入力します。</span>'],
+['画面を仲間に向けよう','回答者だけがお題を見ないようにします。','<span>仲間に見えるお題</span><strong>customer</strong><span>顧客・お客</span>'],
+['英語で伝えよう','お題の単語と日本語は使わずに説明します。','<span>何と言えばいいか迷ったら、画面の英文を読もう。</span><strong>“This person buys things.”</strong>'],
+['仲間がタップして交代','次に表示された名前の人に端末を渡します。','<span><b style="font-size:1em">CORRECT</b>　正解で交代</span><span><i>PASS</i>　2回続いたら交代</span><span>交代中は時計が止まります。</span>'],
+['ヒント1枚で −3秒','①から順にタップ。開いたヒントは残ります。','<span>① カテゴリー → ② 品詞 → ③ 関連語</span><strong>1:20 → 1:17</strong><span>④ 追加ヒント → ⑤ 最初の2文字 → ⑥ 英語の3択</span>'],
+['カテゴリーで答えを絞ろう','customer のヒントを読んでみよう。','<span>カテゴリー</span><strong>It’s a person.</strong><span>関連語　Shop, money, service.</span>'],
+['⑥で3択に挑戦','最初の2文字は全部同じ。3つとも読み上げよう。','<span>A · culture　 B · customer　 C · custom</span><strong>“Customer!”</strong>'],
+['まずは3問、練習しよう！','正解したら、次の人が回答者です。','<span>本番はチームで180秒！</span><span>パスしたお題は最後に再挑戦できます。</span>']]
+function guide(k){
+const [title,desc,demo]=lessons[k],last=k===lessons.length-1
+view('<div class="lesson"><h2>'+title+'</h2><div>'+desc+'</div><div class="demo">'+demo+'</div><div class="dots">'+lessons.map((_,j)=>'<span class="'+(k===j?'current':'')+'"></span>').join('')+'</div></div>',btn('← 戻る',k?'guide('+(k-1)+')':'home()')+(last?btn('3問練習する','start(0)','go'):btn('次へ →','guide('+(k+1)+')','go')),'遊び方　'+(k+1)+' / '+lessons.length)
+const close=document.querySelector('header button');close.textContent='閉じる';close.onclick=home
+}
+
+function start(m){if(names.length!==n)return setup(m);inRound=true;mode=m;deck=m===0?data.slice(0,3):m===1?pool():miss.slice();if(m)for(let i=deck.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}miss=[];count=deck.length;left=180;turn=skip=ok=0;ready(['練習 3問',summary(),'もう一度挑戦'][m])}
+function ready(msg){
+ const others=names.map((v,i)=>i===turn?'':safeName(v)).filter(Boolean).join(' ・ ')
+ view(`<div class="handoff"><small>${msg}</small><span class="role">答える人</span><h2 class="turnName">${player(turn)}</h2><p>説明する人　${others}</p>説明する人に画面を向けてください。</div>`,btn('READY →','next()','yes'))
+ // Prevent a second tap on CORRECT from skipping the handoff.
+ const button=document.querySelector('footer button')
+ button.disabled=true
+ setTimeout(()=>{button.disabled=false},450)
+}
+function next(){view('<h2>1</h2>英語で説明しよう！');wait=setTimeout(()=>{draw()},1000)}
+function play(){active=true;view(`<small class="turn"><span>回答　${player(turn)}</span><span>${n===2?'説明　'+player(1-turn):'次の回答　'+player((turn+1)%n)}</span></small><h2 class="${q.w.length>13?"longTerm":""}" style="font-size:min(${120/q.w.length}vw,12vmin,110px);font-style:normal;overflow-wrap:anywhere">${q.w}</h2><strong>${q.j}</strong><br><em class="clue">${q.h}</em><article>${q.cards.map(()=>'<aside></aside>').join('')}</article>`,btn('↷ パス <span>PASS</span>','answer(false)','pass')+btn('✓ 正解 <span>CORRECT</span>','answer(true)','correct'),'<span id="clock"></span>');last=performance.now();tick()}
+function tick(){if(!active)return;let now=performance.now(),d=(now-last)/1000;last=now;left-=d;age+=d;if(left<=0){miss.push(q);end();return}let t=Math.ceil(left);document.getElementById('clock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+'　'+ok+'問正解';const blocked=left<=3
+document.querySelectorAll('aside').forEach((el,i)=>{
+ const state=q.opened[i]?'open':i!==q.opened.indexOf(false)?'locked':blocked?'blocked':'ready'
+ if(el.dataset.state===state)return
+ el.dataset.state=state
+ reveal(el,i,state)
+});frame=requestAnimationFrame(tick)}
+function answer(y){if(!active)return;cancelAnimationFrame(frame);active=false;if(y){ok++;skip=0}else{skip++;miss.push(q)}if(!deck.length)return end();if(y||skip===2){skip=0;turn=(turn+1)%n;ready(y?'正解！ 計'+ok+'問　交代です':'2回パス・次の人へ')}else{view('<h2>PASS</h2>次も回答は '+player(turn));wait=setTimeout(()=>{draw()},750)}}
+function pauseGame(){if(!active){if(confirm('ゲームを終了しますか？'))home();return}active=false;cancelAnimationFrame(frame);view('<h2>PAUSE</h2>回答　'+player(turn)+'<p>画面を仲間に向けて再開</p>',btn('終了','end()')+btn('再開','play()','yes'))}
+document.onvisibilitychange=()=>{if(document.hidden&&active)pauseGame()}
+function end(){inRound=false;active=false;cancelAnimationFrame(frame);view('<small>'+['練習','本番','再挑戦'][mode]+'終了</small><h2>'+ok+'問正解</h2>復習 '+miss.length+' 問',btn('ホーム','home()')+(miss.length?btn('復習に挑戦','start(2)','go'):btn(mode===1?'もう一度':'本番へ','start(1)','yes')));if(miss.length)app.insertAdjacentHTML('beforeend','<section>復習リスト'+miss.map(a=>'<hr><strong>'+a.w+'　'+a.j+'</strong><br>'+a.h).join('')+'</section>');document.querySelector('header button').remove()}
+home()
+</script></html>

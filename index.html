@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIG｜Games Inspire Growth｜英語学習ゲーム</title>
+<meta name="description" content="全商英検のGOIMON、英語で駆け引きを楽しむTRUST ME!、仲間のヒントでお題を当てるWORD RUSH。授業でも自習でも使える英語ゲーム集。">
+<style>
+*{box-sizing:border-box}
+:root{--green:#245c46;--orange:#f16125;--ink:#102620}
+body{margin:0;background:#fffef9;color:var(--ink);font:600 16px/1.65 system-ui,sans-serif}
+main,header,footer{width:min(1120px,91%);margin:auto}
+header,footer,.head,.info{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{height:88px;border-bottom:1px solid #cbd8ce}
+.word{font:1000 44px/.95 Arial,sans-serif;letter-spacing:-.09em;color:var(--green)}
+.word i{font-style:normal;color:var(--orange)}
+button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer}
+header button{font-size:14px;padding:10px 0}
+.head{padding:42px 0 30px;align-items:end}
+h1{margin:0;font:1000 clamp(40px,6.5vw,84px)/.98 Arial,sans-serif;letter-spacing:-.07em;color:var(--green)}
+h1 span{color:var(--orange)}
+.head p{margin:12px 0 0;font-weight:650;letter-spacing:.045em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+a{color:inherit;text-decoration:none;border-radius:24px;overflow:hidden;display:block;border:1px solid #d5ddd6;background:white;transition:transform .2s}
+a:hover{transform:translateY(-4px)}
+.cover{height:clamp(210px,23vw,295px);position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;background:#bfe6ce}
+.cover:before,.cover:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff80;border-radius:50%;width:83%;aspect-ratio:1;left:39%;background:#ffffff36}
+.cover:after{width:63%;left:49%;background:#fff9d5a8}
+.logo{width:57%;margin-left:4%}
+.hero{position:absolute;width:39%;right:1%;height:94%;object-fit:contain;filter:drop-shadow(0 8px 0 #163e3720)}
+.space{background:radial-gradient(#ffffffaa 1px,transparent 1.5px) 0 0/35px 35px,linear-gradient(135deg,#102620,#245c46)}
+.space:before{background:#ffffff0b;transform:scaleY(.47) rotate(-24deg)}
+.space:after{width:42%;left:55%;background:var(--orange);border:none}
+.space b{margin-left:7%;color:white;font:italic 1000 clamp(44px,6.3vw,78px)/.85 Arial;letter-spacing:-.07em;text-shadow:0 5px #081e19}
+.space em{color:#ff945a}
+.space .hero{width:30%;right:8%;transform:rotate(15deg)}
+.copy{padding:24px 6%}
+h2{font:950 26px/1.3 Arial;margin:0;letter-spacing:-.04em}
+.copy p{font-weight:500;min-height:3.4em;margin:10px 0 20px;color:#354b42}
+.info{border-top:1px solid #e1e8e3;padding-top:16px;font-size:14px}
+.play{background:var(--green);color:white;padding:9px 20px;border-radius:30px;font:bold 15px/1.6 Arial}
+a:nth-child(2) .play{background:var(--orange);color:#191c17}
+footer{padding:32px 0;color:#52675e;font-size:13px}
+dialog{width:min(92%,560px);border:none;border-radius:20px;color:inherit;padding:28px}
+dialog::backdrop{background:#102620bb}
+dialog button{background:var(--green);color:white;border-radius:22px;padding:8px 20px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}header{height:68px}.head{padding:28px 0 22px}.head p{font-size:14px}.cover{height:48vw}.space b{font-size:13vw}.copy{padding:18px}.copy p{min-height:0;font-size:15px}.info{font-size:13px}.play{padding:8px 15px}}
+
+.grid>a{display:flex;flex-direction:column}
+.copy{flex:1;display:flex;flex-direction:column}
+.info{margin-top:auto}
+.grid>a:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
+.rush{background:radial-gradient(#7b320520 1px,transparent 1.5px) 0 0/14px 14px,linear-gradient(120deg,#ffbe72,#ff8b47)}
+.rush:before{background:#fff6da4a;border:0}
+.rush:after{background:#ffedbe;border:0;width:50%;left:52%}
+.rush b{font:italic 1000 11vw/.89 Arial;letter-spacing:-.075em;color:#153e31;margin-left:6%;text-shadow:0 3px #ffefe1}
+.rush em{color:#fffdf4;text-shadow:0 4px #a23d13}
+.rush svg{width:41%;position:absolute;right:2%;transform:rotate(14deg)}
+@media(min-width:741px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.65vw,22px)}
+ .cover{height:clamp(150px,17vw,208px)}
+ .space b,.rush b{font-size:clamp(34px,4.3vw,53px)}
+ .copy{padding:20px 5%}
+ .info{gap:4px;font-size:clamp(12px,1.25vw,14px);white-space:nowrap}
+ .play{font-size:14px;padding:9px clamp(10px,1.2vw,17px)}
+}
+@media(min-width:741px) and (max-width:950px){.info{align-items:flex-start;flex-direction:column;gap:10px}.play{align-self:stretch;text-align:center}.copy p{font-size:14px}h2{font-size:22px}}
+@media(max-width:365px){.info{font-size:12px;gap:4px}.play{padding:8px 12px}}
+</style>
+<header><div class="word">G<i>I</i>G</div><button onclick="document.querySelector('dialog').showModal()">先生向けガイド　↗</button></header>
+<main>
+<div class="head"><div><h1>Games Inspire <span>Growth.</span></h1><p>ひとりでも、みんなでも。英語で遊ぼう。</p></div></div>
+<section class="grid" aria-label="ゲームを選ぶ">
+<a href="https://leaeningenglishforzenshoezam.github.io/zensho-english/">
+<div class="cover"><img class="logo" src="logo.webp" alt=""><img class="hero" src="fenne.png" alt="相棒のフェネ"></div>
+<div class="copy"><h2>GOIMON</h2><p>相棒を育てながら、全商英検1級・2級に挑戦。単語やリスニングを練習して、ダンジョンを攻略しよう。</p>
+<div class="info">1人　／　端末1台<span class="play">PLAY　↗</span></div></div></a>
+<a href="./trust-me/index.html">
+<div class="cover space"><b>TRUST<br><em>ME!</em></b><img class="hero" src="crew.svg" alt="宇宙飛行士"></div>
+<div class="copy"><h2>TRUST ME!</h2><p>その英語、本当？　ダイスの出目を隠して、質問と答えで駆け引き。宇宙飛行士を救出しよう。</p>
+<div class="info">4人　／　タブレット2台<span class="play">PLAY　→</span></div></div></a>
+<a href="./word-rush/index.html">
+<div class="cover rush" aria-hidden="true"><b>WORD<br><em>RUSH</em></b>
+<svg viewBox="0 0 170 190" fill="none" stroke="#153e31" stroke-linecap="round" stroke-width="7">
+<path d="M85 135v30m-30 5h60M33 81v10a52 52 0 0 0 104 0V81"/>
+<rect x="49" y="20" width="72" height="105" rx="36" fill="#fffdf0"/>
+<path d="M50 83h70v7a35 35 0 0 1-70 0z" fill="#32725a"/>
+<path d="M51 50h17m-18 16h18m51-16h-17m18 16h-18"/>
+<path d="M27 55 10 48m24-10L22 24m116 14 12-16m-7 33 17-8" stroke="#df4d15"/>
+<circle cx="85" cy="100" r="6" fill="#ffad56" stroke="none"/>
+</svg></div>
+<div class="copy"><h2>WORD RUSH</h2><p>答えを知らないのは、君だけ。仲間の英語のヒントを聞いて、180秒で何問当てられる？</p>
+<div class="info">2〜6人　／　端末1台<span class="play">PLAY　→</span></div></div></a>
+</section>
+</main>
+<footer>GIG　/　English × Gamification</footer>
+<dialog><h2>授業での使い方</h2><p><b>GOIMON　個人練習</b><br>生徒が各自の端末で級を選びます。授業の冒頭なら、全員で同じ範囲の単語クイズに取り組めます。</p><p><b>TRUST ME!　英語でのやり取り</b><br>4人で向かい合い、2台で同じゲームを開きます。中央の端末は「A ゲーム盤」、手渡す端末は「B ダイス」を選びます。</p><p>初回は遊び方の練習後に制限時間を選べます。質問の英語は長押しで日本語訳を確認できます。</p><p><b>WORD RUSH　英語でお題当て</b><br>2〜6人で1台を使います。回答者は画面を仲間に向け、仲間は英語でお題を説明します。初回は練習3問から始められます。</p><form method="dialog"><button>閉じる</button></form></dialog>
+</html>
