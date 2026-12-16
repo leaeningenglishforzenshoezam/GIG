@@ -159,33 +159,69 @@ dialog:has(.lesson){width:min(700px,96vw);padding:0;overflow:hidden}
 .endList>*{padding:.4em 0;border-top:1px solid #11223b24}
 .endList b{padding-left:.7em;color:#165078;text-align:right;align-content:center}
 @media(max-width:540px){.endList{grid-template-columns:1fr}.endList span:empty{display:none}.endList b{border:0;padding:0 0 .4em;text-align:left}}
+
+.countGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;margin:1.5em auto}
+.countChoice{background:#ffcf48;font-size:clamp(20px,4vmin,36px);padding:.7em .15em}
+.countChoice small{display:block;font-size:clamp(11px,1.7vmin,17px);margin-top:.5em}
+.side nav,.side aside{grid-column:1/-1}
+.side{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lanes1{grid-template-columns:1fr}
+.lanes1 article{width:65%;justify-self:center}
+.lanes3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lanes3 article{padding:.3vmin .7vw}
+.lanes3 header{display:contents}
+.lanes3 article{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;align-items:center;font-size:min(1.7vw,2.4vmin)}
+.lanes3 header b{font-size:1.75vw}
+.lanes3 .crew{grid-area:2/1/3/-1;min-width:0;width:15vw;margin:0}
+.lanes3 .points{grid-area:1/2;justify-self:end}
+.lanes3 footer{display:flex;grid-row:3;grid-column:1/-1;justify-content:center;min-height:44px}
+.lanes3 footer .goalFaces{position:absolute;right:.8vw;top:50%;transform:translateY(-50%)}
+.lanes3 .goalFaces{grid-area:2/2;justify-self:end;font-size:1.25vw}
+.lanes3 .goalFaces svg{width:2.1vw}
+.lanes3 .points .explain{font-size:clamp(11px,1.35vw,18px)}
+.lanes3 .row button{min-height:44px}
+.lanes3 .points .explain small{display:none}
+.count3 .pieces b:nth-child(2){transform:none}
+.count3 .pieces>:first-child{grid-column:span 2;width:50%;justify-self:center}
+.count5 .pieces{grid-template-columns:repeat(6,1.46vw);grid-template-rows:repeat(2,2.92vw);gap:.32vmin 0}
+.count5 .pieces>*{grid-column:span 2;margin:1px;font-size:min(2vw,3.4vmin)}
+.count5 .pieces>:first-child{grid-column:2/span 2}
+.count5 .pieces>:nth-child(3){grid-column:1/span 2}
 </style>
 <div id="app"></div><dialog id="modal"></dialog>
 <script>
-const $=id=>document.getElementById(id),A=$('app'),M=$('modal'),players='ABCD',colors=['#ff907a','#82baff','#63dbb8','#d2a7ff'],key='trustTable1'
+const $=id=>document.getElementById(id),A=$('app'),M=$('modal'),players='ABCDE',colors=['#ff907a','#82baff','#63dbb8','#d2a7ff','#ffcf48'],key='trustTable1'
 let g=JSON.parse(localStorage.getItem(key)||'null'),backup,face,concealed=false
 const btn=(label,action,c='')=>'<button class="'+c+'" onclick="'+action+'">'+label+'</button>',closeBtn=btn('閉じる','M.close()','muted')
 function pop(html){M.classList.toggle("flip",upside);M.innerHTML=html;if(!M.open)M.showModal();M.scrollTop=0}
-function home(){upside=false;A.innerHTML='<a class="gigHome" href="../" aria-label="GIGのゲーム一覧に戻る" title="GIGのゲーム一覧に戻る">G<i>I</i>G</a><main><center><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#fff9e9"/><circle cx="25" cy="25" r="10"/><circle cx="75" cy="75" r="10"/><circle cx="50" cy="50" r="12" fill="#fa624a"/></svg></center><h1>TRUST <em>ME!</em></h1><p>4 PLAYERS　 /　 2 TABLETS　 /　 1 BLUFF</p><div class=row>'+btn('A　ゲーム盤<small>'+(g?'続きから遊ぶ':'テーブルの中央に置く')+'</small>','start()','choice yellow')+btn('B　ダイス<small>手番の人に回す</small>','dice()','choice')+'</div><div>'+btn('遊び方','rules()','muted')+' '+btn('発話集','phrases(0,false)','muted')+'</div></main>'}
-function seats(owners=[]){
- const cells=Array.from({length:8},(_,i)=>{
+function home(){upside=false;A.innerHTML='<a class="gigHome" href="../" aria-label="GIGのゲーム一覧に戻る" title="GIGのゲーム一覧に戻る">G<i>I</i>G</a><main><center><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#fff9e9"/><circle cx="25" cy="25" r="10"/><circle cx="75" cy="75" r="10"/><circle cx="50" cy="50" r="12" fill="#fa624a"/></svg></center><h1>TRUST <em>ME!</em></h1><p>3–5 PLAYERS　 /　 2 TABLETS　 /　 1 BLUFF</p><div class=row>'+btn('A　ゲーム盤<small>'+(g?.docks?'人数選択・再開':'人数を選ぶ')+'</small>','start()','choice yellow')+btn('B　ダイス<small>手番の人に回す</small>','dice()','choice')+'</div><div>'+btn('遊び方','chooseCount(false)','muted')+' '+btn('発話集','phrases(0,false)','muted')+'</div></main>'}
+const size=()=>g?.p.length??4
+const capacity=(n=size())=>2*n
+const upper=()=>Math.floor(size()/2)
+function chooseCount(launch=true){
+ const cards=[3,4,5].map(n=>btn(n+'人<small>上 '+Math.floor(n/2)+'人 ・ 下 '+Math.ceil(n/2)+'人</small>','rules(0,'+launch+','+n+')','countChoice')).join('')
+ const resume=launch&&g?.docks?btn(size()+'人の試合に戻る','M.close();if(!expire())draw()','yellow'):''
+ pop('<h2>何人で遊ぶ？</h2><p>ゲーム盤を横向きに置いて、向かい合おう。</p><div class="countGrid">'+cards+'</div>'+resume+closeBtn)
+}
+function seats(owners=[],n=size()){
+ const cells=Array.from({length:capacity(n)},(_,i)=>{
   const owner=owners[i]
   return owner==null?'<span>○</span>':'<span style="background:'+colors[owner]+'">'+players[owner]+'</span>'
  })
- return '<div class="seats" aria-label="定員8人、現在'+owners.length+'人">'+cells.join('')+'</div>'
+ return '<div class="seats" style="grid-template-columns:repeat('+capacity(n)+',1fr)" aria-label="定員'+capacity(n)+'人、現在'+owners.length+'人">'+cells.join('')+'</div>'
 }
-const lessons=[
+const makeLessons=n=>[
  ['救出指令','「こちら月面基地。聞こえますか？」',`
-  <div class="signal">流星群が接近中。宇宙ステーションはまもなく月を離れます。<br><b>乗れるのは、あと8人です。</b>${seats()}</div>
-  <p>4人がそれぞれ救出隊の隊長になります。各隊に宇宙飛行士が7人います。<b>4チームで、たった8席を共有</b>します。</p>
+  <div class="signal">流星群が接近中。宇宙ステーションはまもなく月を離れます。<br><b>乗れるのは、あと${capacity(n)}人です。</b>${seats([],n)}</div>
+  <p>${n}人がそれぞれ救出隊の隊長になります。各隊に宇宙飛行士が7人います。<b>${n}チームで、たった${capacity(n)}席を共有</b>します。</p>
   <p>無線から聞こえたのは “Trust me!”（信じて！）。でも、ほかの隊長は先に席を取るため、嘘をつくかもしれません。</p>`],
  ['目標','宇宙飛行士を1人ずつ送ろう',`
   <div class="scene fleet">${astronaut()}<div>自分の色の駒を9マス進めると<br>1人が到着し、得点が入ります。</div></div>
-  <p>4チームの到着順で、最初の人は2点、次は4点。遅いほど高得点で、8人目は16点です。</p>
+  <p>全${n}チーム共通の到着順で、最初の人は2点、次は4点。遅いほど高得点で、${capacity(n)}人目は${capacity(n)*2}点です。</p>
   <p>宇宙飛行士は隊ごとに色の違う帰還キーを1本ずつ持っています。<b>同じ色のキーが3本そろうと、緊急ワープが自動で始まります。</b>空席があっても試合終了。その隊に＋10点です。</p>
   <p>最後に合計点が一番高い隊が優勝です。</p>`],
- ['準備','4人で向かい合って座ろう',`
-  <div class="scene"><b>端末A　ゲーム盤</b><br>机の中央に横向きで置きます。自分の手前にある色と文字（A〜D）を確認しましょう。</div>
+ ['準備','上に'+Math.floor(n/2)+'人、下に'+Math.ceil(n/2)+'人で座ろう',`
+  <div class="scene"><b>端末A　ゲーム盤</b><br>机の中央に横向きで置きます。自分の手前にある色と文字（A〜${players[n-1]}）を確認しましょう。</div>
   <div class="scene"><b>端末B　ダイス</b><br>もう1台で同じページを開き「B　ダイス」を選びます。最初はプレイヤーAに渡します。</div>
   <p>ここからは<b>あなたがA</b>になって、最初の1ターンを試しましょう。</p>`],
  ['練習　自分の番','出目は2。今回は4と言ってみよう',`
@@ -211,13 +247,13 @@ const lessons=[
   <div class="scene"><b>今回は嘘 → Cが4マス進む</b><br>Aは今の駒を失います。</div>
   <div class="scene"><b>もし本当に4なら → Aが4マス進む</b><br>最初に疑ったCが今の駒を失います。</div>
   <p>進む数はいつも<b>宣言した数</b>。駒を失った人は次の駒でスタートから。駒が尽きたら交代順から外れます。</p>
-  <p>端末Bで「次の人へ」を押し、盤面に出た人に渡します。順番はA → B → C → Dです。</p>`],
+  <p>端末Bで「次の人へ」を押し、盤面に出た人に渡します。順番は${[...players.slice(0,n)].join(" → ")}です。</p>`],
  ['勝利条件','最後に合計点を比べよう',`
   <p><b>到着点 ＋ ボーナス ＋ 声かけ</b> の合計が最高の人が優勝。同点なら一緒に優勝です。</p>
   <div class="scene"><b>次のどれかで試合終了</b>
     <div class="endList">
       <span>同じチームの3人がゴールする</span><b>そのチームに＋10点</b>
-      <span>全チームで合計8人がゴールする</span><span></span>
+      <span>全チームで合計${capacity(n)}人がゴールする</span><span></span>
       <span>駒が残っているチームが1つになる</span><b>そのチームに＋10点</b>
       <span>制限時間が来る</span><span></span>
     </div>
@@ -225,7 +261,7 @@ const lessons=[
   <p>日本語が出たら <b>“English, please!”</b> と促そう。声をかけた人が自分の <b>Points ＋</b> を押して毎回1点。間違えたら「−」で戻せます。</p>
   <p>空席と次の得点は <b>SPACE STATION</b> で見られます。</p>`],
  ['まとめ　出発前の最終通信','「こちら月面基地。各隊、応答せよ」',`
-  <div class="signal">流星群の先頭が月の裏側に到達。<br>「空席は全隊合わせて<b>8席</b>。同じ隊の<b>帰還キーが3本</b>そろい次第、緊急ワープに入る」</div>
+  <div class="signal">流星群の先頭が月の裏側に到達。<br>「空席は全隊合わせて<b>${capacity(n)}席</b>。同じ隊の<b>帰還キーが3本</b>そろい次第、緊急ワープに入る」</div>
   <div class="scene lines">
    <b>宣言</b><span>出目を隠し、英語で1〜4を宣言。盤面で言った数を押す。</span>
    <b>会話</b><span>ASKの人が質問。<b>数字が本当なら答えも本当、嘘なら作り話。</b></span>
@@ -241,14 +277,14 @@ function report(){
  const leader=players[g.p.findIndex(p=>p.bonus)]
  const opening={
   rescue:leader+'隊の3人目が帰還キーを差し込むと、同じ色のランプが3つ点灯。「緊急ワープ、開始！」流星群が迫る中、ステーションは一瞬で月の軌道を離れました。',
-  full:'8人目のブーツが床に触れました。「全席、搭乗完了！」最後のハッチが閉じます。',
+  full:capacity()+'人目のブーツが床に触れました。「全席、搭乗完了！」最後のハッチが閉じます。',
   survival:leader+'隊から最後の通信が入りました。「こちら'+leader+'隊。これより基地へ戻ります」',
   time:'帰還時刻です。管制室のカウントダウンがゼロになり、ハッチが閉じました。',
   empty:'最後の隊が活動を終えました。管制室が救出信号を止めます。'
  }[g.end]
  const closing=count?'窓の向こうに、青い地球が見えます。船内から最後の通信が届きました。<br>“Thanks for bringing us home.”':'船内は静かなまま。月面基地から次の救出船へ、みんなの交信記録が送られました。'
  pop(`<section class="report"><h2>月面基地より　帰還報告</h2><p>${opening}</p>
- <div class="signal">搭乗 ${count} / 8人${seats(g.docks)}${closing}</div>
+ <div class="signal">搭乗 ${count} / ${capacity()}人${seats(g.docks)}${closing}</div>
  <p>今回の優勝　<b>${winners().join('・')}隊　${Math.max(...g.p.map(total))}点</b></p>
  <div>${btn('得点の内訳','menu()','yellow')}${btn('上下を反転','upside=!upside;report()')}${closeBtn}</div></section>`)
 }
@@ -263,14 +299,15 @@ function tryCall(doubt){
  '見抜いた！ 出目は2。宣言した4と違うので、Cが4マス進み、Aは駒を1つ失います。':
  'ほかの人も信じたら、Aが4マス進みます。嘘でもダウトされなければ成功です。'
 }
-function rules(index=0,launch=false){
+function rules(index=0,launch=false,n=size()){
+ const lessons=makeLessons(n)
  const [label,title,body]=lessons[index]
  const last=index===lessons.length-1
- const step=n=>'rules('+n+','+launch+')'
+ const step=page=>'rules('+page+','+launch+','+n+')'
  const back=index?btn('戻る',step(index-1)):closeBtn
- const next=last?btn(launch?'時間を選ぶ':'閉じる',launch?'setup()':'M.close()','yellow'):
+ const next=last?btn(launch?'時間を選ぶ':'閉じる',launch?'setup(false,'+n+')':'M.close()','yellow'):
   btn('次へ　→',step(index+1),'yellow')
- const skip=last?'':launch?btn('説明をスキップ','setup()'):closeBtn
+ const skip=last?'':launch?btn('説明をスキップ','setup(false,'+n+')'):closeBtn
  pop(`<section class="lesson"><div class="lessonHead"><b>${index+1} / ${lessons.length}　${label}</b>${skip}</div>
  <progress value="${index+1}" max="${lessons.length}"></progress>
  <div class="lessonBody"><h2>${title}</h2>${body}</div>
@@ -278,33 +315,39 @@ function rules(index=0,launch=false){
 }
 function selectedMinutes(){return Number($('minutes').value)}
 const alive=p=>p.left>0
-const endNames={rescue:'3人救出',full:'全8枠に到着',survival:'最後の1人',time:'時間終了',empty:'全員の駒が終了'}
-const victoryGuide=`<div class="guide">
+const endNames={rescue:'3人救出',full:'満員で出発',survival:'最後の1人',time:'時間終了',empty:'全員の駒が終了'}
+const victoryGuide=()=>`<div class="guide">
 <h2>試合終了時に合計点が一番高い人が優勝</h2>
 <p><b>到着点 ＋ ボーナス ＋ 声かけ</b>　同点は同順位</p>
-<p>定員は4チーム合わせて8人。全員共通の到着順で <b>2・4・6・8・10・12・14・16点</b>。到着した宇宙飛行士はステーションに残ります。英語での声かけは1回1点、上限なし。</p>
+<p>定員は${size()}チーム合わせて${capacity()}人。全員共通の到着順で <b>${Array.from({length:capacity()},(_,i)=>2*(i+1)).join("・")}点</b>。到着した宇宙飛行士はステーションに残ります。英語での声かけは1回1点、上限なし。</p>
 <b>次のいずれかで試合終了</b>
 <ul><li>同じ隊の帰還キーが3本そろい緊急ワープ → その隊に <b>＋10点</b></li>
-<li>8枠すべてに到着 → 加算なし</li>
+<li>${capacity()}枠すべてに到着 → 加算なし</li>
 <li>残り駒のある人が1人 → その人に <b>＋10点</b></li>
 <li>時間切れ → その時点の確定点で集計</li></ul>
 <small>同時なら上から優先。メニューやステーションを開いている間も時間は進みます。</small></div>`
-function start(){
- if(!g?.docks)return rules(0,true)
- M.close()
- if(!expire())draw()
+function start(){chooseCount()}
+function setup(reset=false,n=size()){
+ const changed=g&&size()!==n
+ const notice=reset?'試合開始でシリーズの全記録を消去します。':
+ changed?'人数を変えて開始すると、前の試合と累計点はリセットされます。':
+ g&&!g.end?'開始すると進行中の試合をやり直します。':g?.end?'前の試合の得点を引き継ぎます。':''
+ const choices=[0,5,10,15,20,30].map(t=>'<option value="'+t+'" '+(t===(g?.minutes??0)?'selected':'')+'>'+(t?t+'分':'時間無制限')+'</option>').join('')
+ pop(`<h2>${n}人でプレイ</h2>
+ <div class="signal">ステーションの定員は全隊で${capacity(n)}人${seats([],n)}</div>
+ <p>到着点・ボーナス・声かけの合計で勝負！<br>同じ隊が3人救出するか、最後の1隊になれば＋10点で終了。<br>満員・時間切れでも終了します。</p>
+ <label>制限時間　<select id="minutes">${choices}</select></label>
+ <p><small>開始後はメニューを開いていても時間が進みます。</small></p>
+ ${reset?'':btn('人数を変更','chooseCount()')+btn('遊び方','rules(0,true,'+n+')')}
+ <p role="status">${notice}</p>
+ ${btn('試合開始','begin(selectedMinutes(),'+reset+','+n+')','yellow')}${closeBtn}`)
 }
-function setup(reset=false){
- const notice=g&&!g.docks?'旧版の到着順は記録されていないため、新しい試合を開始します。旧版の勝利点と声かけ点はシリーズに引き継ぎます。':
- reset?'開始するとシリーズの全記録を消去します。':g&&!g.end?'開始すると現在の試合分を取り消します。':''
- const choices=[0,5,10,15,20,30].map(n=>'<option value="'+n+'" '+(n===(g?.minutes??0)?'selected':'')+'>'+(n?n+'分':'時間無制限')+'</option>').join('')
- pop('<h2>救出指令</h2><div class="signal">「流星群が接近中。各隊、救出を開始せよ」<br><b>ステーションの定員は4チームで8人</b>'+seats()+'</div><p>到着点 ＋ ボーナス ＋ 声かけの合計で優勝が決まります。<br>同じ隊の3人が到着すると、帰還キーがそろい自動でワープ！<br>8席満員・最後の1隊・時間切れでも終了。<br>3人救出と最後の1隊は達成者に＋10点です。</p><small>開始後はメニューを開いていても時間が進みます。</small><br>'+(reset?'':btn('遊び方を確認','rules(0,true)'))+'<p>'+notice+'</p><label>制限時間　<select id="minutes">'+choices+'</select></label><div>'+btn('試合開始','begin(selectedMinutes(),'+reset+')','yellow')+closeBtn+'</div>')
-}
-function begin(minutes,reset){
+function begin(minutes,reset,n=size()){
  M.close()
  backup=null
- const previous=reset?null:g
- const p=Array.from(players,(_,i)=>{
+ upside=false
+ const previous=reset||size()!==n?null:g
+ const p=Array.from(players.slice(0,n),(_,i)=>{
   const old=previous?.p[i]
   let carry=old?.carry||0
   if(previous?.end)carry+=total(old)
@@ -336,14 +379,14 @@ setInterval(()=>{
 },250)
 function playing(){return !g.end&&!expire()}
 function station(){
- const bays=Array.from({length:8},(_,index)=>{
+ const bays=Array.from({length:capacity()},(_,index)=>{
   const owner=g.docks[index]
   const next=index===g.docks.length&&!g.end
   const suit=astronaut().replace('fill="#fffdf3"','fill="var(--c)"')
   const pilot=owner==null?(next?'NEXT':'·'):suit+' '+players[owner]
   return '<div class="bay '+(next?'next':'')+'" style="--c:'+(colors[owner]||'#bdd5eb')+'"><small>DOCK '+(index+1)+'</small><div>'+pilot+'</div><strong>+'+2*(index+1)+' PTS</strong></div>'
  }).join('')
- pop('<section class="station" lang="en"><header><h2>SPACE STATION · '+g.docks.length+' / 8</h2>'+btn('Close','M.close()')+'</header><div class="bays">'+bays+'</div></section>')
+ pop('<section class="station" lang="en"><header><h2>SPACE STATION · '+g.docks.length+' / '+capacity()+'</h2>'+btn('Close','M.close()')+'</header><div class="bays" style="grid-template-columns:repeat('+size()+',1fr)">'+bays+'</div></section>')
 }
 function celebrate(i){
  for(const side of A.querySelectorAll('.side')){
@@ -568,7 +611,7 @@ function pick(items){
 }
 function prepareQuestion(){
  if(g.prompt?.version===2)return
- const counts=g.askCounts||[0,0,0,0]
+ const counts=g.askCounts||Array(size()).fill(0)
  const listeners=g.p.map((p,i)=>i).filter(i=>i!==g.t&&alive(g.p[i]))
  const fewest=Math.min(...listeners.map(i=>counts[i]))
  const asker=g.prompt?.asker??pick(listeners.filter(i=>counts[i]===fewest))
@@ -678,7 +721,9 @@ function phrases(k=phase(),fromMenu=true){
  pop('<div class="book"><header><h2>発話集</h2><div>'+(fromMenu?btn('メニュー','menu()'):'')+closeBtn+'</div></header><div class="tabs">'+tabs+'</div>'+help+'<section>'+lines+'</section></div>')
  M.scrollTop=0
 }
-function side(top){return '<section class="side '+(top?'flip':'')+'">'+bar(top)+(top?panel(1)+panel(0):panel(3)+panel(2))+'<aside class="'+(phase()===1&&g.prompt?'exchange':'')+'">'+strip()+'</aside></section>'}
+function side(top){
+ const ids=g.p.map((_,i)=>i).filter(i=>(i<upper())===top).reverse()
+ return '<section class="side lanes'+ids.length+(top?' flip':'')+'">'+bar(top)+ids.map(panel).join('')+'<aside class="'+(phase()===1&&g.prompt?'exchange':'')+'">'+strip()+'</aside></section>'}
 let upside=false
 function action(i){
  if(g.end)return winners().includes(players[i])?'WINNER':''
@@ -743,9 +788,11 @@ function bar(top){
 }
 function openAt(top,fn){upside=top;fn()}
 function race(){
+ const ids=g.p.map((_,i)=>i)
+ const order=ids.slice(0,upper()).concat(ids.slice(upper()).reverse())
  const cell=j=>{
  const label=j===0?'START':j===9?'9 ⚑':j
- const tokens=[0,1,3,2].map(i=>{
+ const tokens=order.map(i=>{
  const p=g.p[i]
  return alive(p)&&p.x===j?'<b style="--c:'+colors[i]+'">'+players[i]+'</b>':'<u></u>'
  }).join('')
@@ -753,11 +800,11 @@ function race(){
  }
  return '<section class="race" aria-label="Shared track">'+Array.from({length:10},(_,j)=>cell(j)).join('')+'</section>'
 }
-function draw(){if(g.d)prepareQuestion();localStorage.setItem(key,JSON.stringify(g));A.innerHTML='<div class=board lang=en>'+side(true)+race()+side(false)+'</div>'}
+function draw(){if(g.d)prepareQuestion();localStorage.setItem(key,JSON.stringify(g));A.innerHTML='<div class="board count'+size()+'" lang=en>'+side(true)+race()+side(false)+'</div>'}
 function points(i){
  if(g.end)return '<b>'+total(g.p[i])+' PTS</b>'
  const n=g.p[i].round||0
- return '<div class="points"><button class="explain" onclick="openAt('+ (i<2) +',pointHelp)">Points <small>?</small></button><button aria-label="'+players[i]+' minus one point" '+(n?'':'disabled')+' onclick="minus('+i+',false)">−</button><output>'+n+'</output><button aria-label="'+players[i]+' plus one point" onclick="cp('+i+')">＋</button></div>'
+ return '<div class="points"><button class="explain" onclick="openAt('+ (i<upper()) +',pointHelp)">Points <small>?</small></button><button aria-label="'+players[i]+' minus one point" '+(n?'':'disabled')+' onclick="minus('+i+',false)">−</button><output>'+n+'</output><button aria-label="'+players[i]+' plus one point" onclick="cp('+i+')">＋</button></div>'
 }
 function pointHelp(){pop('<h2>ポイント</h2><p>日本語が出たら “English, please!” と声をかけよう。<br>声をかけた人の「＋」を押すと1点。<br>押し間違えたら「−」で1点戻せます。</p><p>日本語を話した人の減点はありません。<br>声かけは回数制限なし。盤面の数字は今の試合分です。<br>到着点、ボーナス、声かけの合計で優勝が決まります。</p>'+closeBtn)}
 function cp(i){
@@ -769,7 +816,7 @@ function cp(i){
  draw()
 }
 function declare(d){if(!playing())return;g.d=d;if(d)prepareQuestion();draw()}
-function doubt(i){if(!playing())return;if(g.q!=null||!g.d||i===g.t)return;g.q=i;draw();openAt(g.t<2,judge)}
+function doubt(i){if(!playing())return;if(g.q!=null||!g.d||i===g.t)return;g.q=i;draw();openAt(g.t<upper(),judge)}
 function judge(){pop('<div class=flip><h2>'+players[g.q]+' DOUBT!　'+players[g.t]+' says '+g.d+'</h2>Show us!</div><hr><h2>'+players[g.q]+' calls DOUBT!</h2><p>'+players[g.t]+' says '+g.d+'.<br>Show the die on B. Tap the real roll.</p>'+[1,2,3,4,'×'].map(n=>btn(n,'resolveTurn('+ (n===g.d)+')','num yellow')).join('')+'<p>'+btn('Undo DOUBT','delete g.q;M.close();draw()','muted')+'</p>')}
 function resolveTurn(truth){if(!playing()||!g.d)return;M.close();backup=JSON.stringify(g);let a=truth?g.t:g.q,b=truth?g.q:g.t,p=g.p[a]
 if(b!=null){
@@ -786,7 +833,7 @@ if(arrived){
  p.arrival+=2*g.docks.length
 }
 if(g.prompt){
- g.askCounts??=[0,0,0,0]
+ g.askCounts??=Array(size()).fill(0)
  g.askCounts[g.prompt.asker]++
  g.lastPrompt=g.prompt.id
  g.remaining=g.remaining.filter(id=>id!==g.prompt.id)
@@ -804,7 +851,7 @@ function finishTurn(i){
  if(g.p[i].goal===3){
   g.end='rescue'
   g.p[i].bonus=10
- }else if(g.docks.length===8){
+ }else if(g.docks.length===capacity()){
   g.end='full'
  }else if(rescuers.length===1){
   g.end='survival'
@@ -812,14 +859,14 @@ function finishTurn(i){
  }else if(!rescuers.length){
   g.end='empty'
  }else{
-  do{g.t=(g.t+1)%4}while(!alive(g.p[g.t]))
+  do{g.t=(g.t+1)%size()}while(!alive(g.p[g.t]))
   g.n++
  }
 }
 const total=p=>p.arrival+p.bonus+p.round
 function winners(){
  const best=Math.max(...g.p.map(total))
- return Array.from(players).filter((letter,i)=>total(g.p[i])===best)
+ return Array.from(players.slice(0,size())).filter((letter,i)=>total(g.p[i])===best)
 }
 function standings(series=false){
  const rows=g.p.map((p,i)=>({i,p,score:total(p)+(series?p.carry:0)})).sort((a,b)=>b.score-a.score)
@@ -835,7 +882,7 @@ function menu(series=false){
  const headings=series?'<th>前回まで<th>今回':'<th>到着<th>ボーナス<th>声かけ'
  pop('<h2>'+title+'</h2>'+btn('今回の得点','menu(false)',series?'':'yellow')+btn('シリーズ累計','menu(true)',series?'yellow':'')+
  '<table class="scores"><tr><th>順位<th>PLAYER'+headings+'<th>合計</tr>'+standings(series)+'</table>'+
- (g.end?btn('帰還報告','report()','yellow'):'')+btn('勝利条件','pop(victoryGuide+closeBtn)','muted')+btn('宇宙ステーション','station()')+screenButton(upside,true)+
+ (g.end?btn('帰還報告','report()','yellow'):'')+btn('勝利条件','pop(victoryGuide()+closeBtn)','muted')+btn('宇宙ステーション','station()')+screenButton(upside,true)+
  btn('発話集','phrases()')+btn('遊び方','rules()')+btn('ホーム','M.close();home()')+
  (backup?btn('前の手番に戻す','undo()'):'')+btn(g.end?'次の試合へ':'この試合をやり直す','setup()','yellow')+
  btn('全消去','setup(true)')+closeBtn)
