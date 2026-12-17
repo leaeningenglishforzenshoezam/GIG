@@ -27,7 +27,7 @@
 .theater button{background:white;color:#07342e}
 .deck{display:flex;gap:1.5%;justify-content:center;margin:3vh auto;max-width:780px}
 .deck>div{flex:1;max-width:140px;perspective:700px}
-.flip{position:relative;aspect-ratio: .77;margin-top:8px;transform-style:preserve-3d;animation:turnCard .46s var(--delay) both}
+.flip{position:relative;aspect-ratio: .77;margin-top:8px;transform-style:preserve-3d;animation:turnCard .8s var(--delay) both}
 .flip span{position:absolute;inset:0;display:grid;place-items:center;border-radius:12%;background:repeating-linear-gradient(45deg,#176958 0 6px,#11604e 6px 12px);border:2px solid #ffd17d;font:bold clamp(20px,6vw,60px) system-ui;backface-visibility:hidden}
 .flip span+span{transform:rotateY(180deg);background:#fff5db;color:#07342e;box-shadow:0 5px 0 #ff993e}
 @keyframes turnCard{0%{transform:rotateY(0)}60%{transform:translateY(-8px) rotateY(130deg) scale(1.1)}100%{transform:rotateY(180deg)}}
@@ -135,7 +135,7 @@ function settle(r){
  clearTable();
  r.locked=true;r.orderScore=r.order.every((p,j)=>j===0||r.nums[r.order[j-1]]<r.nums[p])?3:0;g.points+=r.orderScore;if(!r.missions.every(m=>m.done))r.englishChoice=false;
  stage=matchMedia('(prefers-reduced-motion: reduce)').matches?'result':'show';
- r.showEnd=Date.now()+g.n*470+1200;render(true)
+ r.showEnd=Date.now()+g.n*1300+1200;render(true)
 }
 function tick(){
  const r=g?.round;
@@ -148,7 +148,7 @@ function tick(){
 }
 function showCards(i){
  const r=R(),ok=r.orderScore===3
- return '<div class="shell" data-side="'+i+'"><section class="theater">'+(ok?Array.from({length:30},(_,k)=>'<i aria-hidden="true" style="left:'+(k*37%100)+'%;background:'+['#ff9842','#ffdb70','#63efb1','#fff'][k%4]+';animation-delay:'+(g.n*470+k%6*45)+'ms"></i>').join(''):'')+'<b>ROUND '+(g.history.length+1)+'　/　THE REVEAL</b><div class="deck">'+r.order.map((p,j)=>'<div style="--delay:'+j*470+'ms"><strong>'+letters[p]+'</strong><div class="flip"><span>?</span><span>'+r.nums[p]+'</span></div></div>').join('')+'</div><h2 style="animation-delay:'+g.n*470+'ms">'+(ok?'Perfect order!　+3 PT':'Not quite!　+0 PT')+'</h2>'+btn('結果を見る ›','skipShow','small')+'</section></div>'
+ return '<div class="shell" data-side="'+i+'"><section class="theater">'+(ok?Array.from({length:30},(_,k)=>'<i aria-hidden="true" style="left:'+(k*37%100)+'%;background:'+['#ff9842','#ffdb70','#63efb1','#fff'][k%4]+';animation-delay:'+(g.n*1300+k%6*45)+'ms"></i>').join(''):'')+'<b>ROUND '+(g.history.length+1)+'　/　THE REVEAL</b><div class="deck">'+r.order.map((p,j)=>'<div style="--delay:'+j*1300+'ms"><strong>'+letters[p]+'</strong><div class="flip"><span>?</span><span>'+r.nums[p]+'</span></div></div>').join('')+'</div><h2 style="animation-delay:'+g.n*1300+'ms">'+(ok?'Perfect order!　+3 PT':'Not quite!　+0 PT')+'</h2>'+btn('結果を見る ›','skipShow','small')+'</section></div>'
 }
 function discussion(i){
  if(R().grace)return '<section class="panel stack"><div class="between"><h2>TIME UP!</h2>'+timer()+'</div><b>最後の並べ替え　小 → 大</b><p>カードを2枚タップして移動。残り0秒で自動確定します。</p>'+board(i,R().order)+btn('並びを確定','lock','accent wide')+'</section>'
