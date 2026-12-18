@@ -1,0 +1,167 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BOMB • GIG</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation}body{margin:0;background:#090d22;color:white;font:700 clamp(13px,2.1vmin,24px) Arial,sans-serif;user-select:none}main{height:100dvh;overflow:hidden;position:relative;background:radial-gradient(#ffffff0e 1px,transparent 1.5px) 0 0/8px 8px,radial-gradient(ellipse at center,#233468,#090d22 78%)}button,input{font:inherit;color:inherit;background:#252d4b;border:1px solid #495372;border-radius:1.5vmin;padding:.65em;cursor:pointer}button{font-weight:900;min-height:42px}button:active{transform:scale(.96)}.yes,.go{background:#ffda41;color:#10132b;border-color:#fff49b;box-shadow:0 4px #ae6605}.go{font-size:1.35em;width:100%;font-style:italic;letter-spacing:.04em}header{position:absolute;top:3%;left:4%;width:92%;display:flex;align-items:center;gap:1em;z-index:2}header strong{font:italic 1000 4.5vmin Arial;letter-spacing:-.08em;color:#54ffbd;margin-right:auto}header button{padding:.44em 1em}.intro{height:100%;display:flex;align-items:center;justify-content:space-evenly;padding-top:6vh}.art{position:relative;width:46%;height:80vh;text-align:center}.art svg{height:66%;width:100%;position:relative;filter:drop-shadow(0 10px 4px #070a1b)}.burst{position:absolute;inset:3% -2% 14%;background:repeating-conic-gradient(#ff4a28 0deg 10deg,#ff7325 10deg 20deg);clip-path:polygon(0 44%,25% 41%,6% 14%,35% 28%,32% 0,51% 25%,73% 1%,68% 29%,96% 17%,76% 44%,100% 47%,79% 61%,97% 90%,63% 77%,60% 100%,38% 76%,8% 95%,23% 62%)}h1{margin:-14vh 0 0;font:italic 1000 min(15vw,24vh)/1 Arial;letter-spacing:-.1em;transform:rotate(-7deg) translateX(-4%);color:#ffda41;-webkit-text-stroke:.7vmin #10112b;paint-order:stroke fill;text-shadow:0 .06em #fe7114,0 .1em #090d22}.tag{display:inline-block;background:white;color:#111431;padding:.3em 1em;font:italic 1000 2.7vmin Arial;transform:rotate(-7deg);margin-top:2vh}.panel{width:min(44vw,72vh);padding:3.4vmin;border-radius:3vmin;background:#151c38;border:1px solid #465077;box-shadow:0 1vh 3vh #0004}.row{display:flex;gap:.55em;align-items:center;margin:1.6vh 0}.row button{flex:1}.line{display:flex;justify-content:space-between;align-items:center}small,label{color:#c5d0eb}.names{display:grid;grid-template-columns:1fr 1fr;gap:1vh;margin-bottom:2vh}input{min-width:0;width:100%;border-left:.5em solid var(--c);cursor:text;padding:.5em;user-select:text}.seat{position:absolute;translate:-50% -50%;width:31vw;height:19vh;background:#121932;border:2px solid var(--c);border-radius:2vmin;display:flex;flex-direction:column;justify-content:space-evenly;padding:0 1.4vmin;color:var(--c)}.active{background:color-mix(in srgb,var(--c) 23%,#11152c);box-shadow:0 0 3vmin var(--c)}.seat button{width:100%;font-size:2.4vmin;min-height:7vh;padding:.38em;color:var(--c);border-color:var(--c);background:#11172c}.seat .send{background:var(--c);color:#0b1025;width:55%}.seat .pass{width:42%;font-size:2vmin}.seat b{font-size:2.6vmin;max-width:68%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.middle{position:absolute;inset:21% 14%;display:flex;flex-direction:column;justify-content:space-between;text-align:center}.topic{height:38%;display:flex;flex-direction:column;justify-content:center;gap:.45vh}.topic strong{font-size:min(3.8vh,2.6vw);line-height:1.08;text-wrap:balance}.phr{font-size:min(2vh,1.4vw);color:#96f1e5}.up{transform:rotate(180deg)}.hub{position:absolute;top:50%;left:50%;translate:-50% -50%;text-align:center;color:#ffdb42;font-size:2.45vmin}.hub button{padding:.3em .7em}.orb{position:absolute;width:13vmin;height:13vmin;translate:-50% -50%;pointer-events:none;z-index:3;filter:drop-shadow(0 0 1vmin orange)}.orb svg{animation:beat var(--beat,.7s) infinite alternate;width:100%}@keyframes beat{to{transform:rotate(10deg) scale(1.14)}}.modal{position:absolute;inset:0;display:grid;place-items:center;background:#080b20ec;z-index:5;text-align:center}.box{width:min(80vw,95vh);padding:4vmin;background:#161e3c;border:1px solid #53648e;border-radius:3vmin}.box h2{font-size:4vmin;color:#ffdb42;margin:1vh 0 3vh}.box p{line-height:1.6}.box button{margin:.5em .2em}.boom{background:repeating-conic-gradient(#e53219 0 10deg,#ff6d15 10deg 20deg);animation:pop .4s}.boom h2{font:italic 1000 10vmin Arial}@keyframes pop{from{scale:1.8;opacity:.4}}.bar{margin:1vh 0;background:#252f51;padding:.55em;border-radius:1vh;animation:rise .4s both}@keyframes rise{from{opacity:0;translate:0 15px}}@media(orientation:portrait){main:after{content:"↻　画面を横向きにしてください";position:absolute;inset:0;display:grid;place-items:center;background:#101632;z-index:20}}
+.seat button.appeal{width:30%;font-size:min(1.65vh,1.2vw);padding:0;min-height:5vh}.active b{max-width:48%}.seat .line span{white-space:nowrap}.hub{font-size:2.25vmin}.seat b{max-width:52%}.seat.active b{max-width:47%}
+
+.seat{height:21vh; padding:0 1.5vmin;border-radius:2.6vmin;font-size:2.8vmin}
+.seat .line{gap:.5vmin}
+.seat b,.seat.active b{font-size:3.2vmin;flex:1;max-width:none}
+.seat .line>span{font-weight:900;font-size:2.85vmin}
+.seat:not(.active){border-color:color-mix(in srgb,var(--c) 68%,#111426)}
+.seat:not(.active) button{font-size:2.85vmin;background:#1c2542;border:0;color:#dce3fa}
+.seat.active{padding-left:min(20vh,14.7vw);background:var(--c);color:#0a1026;border:4px solid white;box-shadow:0 0 3.2vmin var(--c)}
+.active b span{color:#0a1026!important}
+.seat.active button{background:#0c122a;color:white;font-size:3.4vmin;border:0;min-height:8.6vh;padding:.3em 0}
+.seat.active button.pass{font-size:2.65vmin;width:43%;color:#11162b;background:#ffffff9c}
+.seat.active button.appeal{width:auto;font-size:2.15vmin;min-height:5.6vh;padding:0 .4em;color:#090c22;background:transparent;border:2px solid #121830}
+.orb{width:min(18vh,13vw);height:min(18vh,13vw);filter:drop-shadow(0 4px 5px #0007)}
+.orb svg{animation-name:pulse}
+@keyframes pulse{to{transform:rotate(8deg) scale(1.07)}}
+.middle{inset:22.3% 3%}
+main:is([data-n="3"],[data-n="6"]) .middle{inset-inline:16.5%}
+main[data-n="5"] .middle{inset-inline:1% 16.5%}
+.topic{height:41%;gap:.45vh}
+.topic strong{font-size:4.25vmin}
+.topic small{font-size:2.8vmin;color:white}
+.phr{font-size:min(2.55vh,1.74vw);color:#abdfed;line-height:1.15;text-wrap:balance}
+.hub{font-size:3vmin;width:63%;line-height:1.3;white-space:nowrap}
+.hub .hold{position:absolute;right:0;top:50%;translate:0 -50%;min-width:6vh}
+main[data-n="5"] .hub{left:42%}
+main[data-n] .box{font-size:2.7vmin}
+main[data-n] .bar{padding:.38em}
+.panel small{font-size:1.95vmin}
+@media(max-aspect-ratio: 3/2){.seat.active button.pass{font-size:2.3vmin}.seat.active b{font-size:2.8vmin}.hub{font-size:2.45vmin}.topic strong{font-size:3.95vmin}}
+.edge.active b{font-size:2.7vmin}.seat.edge.active button.appeal{padding:0 .2em}.seat.active .line:first-child{gap:.7vmin}.seat.edge.active .line>span{font-size:2.55vmin}
+.hub.special{font:bold min(4.05vh,2.85vw)/1.16 Arial,sans-serif;letter-spacing:-.02em;color:#10132b;display:grid;justify-items:center}
+.special div{background:#ffdb42;padding:0 2.2vmin;box-shadow:0 0 1.7vh #ffaf0038}
+.special div:not(.up){border-radius:0 0 1.2vh 1.2vh}
+.special .hold{color:white;font-size:2.4vmin}
+.seat.active button.doubleStep{font-size:3.15vmin;background:#ffda41;border:.42vh solid #11152c;color:#10132b;box-shadow:0 .32vh #10132b;white-space:nowrap}
+.seat.active.edge button.doubleStep{font-size:2.8vmin}
+.seat.active button.doubleStep:disabled{background:#11152c;color:#fff;cursor:wait;animation:charge .55s linear forwards}
+@keyframes charge{from{box-shadow:inset 0 -.55vh #ffdb42}to{box-shadow:inset 0 -1.2vh #ffdb42}}
+.special{animation:stamp .22s ease-out}
+@keyframes stamp{from{scale:1.25}to{scale:1}}
+</style><main></main><script>
+const root=document.querySelector('main'),colors=['#52ffc2','#ffa34c','#55caff','#ec88ff','#ffe358','#ff708d']
+const bomb=`<svg viewBox="0 0 300 300"><defs><radialGradient id="metal" cx=".32" cy=".22" r=".8"><stop stop-color="#69759e"/><stop offset=".37" stop-color="#263050"/><stop offset=".77" stop-color="#070a1a"/><stop offset=".93" stop-color="#121328"/><stop offset="1" stop-color="#f74f28"/></radialGradient></defs>
+<path d="M186 95Q165 30 216 51T254 27" stroke="#25182a" stroke-width="17" fill="none"/><path d="M186 95Q165 30 216 51T254 27" stroke="#ffd280" stroke-dasharray="6 2" stroke-width="11" fill="none"/>
+<path fill="#ffda32" d="M251 16L266 0 263 18 299 9 273 30 295 47 264 40 260 71 247 43 217 60 236 31 211 23 245 22 238 0Z"/><circle cx="254" cy="29" r="11" fill="white"/>
+<g stroke="#080a1d" stroke-width="6"><rect x="154" y="68" width="63" height="40" rx="9" transform="rotate(21 185 88)" fill="#49557c"/><circle cx="145" cy="185" r="110" fill="url(#metal)"/></g>
+<path d="M66 154Q76 118 118 107" fill="none" stroke="#fff" opacity=".67" stroke-width="12" stroke-linecap="round"/><g transform="rotate(-9 145 185)" fill="#ffdf41"><path d="M85 165L134 189Q91 211 85 165M209 165L160 189Q203 211 209 165"/><path d="M105 214Q146 233 190 210Q152 266 105 214" fill="white"/></g></svg>`
+const topics=`Things you can buy at a convenience store|コンビニで買えるもの
+Things you can find in a classroom|教室にあるもの
+Things you keep in a refrigerator|冷蔵庫に入れるもの
+Animals you can see at a zoo|動物園で見られる動物
+Things you can see at the beach|海辺で見られるもの
+Things you can buy at a 100-yen shop|100円ショップで買えるもの
+Things you can see in winter|冬に見られるもの
+Things you can see in summer|夏に見られるもの
+Things you need for camping|キャンプに必要なもの
+Things you need for a school trip|修学旅行に必要なもの
+Things you need to open a restaurant|飲食店を開くために必要なもの
+Things you can give someone as a birthday present|誕生日にプレゼントできるもの
+Things you would take to a desert island|無人島に持っていくもの
+Things you use when playing sports|スポーツをするときに使うもの
+Things you would want in your dream house|理想の家に欲しいもの
+Things you would buy if you had 10 million yen|1,000万円あったら買いたいもの
+Things you need for a barbecue|バーベキューに必要なもの
+Things that use electricity|電気を使うもの
+Things that make a loud noise|大きな音がするもの
+Things you can wear|身につけられるもの
+Things you can eat with your hands|手で食べられるもの
+Things that are bigger than a car|車より大きいもの
+Things made of wood|木でできているもの
+Things that can fly|空を飛べるもの
+Things you can put in your pocket|ポケットに入れられるもの
+Jobs that require a uniform|制服を着る仕事
+Things you shouldn't do during class|授業中にしてはいけないこと
+Things you can do with a smartphone|スマホでできること
+Things you do before leaving home|家を出る前にすること
+Things you would do if you could use magic|魔法が使えたらしたいこと
+Things you can do with a ball|ボールを使ってできること
+Things you don't want to find in your bedroom|寝室にあったら嫌なもの
+Things you can do without making a sound|音を立てずにできること
+Things made of metal|金属でできているもの
+Things made of plastic|プラスチックでできているもの
+Things you can see in spring|春に見られるもの
+Things you can see in autumn|秋に見られるもの
+Things that float on water|水に浮くもの
+Things that can swim|泳ぐことができるもの
+Things that are smaller than an egg|卵より小さいもの
+Things you can open and close|開けたり閉めたりできるもの
+Things that have numbers on them|数字が書かれているもの
+Things that have buttons|ボタンがついているもの
+Things that give off light|光を放つもの
+Things you can cut with scissors|はさみで切れるもの
+Things that melt|溶けるもの
+Things you can do while sitting down|座ったままできること
+Things you can do with your eyes closed|目を閉じたままできること
+Things you can do with one hand|片手でできること
+Things you can do without using your hands|手を使わずにできること`.split('\n').map(t=>t.split('|'))
+let n=4,max=5,events=true,names=colors.map((_,i)=>'PLAYER '+ 'ABCDEF'[i]),P,r,deck,q,a,dir,mode,last,ev,prev,remaining,total,elapsed,fever,origin,back,start,clock,change,bonus
+const pick=x=>x[Math.floor(Math.random()*x.length)],btn=(title,fn,c='')=>`<button class="${c}" onclick="${fn}">${title}</button>`,players=()=>Array.from({length:n},(_,i)=>i),rank=()=>players().sort((i,j)=>P[j].s-P[i].s),name=i=>`<span style="color:${colors[i]}">${names[i]||'ABCDEF'[i]}</span>`
+function home(){
+mode='home';delete root.dataset.n;root.style.boxShadow='';root.innerHTML=`<header><strong><a href="../" style="color:inherit;text-decoration:none" aria-label="GIGに戻る">‹ GIG</a></strong>${btn('遊び方','rules(0)')}${btn('⛶ 全画面','full()')}</header><div class="intro"><div class="art"><div class="burst"></div>${bomb}<h1>BOMB</h1><div class="tag">THINK FAST. SPEAK FASTER.</div></div><div class="panel"><div class="line">プレイヤー<small>${n===5?'手前右 → 手前左 → 奥左 → 奥右 → 右端':n===4?'手前右 → 手前左 → 奥左 → 奥右':'手前から時計回りに着席'}</small></div><div class="row">${[2,3,4,5,6].map(i=>btn(i,'n='+i+';home()',n==i?'yes':'')).join('')}</div><div class="names">${players().map(i=>`<input aria-label="席${i+1}" style="--c:${colors[i]}" maxlength="9" value="${names[i]}" onfocus="this.select()" oninput="names[${i}]=this.value.replace(/[<>&\x22]/g,'')">`).join('')}</div>ラウンド<div class="row">${[3,5,7,10].map(i=>btn(i,'max='+i+';home()',max==i?'yes':'')).join('')}</div><div class="line" style="margin:2vh 0">特殊イベント${btn(events?'ON':'OFF','events=!events;home()',events?'yes':'')}</div>${btn('START　▶','begin()','go')}</div></div>`.replaceAll('/[<>&"]/g','/[<>&\\x22]/g')}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
+function closeBox(){document.querySelector('.modal')?.remove()}
+function modal(html,c=''){closeBox();root.insertAdjacentHTML('beforeend','<div class="modal '+c+'"><div class="box">'+html+'</div></div>')}
+const phrases='Already said!　 /　 That doesn’t count!　 /　 English, please!　 /　 You didn’t answer!'
+function rules(i){let slides=[['01　席を決めよう','画面を横向きにして机の中央へ。<br>手前の席から時計回りに名前を登録しよう。'],['02　ひとつのお題でつなごう','例えば「動物園の動物」なら Lion! → Zebra! → Bear!<br>自分の番で英語を言ったら SEND で＋1PT。同じ答えは使えない。'],['03　爆発する前に送ろう','爆発したら −5PT。答えが出ないときは PASS。<br>同じラウンドで使うたびに −2、−3、−4、−5PT。'],['04　直前の答えに異議あり！','自分の CHALLENGE を押して英語で指摘。全員で判定しよう。<br>成功なら＋2PT、相手は得点取消と−2PT。失敗なら−2PT。'],['05　DOUBLE は別の答えを2つ','Lion! と言って「① 1つ目」をタップ。爆弾はまだ手元に！<br>Zebra! と言って「② SEND」で＋2PT。途中で PASS すると加点なし。'],['06　最高得点をめざそう','20PTでスタート。最終ラウンドは加点2倍！<br>特殊イベントONでは、独走中の首位に加点なしの防衛ターンも。']][i];modal('<h2>'+slides[0]+'</h2><p>'+slides[1]+'</p>'+btn('閉じる','closeBox()')+(i?btn('戻る','rules('+(i-1)+')'):'')+(i<5?btn('次へ →','rules('+(i+1)+')','yes'):''))}
+function begin(){P=players().map(()=>({s:20,h:0,p:0}));r=0;start=pick(players());deck=topics.slice();next()}
+let firstDone=false,unlockAt=0
+function resetDouble(){firstDone=false;unlockAt=0}
+function next(){resetDouble();r++;q=pick(deck);deck.splice(deck.indexOf(q),1);a=(start+r-1)%n;bonus=r===max?2:1;dir=1;last=null;ev=prev='';fever=elapsed=0;P.forEach(x=>x.p=2);total=remaining=[0,0,12,15,20,25,30][n]+Math.random()*[0,0,13,15,20,20,20][n];mode='ready';board();document.querySelector('.hub').innerHTML=btn('ROUND '+r+' / '+max+'　▶ 開始','ready()','yes')+' '+btn('戻る','home()')}
+function ready(){mode='count';change=5;clock=performance.now();board()}
+function pos(i){let b=[50,89,0],t=[50,11,180],l=[8.5,50,90],u=[91.5,50,-90],bb=[[74.5,88.5,0],[25.5,88.5,0]],tt=[[25.5,11.5,180],[74.5,11.5,180]];return [[],[],[b,t],[b,l,u],[...bb,...tt],[...bb,...tt,u],[...bb,l,...tt,u]][n][i]}
+function spot(i){
+let seat=document.querySelectorAll('.seat')[i],box=seat.getBoundingClientRect(),d=pos(i)[2],rad=d*Math.PI/180
+let offset=seat.offsetWidth/2-Math.min(innerHeight*.102,innerWidth*.074)
+return [(box.left+box.width/2-Math.cos(rad)*offset)*100/innerWidth,(box.top+box.height/2-Math.sin(rad)*offset)*100/innerHeight]}
+const titles={'':'',DOUBLE:'DOUBLE ×2　2つ答える',REVERSE:'REVERSE　逆回転',TARGET:'TARGET　相手を選ぶ',RANDOM:'RANDOM　ランダム',GOLD:'GOLD　3PT',QUICK:'QUICK　3秒で3PT',HUNT:'HUNT　首位防衛 ±0',FEVER:'FEVER　得点2倍'}
+function answerControl(){
+ if(ev!=='DOUBLE')return btn('SEND!','send(false)','send')
+ return btn(firstDone?'② SEND':'① 1つ目',firstDone?'send(false)':'firstAnswer()','send doubleStep')
+}
+function firstAnswer(){
+ if(mode!=='play'||ev!=='DOUBLE'||firstDone)return
+ firstDone=true;unlockAt=performance.now()+550
+ const button=document.querySelector('.doubleStep')
+ button.outerHTML=answerControl()
+ document.querySelector('.doubleStep').disabled=true
+ hud()
+}
+function board(){
+root.dataset.n=n;root.style.setProperty('--turn',colors[a])
+let topic='<div class="phr">'+phrases+'</div><strong>'+q[0]+'</strong><small>'+q[1]+'</small>',top=rank()[0]
+root.innerHTML=players().map(i=>{let [x,y,d]=pos(i),active=i===a,p=P[i];return `<div class="seat ${Math.abs(d)===90?"edge":""} ${active?'active':''}" style="left:${x}%;top:${y}%;rotate:${d}deg;--c:${colors[i]};${Math.abs(d)==90?'width:52vh;height:15vw':'width:47vw'}"><div class="line"><b>${active&&Math.abs(d)===90&&names[i]==='PLAYER '+'ABCDEF'[i]?'ABCDEF'[i]:name(i)}</b>${active&&last?btn("異議!","challenge("+i+")","appeal"):""}<span>${p.s} PT</span></div><div class="line">${active?answerControl()+btn('PASS −'+p.p,'send(true)','pass'):btn('CHALLENGE!','challenge('+i+')')}</div></div>`}).join('')+`<div class="middle"><div class="topic up">${topic}</div><div class="topic">${topic}</div></div><div class="hub"></div><div class="orb">${bomb}</div>`
+let el=document.querySelector('.orb'),[x,y]=spot(a);el.style.left=x+'%';el.style.top=y+'%';el.style.rotate=pos(a)[2]+'deg';if(mode==='fly'){let [ox,oy]=spot(origin);el.animate([{left:ox+'%',top:oy+'%'},{left:'50%',top:'41%'},{left:x+'%',top:y+'%'}],450)}
+hud()}
+function hud(){let h=document.querySelector('.hub');if(mode==='count'){h.innerHTML=(bonus===2?'FINAL ×2　':'READY　')+Math.ceil(change);return}
+if(mode!=='play'&&mode!=='fly')return;
+if(ev==='DOUBLE'&&firstDone&&unlockAt&&performance.now()>=unlockAt){
+ document.querySelector('.doubleStep').disabled=false;unlockAt=0
+}
+let label=fever>0?'FEVER ×2　'+Math.ceil(fever):ev==='QUICK'&&elapsed>=3||ev==='FEVER'?'通常得点':titles[ev];if(ev==='DOUBLE')label=firstDone?'DOUBLE　✓ あと1つ！':'DOUBLE　2つ答えよう！'
+let s=label||name(a)+'　'+(bonus===2?'FINAL ×2':'R'+r+'/'+max)+' '+(dir===1?'↻':'↺')
+if(h.dataset.s!==s){
+ h.dataset.s=s;h.classList.toggle('special',!!label)
+ h.innerHTML='<div class="up">'+s+'</div><div>'+s+'</div>'+btn('Ⅱ','pause()','hold')
+}}
+function roll(){if(!events||fever>0)return '';let u=Math.random()*100,v=u<5?'REVERSE':u<10?'DOUBLE':u<14?'TARGET':u<18?'RANDOM':u<21?'GOLD':u<24?'QUICK':u<25?'FEVER':'';if(v===prev||n===2&&['REVERSE','TARGET','RANDOM'].includes(v))return '';return v}
+function send(pass){if(mode!=='play'||(!pass&&ev==='DOUBLE'&&(!firstDone||performance.now()<unlockAt)))return;let p=P[a],score=pass?-p.p:ev==='HUNT'?0:bonus*(ev==='DOUBLE'||fever>0?2:ev==='GOLD'||ev==='QUICK'&&elapsed<3?3:1);last=pass?null:{i:a,score,dir,ev,back,fever};p.s+=score;if(pass)p.p=Math.min(5,p.p+1);else p.h++
+if(ev==='REVERSE')dir*=-1
+if(ev==='TARGET'&&!pass){mode='target';modal('<h2>次の相手を選ぼう</h2>'+players().filter(i=>i!==a).map(i=>btn(name(i),'move('+i+')')).join(''));return}
+move(ev==='HUNT'?back:ev==='RANDOM'?pick(players().filter(i=>i!==a)):(a+dir+n)%n)}
+function move(i){resetDouble();origin=a;prev=ev;let [f,g]=rank(),gap=P[f].s-P[g].s;let hunt=events&&n>2&&prev!=='HUNT'&&!fever&&a!==f&&i!==f&&Math.random()<Math.min(3,Math.floor(gap/5))*.1;back=i;a=hunt?f:i;ev=hunt?'HUNT':roll();if(ev==='FEVER')fever=10;elapsed=0;mode='fly';change=.45;clock=performance.now();board()}
+function challenge(i){if(mode!=='play')return;if(!last||last.i===i){let el=document.querySelectorAll('.seat')[i].querySelector('button');el.innerText='直前の他の人の回答のみ';setTimeout(()=>el.innerText='CHALLENGE!',900);return}mode='judge';modal('<h2>CHALLENGE!</h2>'+name(i)+' → '+name(last.i)+'<p>'+phrases+'</p>英語で指摘して、みんなで判定しよう。<br>'+['成功','失敗','引き分け'].map((t,j)=>btn(t,'judge('+i+','+j+')',j?'':'yes')).join(''))}
+function judge(i,j){if(!j){resetDouble();P[i].s+=2*bonus;a=last.i;P[a].s-=last.score+2;P[a].h--;dir=last.dir;ev=last.ev;back=last.back;fever=last.fever;elapsed=0}else if(j===1)P[i].s-=2;last=null;resume()}
+function pause(){if(mode!=='play')return;mode='pause';modal('<h2>PAUSE</h2>'+btn('再開','resume()','yes')+btn('全画面','full()')+btn('試合を終了','home()'))}
+function resume(){mode='count';change=3;clock=performance.now();board()}
+function explode(){mode='end';P[a].s-=5;root.style.boxShadow='';modal('<h2>BOOM!</h2><div style="font-size:4vh">'+name(a)+'　−5 PT</div><p>'+P[a].s+' PT</p>'+btn(r===max?'結果発表':'次のラウンド →',r===max?'results()':'next()','yes'),'boom')}
+function results(){modal('<h2>FINAL SCORE</h2>'+rank().map((i,k)=>'<div class="line bar" style="animation-delay:'+(.18*k)+'s"><b>'+(P[i].s===P[rank()[0]].s?'★ ':rank().findIndex(z=>P[z].s===P[i].s)+1+' ')+name(i)+'</b><small>回答 '+P[i].h+'回</small>'+P[i].s+' PT</div>').join('')+btn('もう一度','begin()','yes')+btn('設定へ','home()'))}
+function tick(t){let dt=Math.max(0,(t-clock)/1000);clock=t;if(mode==='count'||mode==='fly'){change-=dt;if(change<=0)mode='play';hud()}else if(mode==='play'||mode==='target'){elapsed+=dt;remaining-=dt;fever=Math.max(0,fever-dt);if(remaining<=0)explode();else{let u=remaining/total;root.style.boxShadow=u<.4?'inset 0 0 '+(12+Math.sin(t/85)*4)+'vh #ff310d99':'';root.style.setProperty('--beat',(.08+u*.65)+'s');hud()}}requestAnimationFrame(tick)}
+window.addEventListener('resize',()=>{let el=document.querySelector('.orb');if(el){let [x,y]=spot(a);el.style.left=x+'%';el.style.top=y+'%'}})
+document.onvisibilitychange=()=>{if(document.hidden)pause();clock=performance.now()}
+home();requestAnimationFrame(tick)
+</script></html>
