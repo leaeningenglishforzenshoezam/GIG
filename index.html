@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GIG｜Games Inspire Growth｜英語学習ゲーム</title>
-<meta name="description" content="全商英検のGOIMON、英語で駆け引きを楽しむTRUST ME!、仲間のヒントでお題を当てるWORD RUSH、暗号で金庫を開けるVAULT、英語で順番を推理するSCALE、英語で答えて爆弾を回すBOMB。授業でも自習でも使える英語ゲーム集。">
+<meta name="description" content="全商英検のGOIMON、英語で駆け引きを楽しむTRUST ME!、仲間のヒントでお題を当てるWORD RUSH、暗号で金庫を開けるVAULT、英語で順番を推理するSCALE、英語で答えて爆弾を回すBOMB、英語で情報を交換して協力するSYNC。授業でも自習でも使える英語ゲーム集。">
 <style>
 *{box-sizing:border-box}
 :root{--green:#245c46;--orange:#f16125;--ink:#102620}
@@ -80,6 +80,10 @@ dialog button{background:var(--green);color:white;border-radius:22px;padding:8px
 .bomb b{margin-left:6%;font:italic 1000 clamp(32px,5.3vw,68px)/1 Arial;letter-spacing:-.075em;color:#ffdc40;text-shadow:0 .06em #ee601f}
 .bomb svg{height:88%;width:41%;position:absolute;right:4%}
 @media(max-width:740px){.bomb b{font-size:11vw}}
+.sync{background:radial-gradient(#93d6cc2b 1px,transparent 1.5px) 0 0/15px 15px,linear-gradient(120deg,#0c1821,#1e3f47);justify-content:space-evenly}
+.sync:before,.sync:after{display:none}
+.sync-brand{width:49%;filter:drop-shadow(0 5px 0 #06101e88)}
+.sync-clock{width:38%;transform:rotate(7deg)}
 </style>
 <header><div class="word">G<i>I</i>G</div><button onclick="document.querySelector('dialog').showModal()">先生向けガイド　↗</button></header>
 <main>
@@ -121,8 +125,16 @@ dialog button{background:var(--green);color:white;border-radius:22px;padding:8px
 <path d="M66 154Q76 118 118 107" fill="none" stroke="#fff" opacity=".67" stroke-width="12" stroke-linecap="round"/><g transform="rotate(-9 145 185)" fill="#ffdf41"><path d="M85 165L134 189Q91 211 85 165M209 165L160 189Q203 211 209 165"/><path d="M105 214Q146 233 190 210Q152 266 105 214" fill="white"/></g></svg></div>
 <div class="copy"><h2>BOMB</h2><p>爆発する前に、英語で答えて次の人へ！ 同じ答えは使えない。仲間の答えもよく聞こう。</p>
 <div class="info">2〜6人　／　タブレット1台<span class="play">PLAY　→</span></div></div></a>
+<a href="./sync/index.html">
+<div class="cover sync" aria-hidden="true"><svg class="sync-brand" viewBox="0 0 338 74" ><g transform="translate(19 2) skewX(-14)" fill="#f3f7f8"><path d="M10 0H75V16H22V27H66L75 36V58L63 70H0V53H54V42H10L0 33V10Z M82 0H105L121 23L137 0H161L131 41V70H110V41Z M165 0H186L220 41V0H240V70H219L185 29V70H165Z M263 0H318V17H272V53H318V70H263L251 58V12Z"/><path fill="#4cebc4" d="M305 26H325V32H305Z"/><path fill="#ff904d" d="M305 38H325V44H305Z"/></g></svg>
+<svg class="sync-clock" viewBox="0 0 184 156">
+<g stroke-width="6" fill="none" stroke-linecap="round"><path stroke="#4cebc4" d="M24 137V65a22 22 0 0 1 22-22h60a19 19 0 0 0 19-19V9"/><path stroke="#ff904d" d="M148 147v-22a21 21 0 0 0-21-21H85a21 21 0 0 1-21-21V14"/></g>
+<rect x="5" y="39" width="174" height="78" rx="14" fill="#344858" stroke="#8098a2" stroke-width="3"/><rect x="14" y="48" width="156" height="60" rx="9" fill="#0a1018"/>
+<path fill="none" stroke="#ff6656" stroke-width="5" stroke-linejoin="bevel" d="M26 60h22v36H26zM82 60H60v18h22v18H60M103 60h22v36h-22zM137 60h22v36h-22z"/><g fill="#ff6656"><circle cx="92.5" cy="70" r="3"/><circle cx="92.5" cy="86" r="3"/></g></svg></div>
+<div class="copy"><h2>SYNC</h2><p>制限時間は5分。自分の画面の手がかりを英語で伝え合い、仲間と一緒にシステムの暴走を止めよう。</p>
+<div class="info">2〜3人　／　1人1台<span class="play">PLAY　→</span></div></div></a>
 </section>
 </main>
 <footer>GIG　/　English × Gamification</footer>
-<dialog><h2>授業での使い方</h2><p><b>GOIMON　個人練習</b><br>生徒が各自の端末で級を選びます。授業の冒頭なら、全員で同じ範囲の単語クイズに取り組めます。</p><p><b>TRUST ME!　英語でのやり取り</b><br>3〜5人で向かい合い、2台で同じゲームを開きます。中央の端末で「A ゲーム盤」を開き、人数を選びます。手渡す端末では「B ダイス」を選びます。</p><p>初回は遊び方の練習後に制限時間を選べます。質問の英語は長押しで日本語訳を確認できます。</p><p><b>WORD RUSH　英語でお題当て</b><br>2〜6人で1台を使います。全商英検1級・2級の厳選名詞と簿記・会計用語から選べます。回答者は画面を仲間に向け、仲間は英語でお題を説明します。初回は練習3問から始められます。</p><p><b>VAULT　英語で連想・推理</b><br>2チームに分かれ、司令官を各1人決めます。全員で見る端末で「A」、司令官用の端末で「B」を選び、同じコードを使います。1台なら地図を見せる間は解読者が目を閉じます。</p><p><b>SCALE　英語で質問・比較</b><br>3〜6人で端末を回し、自分の数字だけを確認します。数字は言わず、お題に合う答えを英語で伝えます。質問で答えの違いを探り、全員で小さい順に並べてから答え合わせをします。</p><p><b>BOMB　英語で連想リレー</b><br>2〜6人で横向きのタブレット1台を囲みます。お題に合う英語を順番に言って、SENDで爆弾を回します。DOUBLEでは異なる答えを2つ、1つずつタップして伝えます。同じ答えが出たらCHALLENGEを押し、英語で指摘しましょう。</p><form method="dialog"><button>閉じる</button></form></dialog>
+<dialog><h2>授業での使い方</h2><p><b>GOIMON　個人練習</b><br>生徒が各自の端末で級を選びます。授業の冒頭なら、全員で同じ範囲の単語クイズに取り組めます。</p><p><b>TRUST ME!　英語でのやり取り</b><br>3〜5人で向かい合い、2台で同じゲームを開きます。中央の端末で「A ゲーム盤」を開き、人数を選びます。手渡す端末では「B ダイス」を選びます。</p><p>初回は遊び方の練習後に制限時間を選べます。質問の英語は長押しで日本語訳を確認できます。</p><p><b>WORD RUSH　英語でお題当て</b><br>2〜6人で1台を使います。全商英検1級・2級の厳選名詞と簿記・会計用語から選べます。回答者は画面を仲間に向け、仲間は英語でお題を説明します。初回は練習3問から始められます。</p><p><b>VAULT　英語で連想・推理</b><br>2チームに分かれ、司令官を各1人決めます。全員で見る端末で「A」、司令官用の端末で「B」を選び、同じコードを使います。1台なら地図を見せる間は解読者が目を閉じます。</p><p><b>SCALE　英語で質問・比較</b><br>3〜6人で端末を回し、自分の数字だけを確認します。数字は言わず、お題に合う答えを英語で伝えます。質問で答えの違いを探り、全員で小さい順に並べてから答え合わせをします。</p><p><b>BOMB　英語で連想リレー</b><br>2〜6人で横向きのタブレット1台を囲みます。お題に合う英語を順番に言って、SENDで爆弾を回します。DOUBLEでは異なる答えを2つ、1つずつタップして伝えます。同じ答えが出たらCHALLENGEを押し、英語で指摘しましょう。</p><p><b>SYNC　英語で情報交換</b><br>2〜3人で1人1台使います。全員で人数・難易度・出題セット・4桁のチームコードをそろえ、別々の役を選んで同時にスタートします。端末間の通信は不要です。</p><p>Perfect Matchでは、Bが条件を伝え、A（3人ならAとC）が表を見て答えます。会話例を参考に番号や金額を聞き返し、Bが候補を1つに絞ります。</p><form method="dialog"><button>閉じる</button></form></dialog>
 </html>
