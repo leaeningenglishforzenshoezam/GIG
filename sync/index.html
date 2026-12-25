@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1014">
+<title>SYNC ｜ GIG</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1014;color:#f5f7f8;font-family:Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;min-height:100svh;font-weight:600}button,input{font:inherit;color:inherit;border:0}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:4px}button:hover{filter:brightness(1.15)}button:active{transform:translateY(2px)}button:disabled{opacity:.55;pointer-events:none}h1,h2,h3,p{margin:0}p{line-height:1.65}button{background:none}#back{position:fixed;inset:0;width:100%;height:100%;z-index:-1}header,footer,.row,.bar,.split,.tools,.inline,.btn,.code{display:flex;align-items:center;justify-content:center;gap:12px}header,footer,.split,.bar{justify-content:space-between}header,footer{padding:18px 3vw}header{height:76px}footer{color:#adbac4;font-size:14px;min-height:60px}footer button{padding:6px 0}#root{min-height:100svh;display:flex;flex-direction:column}main{flex:1;display:flex;align-items:center;justify-content:center;padding:14px 16px 24px}.gig{font:bold italic 28px Arial;letter-spacing:-2px;display:flex;align-items:center;gap:9px}.bars{transform:skew(-16deg);display:inline-block;width:16px;height:21px;background:linear-gradient(90deg,#42e4bd 0 40%,transparent 40% 58%,#ff914c 58%)}.tools{gap:8px}.icon,.ghost,.chip,.next,.key{border:1px solid #4a555f;border-radius:9px;background:linear-gradient(#283139,#1d252c);box-shadow:inset 0 1px #ffffff12,0 3px 0 #070b0e;padding:11px 16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px}.icon{width:44px;padding:0}svg{width:21px;height:21px;flex:none;vertical-align:middle}small,.meta,.tag,.brand{font-family:"Courier New",monospace;font-weight:bold;letter-spacing:.1em}.meta,small{color:#aab8c0;font-size:14px}.brand{font:italic 1000 27px Arial;letter-spacing:-1px}.brand b{color:#5ee8cd}.home{text-align:center;max-width:100%;width:530px}.logo{display:block;max-width:70%;width:305px;height:auto;margin:0 auto 12px;filter:drop-shadow(0 6px 0 #0d1419)}.subtitle{font-size:16px;letter-spacing:.09em;color:#e0e8eb;margin-bottom:25px;text-shadow:0 2px 4px #000}.machine{position:relative;padding:27px 34px 29px;border:2px solid #090d11;border-radius:24px;background:repeating-linear-gradient(0deg,#fff1 0,transparent .5px,transparent 3px),linear-gradient(140deg,#424d56,#252f37 54%,#343f48);box-shadow:inset 0 2px 1px #82909a,inset 0 0 0 5px #36414a,inset 0 0 0 6px #151b20,0 7px #151d22,0 10px #070b0d,0 16px 40px #000a}.screw{position:absolute;height:12px;width:12px;border-radius:50%;background:linear-gradient(135deg,#69747b 42%,#10181f 44% 56%,#56616b 58%);box-shadow:0 1px 1px #99a1ab,0 -1px 3px black;border:1px solid #10171b}.display{background:repeating-linear-gradient(0deg,#0002 0 2px,transparent 2px 4px),radial-gradient(ellipse at 42% 65%,#441e19,#190e10 74%);border:4px solid #11171b;box-shadow:0 2px #62707b,0 -1px #111,inset 0 3px 14px #000b;border-radius:12px;display:flex;align-items:center;justify-content:space-evenly;min-height:104px;gap:5px;padding:10px 12px}.digits{width:59%;max-width:255px;filter:drop-shadow(0 0 6px #ff4b2c80)}.leds{border-left:1px solid #773d355e;padding:5px 0 5px 6%;color:#ee9480;font:bold 14px monospace;letter-spacing:.12em}.leds div{display:flex;gap:9px;margin-top:10px}.leds i,.dot{display:inline-block;border-radius:50%;width:17px;height:17px;border:1px solid #1e0907;background:radial-gradient(circle at 38% 27%,#ffc1a4,#ff5433 50%,#ac1e0d);box-shadow:0 0 9px #ff45239c}.leds i.off{background:#341816;box-shadow:none}.line{background:repeating-linear-gradient(-55deg,#ffaf58 0 9px,#171e22 9px 18px);height:6px;margin:22px 0 19px;border-radius:2px;box-shadow:0 1px 1px #ffffff4f}.code{justify-content:space-between;gap:10px}.code label{font-size:17px;text-align:left}.code small{display:block;margin-bottom:4px;color:#bdcbd2;font-size:13px}.slot{font:700 31px monospace;letter-spacing:.24em;background:#0c151a;color:#f4fbff;border:2px solid #0c1116;box-shadow:0 1px 1px #67737d,inset 0 4px 8px #000a;border-radius:8px;text-align:center;width:150px;height:55px;padding-left:.24em;min-width:0}.code .icon{height:51px;width:50px}.code .row{gap:7px;min-width:0}.tip{font-size:14px;font-weight:500;color:#d1dae0;padding:10px 0 18px}.roles{display:grid;grid-template-columns:1fr 1fr;gap:16px}.role{border-radius:12px;color:#0a201d;border:2px solid #0c1317;box-shadow:0 2px #65727c,inset 0 2px #fff8,inset 0 -6px #0003,0 3px 6px #0009;padding:14px 0 19px;font-size:15px}.a{background:linear-gradient(#69f4d0,#2bd3b0)}.b{background:linear-gradient(#ffb674,#ff8740);color:#341a0a}.role strong{display:block;font-size:clamp(21px,4.5vw,29px);letter-spacing:-.04em;font-weight:1000;font-style:italic;margin-bottom:4px}.solo{margin:29px auto 0;display:inline-flex;align-items:center;gap:10px;background:#111a21d9;border:1px solid #52616a;color:#e8f0f3;font-size:16px;border-radius:10px;padding:13px 24px}.panel,dialog{background:linear-gradient(150deg,#28343e,#141d25 70%);border-radius:20px;border:1px solid #53616b;box-shadow:0 14px 65px #000a,inset 0 1px #ffffff21;padding:clamp(20px,3vw,38px);width:min(100%,560px);text-align:center;color:#f7f9fa}dialog{width:min(92%,560px);max-height:90svh;text-align:left}dialog::backdrop{background:#050a0fdb;backdrop-filter:blur(6px)}.guide p{margin:14px 0;color:#d3dfe7;font-weight:500}.guide b{color:white}.guide h2{margin-bottom:20px}.next{font-size:18px;background:#5ee8cd;color:#06221e;min-height:53px;font-weight:800;padding:12px 30px;border-color:#50bca6}.panel h1{font-weight:1000;font-style:italic;font-size:clamp(32px,5vw,49px);letter-spacing:-.045em;margin:10px 0 12px}.panel p{margin:10px 0 18px}.panel .row{flex-wrap:wrap}.accent{color:var(--t,#5ee8cd)}.summary{background:#0e151c;border-radius:10px;padding:16px;margin:20px 0;text-align:left;line-height:1.8}.game{width:min(100%,1030px);background:#111a21f7;border:1px solid #44535e;border-radius:20px;overflow:hidden;box-shadow:0 15px 45px #0008}.bar{background:linear-gradient(#303c47,#202a32);padding:12px 22px;gap:10px;flex-wrap:wrap}.bar .display{min-height:0;min-width:0;padding:6px 12px;gap:12px;border:2px solid #0e151b}.bar .digits{width:124px}.bar .leds{padding:0;border:0}.bar .leds div{gap:5px;margin:0}.bar .leds i{width:12px;height:12px}.bar .leds span{display:none}.bar h2{font-size:21px}.track{display:flex;gap:6px;margin:0 0 7px}.track i{width:34px;height:5px;border-radius:2px;background:#56636f}.track .past{background:#65e4c0}.track .now{background:var(--t);box-shadow:0 0 8px var(--t)}.tag{color:var(--t);font-size:16px}.zone{display:grid;grid-template-columns:1fr 310px;gap:16px;padding:22px}.board{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;min-width:0;text-align:center}.board h3{font-size:19px;line-height:1.5}.side{background:#1d2832;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:13px;justify-content:center}.side p{font-size:15px;color:#d8e2ea}.phrase{padding:11px 13px;text-align:left;background:#111b22;line-height:1.4;border-radius:9px;width:100%;font-size:18px;color:#f3fbff}.phrase small[hidden]{display:none}.phrase small{display:block;margin-top:5px;font:500 14px sans-serif;letter-spacing:0;color:#abf5e2}.side .split{font-size:13px;color:#b2bfc8}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,396px)}.key,.tile{font-size:18px;font-weight:bold;min-width:0}.tile{display:grid;place-items:center;background:#25323d;border-radius:9px;min-height:60px}.glyph{font:700 35px Arial}.grid .key{min-height:76px;padding:9px}.choice{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.choice button{padding:10px 20px}.key.selected,.on{outline:2px solid var(--t);color:var(--t);background:#172d32}.key:disabled{opacity:.3}.board .next{background:var(--t)}.table{width:min(100%,500px);background:#0d151b;border-radius:9px;overflow:hidden}.tr{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:8px 3px;border-bottom:1px solid #34414c;gap:3px}.th{color:#b6c4cc;font-size:14px}.tr:last-child{border:none}.shape{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}.shape svg{width:35px;height:35px}.shape em{font-style:normal;font-size:15px}.bot{width:84px;height:76px;max-width:100%}.board .key.botkey{padding:8px}.map{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:min(100%,340px)}.cell{aspect-ratio:1;border-radius:6px;background:#273846;display:grid;place-items:center;font-size:24px;color:#dfeaf0}.wall{background:repeating-linear-gradient(45deg,#141f28 0 6px,#34434f 6px 10px)}.route{background:#185647;color:#85ffe2}.here{background:#67ebc7;color:#112e27}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pad button{min-width:70px;padding:8px 10px}.clue{font-size:19px;background:#233440;border-radius:9px;padding:15px;width:100%;text-align:left}.words{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;width:100%}.words .key{min-height:74px}.wordline{width:100%;display:flex;justify-content:center;gap:5px;flex-wrap:wrap}.wordline span{padding:12px 8px;border:1px dashed #64808d;border-radius:8px;min-width:48px}.passcode{font:bold 66px monospace;letter-spacing:.14em;padding-left:.14em;color:#61efcf}.entry{display:flex;gap:10px}.entry .slot{width:90px}.entry .next{flex:1;padding:8px;font-size:16px}.error{color:#ff9a7a}#toast{position:fixed;bottom:7%;left:50%;transform:translateX(-50%);background:#71271e;color:#fff1de;padding:15px 22px;border:1px solid #ff9572;border-radius:10px;pointer-events:none;text-align:center;box-shadow:0 8px 25px #0009;width:max-content;max-width:94%;z-index:10}#toast:empty{display:none}.danger .display{animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 22px #ff503989}}.enter{animation:appear .24s ease-out}@keyframes appear{from{opacity:.1;transform:translateY(8px)}}.result{font-size:28px;color:#65f5cd;margin:20px}.success{border-color:#45c99d}.fail{border-color:#f57350}.helptext{font-size:14px;line-height:1.6;color:#c9d6df}button.link{color:#e3ebeF;text-decoration:underline;text-underline-offset:5px;padding:6px}.wide{width:100%}
+@media(max-width:790px){.zone{grid-template-columns:1fr;padding:14px}.side{gap:9px}.bar{padding:14px}.bar .digits{width:100px}.bar h2{font-size:18px}.bar>.tag{font-size:14px}.board{gap:14px}.grid .key{min-height:60px}.side .entry{order:-1}.bar .leds i{width:10px;height:10px}.bar .display{padding:6px 8px}.game{max-width:600px}.phrase{font-size:17px}.bot{height:64px}}
+@media(max-width:570px){header,footer{padding:12px 15px}header{height:64px}.tools{gap:6px}.tools .ghost{padding:9px 11px;font-size:14px}.machine{padding:24px 19px 25px}.screw{width:9px;height:9px}.code label{font-size:15px}.code small{font-size:12px}.code .slot{width:115px;font-size:26px;height:50px}.code .icon{width:44px;height:46px}.display{min-height:90px}.leds i{width:14px;height:14px}.tip{font-size:13px;line-height:1.6}.role{font-size:14px}.roles{gap:9px}.subtitle{letter-spacing:.02em;font-size:14px}.solo{margin-top:25px}.bar{gap:9px}.bar>.tag{width:100%;order:3}.tag{font-size:14px}.bar .display{gap:6px}.bar .digits{width:89px}.bar .leds div{gap:3px}.bar h2{font-size:16px}.track i{width:26px}.board h3{font-size:17px}.shape em{font-size:13px}.grid{gap:6px}.choice{gap:6px}.choice button{padding:9px 13px}.cell{font-size:20px}footer{font-size:13px}.gig{font-size:24px}main{padding:12px}.meta{font-size:13px}.key{font-size:16px}.words .key{padding:10px}.helptext{font-size:13px}}
+@media(max-height:760px) and (min-width:571px){header{height:59px}footer{min-height:42px;padding:8px 3vw}main{padding-block:8px}.logo{width:230px}.subtitle{margin-bottom:15px}.machine{padding-block:22px}.display{min-height:88px}.digits{max-width:220px}.line{margin-block:15px}.solo{margin-top:22px;padding:10px 22px}.zone{padding:16px}.board{gap:12px}.map{max-width:260px}.board .key.botkey{padding:4px}.bot{height:65px}.side{gap:10px}.bar{padding-block:9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.levels{display:flex;gap:5px;background:#0b1319;border-radius:10px;padding:5px;box-shadow:inset 0 2px 5px #0008,0 1px 1px #ffffff38;margin:0 0 17px}.levels button{flex:1;min-height:40px;letter-spacing:.09em;color:#b9c6ce;font-size:16px;font-weight:900;border-radius:6px}.levels button[aria-pressed=true]{color:#69f9cf;background:#163e36;box-shadow:inset 0 0 0 1px #69f9cf80}.levels button:last-child[aria-pressed=true]{color:#ffb379;background:#47291f;box-shadow:inset 0 0 0 1px #ff965c99}.levels button[aria-pressed=true]:before{content:'';display:inline-block;width:8px;height:8px;background:currentColor;border-radius:100%;box-shadow:0 0 9px currentColor;margin:0 10px 2px 0}
+.instruction{font-size:16px;color:#d6e8ed}.keyline,.sample,.sample>div,.keyline>span{display:flex;align-items:center;justify-content:center;gap:12px}.keyline>span{background:#080f15;border:1px solid #455464;padding:4px 10px;border-radius:7px;min-height:46px;min-width:81px}.sample{gap:22px}.sample>div{background:#1e2c36;border-radius:10px;padding:8px 16px;height:98px}.botlist{width:min(100%,505px);grid-template-columns:repeat(4,1fr)}.matrix,.comparison{display:grid;background:#43535d;gap:2px;overflow:hidden;border:2px solid #43535d;border-radius:12px;width:min(100%,490px);grid-template-columns:repeat(4,minmax(0,1fr))}.matrix>div,.comparison>div{min-height:64px;display:grid;place-items:center;background:#13202a;font-size:15px}.matrix .axis,.comparison>div:nth-child(-n+3),.comparison>div:nth-child(3n+1){background:#314451}.comparison{grid-template-columns:repeat(3,minmax(0,1fr))}.comparison .same{color:#71efce;font-size:18px}.comparison .diff{color:#ffb27a;font-size:18px}.grid.signs{width:min(100%,365px)}.signs .tile{min-height:52px}.lockkeys .key{padding:8px 14px}.turns .key{display:grid;gap:5px}.turns small{font:500 14px sans-serif}.logs{display:grid;gap:7px;width:100%}.logs .clue{padding:12px 15px;line-height:1.35}.history{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.history .key{justify-content:flex-start;text-align:left;padding:12px;gap:8px}.history .filled{background:#143a33;color:#a5f6de;opacity:1}.history i{display:inline-grid;place-items:center;flex-shrink:0;width:30px;height:30px;background:#0d171e;border-radius:50%;font-style:normal}.history .filled i{color:#051410;background:#60e5c4}.hardmap{max-width:289px}.hardboard{gap:12px}.hardboard h3{font-size:18px}.hardboard .helptext{font-size:15px}
+@media(max-height:810px) and (min-width:791px){.levels{margin-bottom:12px}.levels button{min-height:34px}.home .logo{width:208px;margin-bottom:6px}.home .subtitle{margin-bottom:14px}.home .solo{margin-top:21px}.machine .tip{padding:8px 0 12px}.hardboard{gap:10px}.hardmap{max-width:245px}.logs .clue{font-size:17px;padding:9px 14px}.history .key{padding:9px}.grid.signs .tile{min-height:44px}.matrix>div{min-height:59px}}
+@media(max-width:570px){.matrix>div{min-height:65px}.matrix .shape,.comparison .shape,.signs .shape{flex-direction:column;gap:3px}.hardboard .shape svg{width:27px;height:27px}.hardboard h3{font-size:16px}.signs .tile{padding:4px}.lockkeys .key{padding:6px;width:calc((100% - 30px)/6)}.lockkeys{width:100%}.hardboard .choice{gap:6px}.keyline,.sample,.sample>div{gap:6px}.sample>div{padding:6px;height:80px}.comparison .diff,.comparison .same{font-size:15px}.botlist .botkey{padding:3px!important}.history .key{padding:6px;font-size:15px;gap:6px;min-height:55px}.logs .clue{font-size:16px}.history i{height:22px;width:22px}.turns .key{padding:8px 12px}.turns{width:100%}.levels{margin-bottom:12px}.levels button{font-size:14px}.instruction{font-size:15px}.keyline>span{min-width:64px;padding:3px 6px}}
+.options{display:grid;grid-template-columns:2fr 3fr;gap:12px}.options .levels button{padding:3px;letter-spacing:.02em}.options .levels.count button[aria-pressed=true]{background:#284253;color:#a3e4ff;box-shadow:inset 0 0 0 1px #77dbff88}.c{background:linear-gradient(#d9caff,#a695fb);color:#24184c}.triple{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.triple .role strong{font-size:clamp(15px,4.1vw,23px)}.triple .role{font-size:16px}.triotabs{display:flex;gap:6px}.triotabs button{flex:1;padding:9px 2px;min-height:60px;line-height:1.4;font-size:15px;border:1px solid #5e717f;border-radius:8px;background:#131d25}.triotabs button[aria-pressed=true]{background:var(--t);color:#141e24}.triotabs b{display:block;font-size:19px}.trioTag{letter-spacing:.04em}.relay{display:grid;gap:8px;grid-template-columns:1fr 1fr;width:min(100%,500px)}.relay>div{display:flex;align-items:center;justify-content:space-evenly;gap:5px;padding:14px 5px;background:#243644;border-radius:9px}.relay .shape{flex-direction:column;min-width:55px}.relay i{font-style:normal;color:#b0c4ce;font-size:14px}.signals{width:min(100%,430px);display:grid;gap:12px}.signals>div{background:#253844;border-radius:12px;padding:19px;display:flex;align-items:center;justify-content:space-between;font-size:18px}.signals b{font-size:23px;color:#75edd4}.partial .cell.endpt{box-shadow:inset 0 0 0 2px #ffaf6c}.moveHint{color:#ffc394}.trioGame .side{gap:10px}.trioGame .board{gap:11px}.trioGame .phrase{font-size:17px}
+@media(max-width:570px){.options{gap:6px;grid-template-columns:39fr 61fr}.options .levels{padding:3px;gap:3px}.options .levels button{padding:0;font-size:14px;letter-spacing:0}.options .levels button[aria-pressed=true]:before{display:none}.triple{gap:6px}.triple .role{font-size:14px}.triple .role strong{font-size:clamp(13px,4vw,20px)}.relay .shape{min-width:0}.relay i{font-size:12px}.relay>div{gap:2px;flex-wrap:wrap}.relay .shape svg{width:26px;height:26px}.trioGame .zone{display:flex;flex-direction:column}.trioGame .side{display:contents}.triotabs{order:-2}.triotabs button{min-height:44px;font-size:14px;padding:7px 2px}.triotabs b{display:inline;font-size:16px;margin-right:4px}.trioGame .side .entry{order:0}.trioGame .bar{padding:10px}.trioGame .zone{gap:11px}.trioGame .board{gap:9px}.trioGame .board h3{font-size:16px}.signals>div{padding:15px}.comparison .shape{flex-direction:column}}
+.course{display:flex;gap:6px;margin:0 0 12px;border-radius:10px;padding:4px;background:#0b1319;box-shadow:inset 0 2px 5px #0008,0 1px 1px #ffffff38}.course button{font-size:16px;min-height:40px;flex:1;border-radius:6px;color:#c3ced7}.course button[aria-pressed=true]{background:#17463f;color:#8affe3;box-shadow:inset 0 0 0 1px #69f9cf88}.course span{font-size:14px;margin-left:6px}.options .levels{margin-bottom:10px}.talkgame{width:min(1090px,100%)}.talkgame .board{gap:12px}.reports{width:100%;display:grid;gap:6px}.report{border-radius:10px;display:flex;gap:12px;align-items:center;text-align:left;font-size:18px;line-height:1.3;background:#202e38;padding:9px 13px;min-height:52px;border:1px solid #374955}.report b{font:700 18px monospace;min-width:32px;min-height:32px;padding:3px 7px;border-radius:6px;background:#101b23;color:var(--t);display:grid;place-items:center}.report span{flex:1}.report.active,.report.chosen{border-color:var(--t);background:#283e47}.report.active b,.report.chosen b{background:var(--t);color:#11212a}.report strong{color:var(--t);font-size:15px}.report.seen{background:#15252a;border-color:#456257}.report:disabled{opacity:.57}.objective,.verify,.attach{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}.objective b{flex:none;color:var(--t);font:700 16px monospace}.verify small{letter-spacing:0;font-family:inherit}.attach{color:var(--t);min-height:53px}.attach>div{display:flex;gap:6px}.attach .key{min-width:45px;padding:8px 10px;font-size:19px}.dossiers .report{font-size:17px;font-weight:500;line-height:1.4}.dossiers .report b{min-width:66px;font:700 16px Arial}.query{background:linear-gradient(115deg,#1e3c41,#20333e);color:white;font-size:24px;line-height:1.35;border-left:4px solid var(--t);border-radius:8px;padding:17px 20px;width:100%;text-align:left}.talkgame .side{gap:10px}.talkgame .phrase{font-size:17px}.talkgame .zone{padding:18px}.talkgame .track i{flex:1}
+@media(max-height:835px) and (min-width:571px){.home .logo{width:185px;margin-bottom:5px}.home .subtitle{margin-bottom:14px}.home .machine{padding-block:22px}.home .line{margin-block:14px}.home .display{min-height:86px}.home .digits{max-width:205px}.home .solo{margin-top:21px;padding:9px 17px}.home .tip{padding:8px 0}.course button{min-height:35px}.home .role{padding:11px 0 16px}.talkgame .report{font-size:17px;min-height:45px;padding:7px 10px}.talkgame .board{gap:9px}.talkgame .zone{padding:14px}.talkgame .side{gap:9px}.talkgame .bar{padding:8px 18px}.talkgame .dossiers .report{font-size:16px;line-height:1.3}}
+@media(max-width:790px){.talkgame .zone{display:flex;flex-direction:column;gap:12px}.talkgame .side{display:contents}.talkgame .side .entry{order:0}.talkgame .side>.next,.talkgame .side>.triotabs{order:-2}.report,.dossiers .report{font-size:16px;padding:9px;gap:8px}.dossiers .report{display:block}.dossiers .report b{display:inline-block;margin-right:6px;min-height:0;min-width:0}.talkgame .zone{padding:13px}.query{font-size:20px}.attach{flex-direction:column}.attach .key{min-width:37px;padding:8px}.report strong{font-size:13px}.objective{font-size:15px}.talkgame .board{gap:9px}.talkgame .report b{min-width:23px}.course button{font-size:15px}}
+body:has(dialog.manual[open]){overflow:hidden}
+dialog.manual{width:min(94vw,586px);padding:0;max-height:95dvh;overscroll-behavior:contain;--mint:#69eed0;--warm:#ffb07a;--line:#415360;--inset:clamp(14px,4vw,28px);background:linear-gradient(155deg,#253440,#141e27 70%)}
+.manual .g-head,.g-topic,.g-nav,.g-start,.g-label,.g-links,.g-links button,.g-items button,.g-row,.g-stack,.g-say,.g-tile,.g-who{display:flex;align-items:center}
+.manual .g-head{padding:8px var(--inset);border-bottom:1px solid var(--line);gap:12px;color:#c2d2db;font-size:14px}
+.g-close,.g-back{min-height:40px;padding:0;color:var(--mint);font-size:16px}
+.g-close{margin-left:auto;color:white;font:28px/1 Arial;width:40px;margin-right:-7px}
+.g-warn{font-size:13px;text-align:center;color:#ffcb93;background:#403127;padding:5px}
+#guideBody{padding:18px var(--inset) 22px}
+#guideTitle{outline:0;font-size:clamp(21px,4.6vw,26px);line-height:1.42;text-wrap:balance}
+.g-start{width:100%;gap:10px;margin-top:14px;padding:14px;border-radius:12px;background:var(--mint);color:#0b2d28;font-size:17px;font-weight:800}
+.g-start span{margin-left:auto;font-size:14px}
+.g-label{gap:9px;margin:18px 0 8px;font-size:14px;color:#d1dee7}
+.g-label span{color:var(--mint);font-size:11px;background:#143c38;border-radius:5px;padding:3px 6px}
+.g-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g-items button{min-width:0;padding:14px 12px;gap:12px;border-radius:11px;background:#111b24;border:1px solid #40515d;text-align:left;line-height:1.25;font-size:17px}
+.g-items button:hover,.g-links button:hover{border-color:var(--mint);background:#183334}
+.g-items svg,.g-topic svg{width:27px;height:27px;color:var(--mint)}
+.g-items small{display:block;margin-top:4px;line-height:1.35;font-family:inherit;letter-spacing:0;font-size:13px;font-weight:500;color:#bfd0df}
+.g-links{margin-top:15px;gap:8px}
+.g-links button{justify-content:center;gap:7px;flex:1;padding:10px 0;font-size:14px;min-height:44px;border-radius:10px;border:1px solid var(--line)}
+.g-links svg{color:var(--warm)}
+.g-topic{gap:10px;color:var(--mint);font-size:18px}
+.g-topic span{margin-left:auto;color:#c7d8e3;font:700 16px monospace;white-space:nowrap}
+.g-progress{display:flex;gap:5px;margin:12px 0 18px}
+.g-progress i{flex:1;height:4px;background:#41505c;border-radius:4px}
+.g-progress .lit{background:var(--mint)}
+.g-page{text-align:center;touch-action:pan-y;--slide:14px;animation:gIn .19s ease-out}
+.g-reverse{--slide:-14px}
+@keyframes gIn{from{opacity:.5;transform:translateX(var(--slide))}}
+@media(prefers-reduced-motion:reduce){.g-page{animation:none}}
+.g-visual{display:grid;place-items:center;min-height:188px;background:radial-gradient(ellipse at center,#1a2b36,#0e171e);border:1px solid #405461;border-radius:14px;margin:16px 0;padding:13px;font-size:clamp(16px,3.7vw,20px);line-height:1.35;box-shadow:inset 0 2px 8px #0004}
+.g-page p{min-height:5em;color:#e1eaf0;text-align:left;font-weight:500;font-size:17px;line-height:1.7;text-wrap:pretty}
+.g-nav{margin-top:14px;gap:12px}
+.g-nav button{min-height:49px;flex:1;padding:10px}
+.g-nav .next{flex:1.65}
+.g-row,.g-stack,.g-say{justify-content:center;gap:10px;min-width:0;max-width:100%}
+.g-row{flex-wrap:wrap}
+.g-stack{flex-direction:column}
+.g-stack b:not(.g-who),.g-time{color:var(--warm)}
+.g-time{font:700 40px monospace;letter-spacing:2px;color:#ff967e}
+.g-tile{border-radius:9px;justify-content:center;border:1px solid #455866;background:#24323d;gap:4px;padding:10px 13px;min-height:45px;font-weight:700;line-height:1.25}
+.g-hi,.g-hit{background:#173f3b;color:var(--mint);box-shadow:inset 0 0 0 1.5px var(--mint);border-color:transparent}
+.g-arrow{color:#a4b6c1;font-weight:700}
+.g-who{flex:none;justify-content:center;height:39px;width:39px;border-radius:50%;background:var(--gc);color:#102027;font-weight:900;font-size:20px}
+.g-say{text-align:left}
+.g-say span{border-radius:12px 12px 12px 2px;background:#283b49;padding:9px 13px;font-weight:600}
+.g-visual .shape{gap:4px}
+.g-visual .bot{width:clamp(52px,13vw,84px);height:auto}
+.g-cross,.g-matrix,.g-map{display:grid;grid-template-columns:repeat(3,44px);gap:4px}
+.g-map{grid-template-columns:repeat(5,36px)}
+.g-cross>span,.g-matrix>span,.g-map>span{border-radius:6px;display:grid;place-items:center;height:44px;border:1px solid #415261}
+.g-map>span{height:36px}
+.g-cross .shape svg,.g-matrix .shape svg{width:28px;height:28px}
+.g-axis{background:#354957}
+.g-pair2{background:#4a2f23;box-shadow:inset 0 0 0 1.5px var(--warm)}
+@media(max-width:510px){
+.g-items button{gap:7px;padding:11px 7px;font-size:14px}
+.g-items svg{width:19px;height:19px}
+.g-items small{font-size:12px}
+.g-start{font-size:15px;padding:12px 9px;gap:6px}
+.g-start span,.g-links button{font-size:12px}
+.g-row,.g-say{gap:5px}
+.g-tile{padding:8px 6px;min-height:40px;font-size:14px}
+.g-visual{padding:10px 5px;min-height:182px}
+.g-visual .shape svg{width:27px;height:27px}
+.g-page p{font-size:16px}
+}
+@media(max-width:370px){.g-items svg,.g-start svg,.g-links svg{display:none}.g-tile{font-size:13px}.g-start span{font-size:11px}.g-nav button{font-size:15px}}
+@media(max-height:680px){#guideBody{padding-top:10px;padding-bottom:14px}.g-head{padding-block:3px!important}.g-label{margin:10px 0 6px}.g-items button{padding-block:9px}.g-progress{margin:8px 0 10px}.g-visual{min-height:132px;margin:10px 0;padding-block:7px}.g-page p{min-height:0}.g-nav{margin-top:10px}}
+.course button{padding:4px;font-size:15px;letter-spacing:0}
+.course button:last-child{flex:1.28;font-size:14px;font-weight:800;line-height:1.18}
+.pm-intro{margin:-1px 0 13px;color:#ecf3f6;font-size:14px;line-height:1.45}
+.pm-intro button{color:#8fffe1;text-decoration:underline;text-underline-offset:4px;padding:4px 6px}
+.pm-game .board{gap:16px}
+.pm-game .bar small{font-size:12px;color:#9eafba}
+.pm-game .bar h2{font-size:clamp(18px,3vw,25px);letter-spacing:.02em}
+.pm-game .side{justify-content:flex-start;gap:14px}
+.pm-game .side .triotabs{width:100%;order:-1}
+.pm-game .triotabs button{min-height:55px;font-size:14px}
+.pm-game .triotabs b{display:block;font-size:18px}
+.pm-game .side .phrase{font-size:16px;line-height:1.45}
+.pm-condition,.pm-pool,.pm-actions,.pm-alert,.pm-data{width:100%}
+.pm-condition{border-radius:14px;background:linear-gradient(125deg,#25363f,#16252e);border:1px solid #405963;padding:17px 20px;text-align:left;--ink:#77f1d2}
+.pm-condition.pm-change{--ink:#ffb47c;border-color:#b3764b;background:linear-gradient(125deg,#3e302c,#25252b)}
+.pm-kicker,.pm-actions,.pm-list,.pm-kicker span{display:flex;align-items:center;gap:10px}
+.pm-kicker{justify-content:space-between;font:700 15px monospace;color:var(--ink)}
+.pm-kicker span{gap:4px}
+.pm-kicker i{display:block;width:24px;height:5px;border-radius:4px;background:#55626d}
+.pm-kicker .active{background:var(--ink);box-shadow:0 0 8px #9dfad454}
+.pm-kicker .seen{background:#86a4ab}
+.pm-line{display:flex;align-items:center;min-height:3.15em;padding-block:9px;font-size:clamp(21px,2.25vw,29px);line-height:1.23;text-wrap:pretty;font-weight:700}
+.pm-ask{font-size:14px;color:#cadae3}
+.pm-ask strong{color:var(--ink)}
+.pm-pool .split{font-size:15px}
+.pm-pool b{color:var(--t)}
+.pm-list{display:grid;grid-template-columns:repeat(var(--num),minmax(0,1fr));margin:12px 0 7px}
+.pm-choice{position:relative;display:grid;place-items:center;background:linear-gradient(160deg,#314450,#1c2935);border:1px solid #587183;box-shadow:0 3px #080e14;border-radius:10px;font:bold 26px monospace;color:#f1f6fa;height:68px}
+.pm-choice.out{background:#121c23;color:#8997a1;border-color:#384550}
+.pm-choice.out span{text-decoration:line-through}
+.pm-choice i{position:absolute;top:1px;right:5px;font:700 17px Arial}
+.pm-choice.kept{background:#123c38;color:#76ffdd;border-color:#66dbbd}
+.pm-pool .pm-hint{font-size:13px;color:#acbeca}
+.pm-hint button{color:#dbebf4;padding:6px 0 6px 9px}
+.pm-actions button{flex:1;min-height:48px;padding:10px}
+.pm-actions .next{flex:2;border-color:var(--t)}
+.pm-alert{font-size:16px;border:1px solid #aa704b;background:#352724;border-radius:15px;padding:24px 12px}
+.pm-alert b{color:#ffb979;font:700 16px monospace;letter-spacing:.08em}
+.pm-alert h3{margin:10px auto 15px;font-size:23px}
+.pm-alert p{margin:15px auto}
+.pm-data{overflow:auto;border:1px solid #455665;border-radius:12px}
+.pm-data table{width:100%;border-spacing:0;font-size:clamp(15px,1.55vw,19px);font-variant-numeric:tabular-nums}
+.pm-data td,.pm-data th{padding:13px 5px;line-height:1.28}
+.pm-data thead th{font-size:14px;background:#2a3b47;color:#ccdeeb}
+.pm-data tbody th{color:var(--t);font-family:monospace}
+.pm-data tbody tr:nth-child(even){background:#1b2831}
+.pm-data .pm-yes{color:#85e9cc}
+.pm-data .pm-no{color:#ffb78a}
+.pm-final{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pm-final button{padding:10px 14px;font-size:15px;min-height:46px}
+.pm-game .tag{letter-spacing:0}
+.g-items>button:only-child{grid-column:1/-1}
+@media(max-width:800px){
+.pm-game .zone{display:flex;flex-direction:column;gap:14px}
+.pm-game .side{display:contents}
+.pm-game .side .triotabs{order:-2}
+.pm-game .side .entry{order:0}
+.pm-game .board{gap:12px}
+.pm-game .bar{flex-wrap:wrap}
+}
+@media(max-width:520px){
+.pm-game .bar .tag{order:3;width:100%;text-align:center}
+.pm-game .zone{padding:12px}
+.pm-condition{padding:12px}
+.pm-list{gap:5px}
+.pm-choice{font-size:20px;height:55px;padding:0}
+.pm-choice i{font-size:13px;right:2px;top:0}
+.pm-ask,.pm-pool .split{font-size:13px}
+.pm-data table{font-size:14px}
+.pm-data thead th{font-size:12px;overflow-wrap:anywhere;hyphens:auto}
+.pm-data th,.pm-data td{padding:12px 3px}
+.pm-data td{white-space:nowrap}
+.course button,.course button:last-child{font-size:13px}
+.pm-intro{font-size:13px}
+.pm-game .bar small{font-size:10px}
+.pm-game .bar h2{font-size:16px}
+}
+@media(max-height:750px) and (min-width:801px){
+.pm-game .zone{padding:14px}
+.pm-game .board{gap:10px}
+.pm-game .side{gap:10px}
+.pm-choice{height:55px}
+.pm-intro{margin-bottom:8px}
+.pm-data th,.pm-data td{padding:10px 4px}
+}
+
+#pm-example{display:grid;gap:7px;min-width:0}
+#pm-example .split{font-size:14px}
+#pm-example .split span,.pm-note{font-size:13px;color:#bacbd6;font-weight:500;line-height:1.5}
+.pm-topic{font-size:14px;color:var(--t)}
+.pm-topics{display:flex;flex-wrap:wrap;gap:5px}
+.pm-topics button{border-radius:7px;border:1px solid #485866;padding:5px 9px;color:#dce7ee;font-size:14px;min-height:33px}
+.pm-topics button[aria-pressed=true]{color:#11232b;background:var(--t);border-color:var(--t)}
+.pm-game .side .pm-turn{display:grid;grid-template-columns:24px 1fr;gap:0 9px;align-items:start;padding:9px 10px;line-height:1.34;font-weight:550}
+.pm-turn b{background:var(--who);border-radius:7px;color:#0c1a23;font:bold 15px/24px sans-serif;text-align:center}
+.pm-turn small{grid-column:2;line-height:1.45}
+.pm-turn.pm-own{box-shadow:inset 3px 0 var(--who);background:#253744;font-weight:700}
+.pm-turn:hover{background:#2c4050}
+</style></head><body>
+<canvas id="back" aria-hidden="true"></canvas><div id="root"></div><div id="toast" role="status"></div><dialog id="dlg"></dialog>
+<script id="game-js">
+const $=s=>document.getElementById(s), root=$('root'), dlg=$('dlg')
+const icons={sound:'M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14',mute:'M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6',full:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',refresh:'M20 10A8 8 0 1 0 18 17 M20 4v6h-6',solo:'M4 5h16v12H4z M9 21h6M12 17v4 M9 14l3-5 3 5',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 4 3q-1 .4-1 2 M12 17h.01',download:'M12 3v12 M7 10l5 5 5-5 M4 15v5h16v-5',home:'M3 11l9-8 9 8M5 10v11h14V10M10 21v-7h4v7'}
+const icon=id=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="'+icons[id]+'"/></svg>'
+const logo='<svg class="logo" viewBox="0 0 338 74" aria-label="SYNC" role="img"><g transform="translate(19 2) skewX(-14)" fill="#f3f7f8"><path d="M10 0H75V16H22V27H66L75 36V58L63 70H0V53H54V42H10L0 33V10Z M82 0H105L121 23L137 0H161L131 41V70H110V41Z M165 0H186L220 41V0H240V70H219L185 29V70H165Z M263 0H318V17H272V53H318V70H263L251 58V12Z"/><path fill="#4cebc4" d="M305 26H325V32H305Z"/><path fill="#ff904d" d="M305 38H325V44H305Z"/></g></svg>'
+function background(){
+ const c=$('back'),d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d)
+ let bg=g.createRadialGradient(w/2,h*.45,0,w/2,h*.45,Math.max(w*.66,h*.8));bg.addColorStop(0,'#2a3a43');bg.addColorStop(.55,'#131d23');bg.addColorStop(1,'#06090e');g.fillStyle=bg;g.fillRect(0,0,w,h)
+ g.fillStyle='#99bac11c';for(let x=0;x<w;x+=19)for(let y=0;y<h;y+=19)g.fillRect(x,y,1.6,1.6)
+ const box=document.querySelector('.machine');if(!box)return
+ const r=box.getBoundingClientRect(),mid=r.top+r.height*.5
+ for(let k of [0,1]){
+ g.save();g.translate(k?r.right:r.left,mid);g.scale(k?-1:1,1)
+ let L=Math.max(280,r.left+50),colors=k?['#8c4d18','#232931','#b84118','#f29132','#252e36']:['#206167','#38404d','#0c7972','#38d5b0','#252e36']
+ for(let i of [0,4,2,1,3]){
+ const y=(i-2)*46,top=[-275,210,80,-112,310][i]*(k?.92:1)
+ const p=new Path2D();p.moveTo(15,y);p.bezierCurveTo(-L*.64,y,-L*.4,top+(k?160:-118),-L,top)
+ const stroke=(width,col)=>{g.lineWidth=width;g.strokeStyle=col;g.stroke(p)}
+ g.shadowColor='#000';g.shadowBlur=12;g.shadowOffsetY=10;stroke(23,'#06090c');g.shadowColor='transparent';stroke(20,colors[i]);stroke(17,'#0003');stroke(13,'#0002');g.save();g.translate(0,-4);stroke(6,'#fffaef21');stroke(1.5,'#ffffff40');g.restore()
+ let metal=g.createLinearGradient(0,y-16,0,y+16);['#171c21','#85959e','#3a464e','#10161b','#27333b'].forEach((a,n)=>metal.addColorStop(n/4,a));g.fillStyle=metal;g.fillRect(-36,y-15,45,30);g.fillStyle='#0b1014';for(let t=0;t<5;t++)g.fillRect(-34+t*4,y-15,2,30);g.fillStyle=metal;g.fillRect(-14,y-18,22,36)
+ }g.restore()}
+}
+addEventListener('resize',background);addEventListener('scroll',()=>{if(state==='home')background()})
+const digitMap=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg']
+function seg(sec){
+ const s=String(Math.floor(sec/60)).padStart(2,'0')+String(sec%60).padStart(2,'0')
+ let html='<svg style="display:block;width:100%;height:auto" viewBox="0 0 224 80" role="img" aria-label="'+s.slice(0,2)+':'+s.slice(2)+'"><g transform="translate(8 0) skewX(-6)">'
+ for(let i=0;i<4;i++){html+='<g transform="translate('+(i*50+(i>1?20:0))+' 2)">'
+ for(let [j,t] of ['translate(0 0)','translate(44 0) rotate(90)','translate(44 34) rotate(90)','translate(0 68)','translate(8 34) rotate(90)','translate(8 0) rotate(90)','translate(0 34)'].entries())html+='<path transform="'+t+'" d="M5 4L9 0H33L37 4L33 8H9Z" fill="'+(digitMap[+s[i]].includes('abcdefg'[j])?'#ff5b3c':'#421d19')+'"/>'
+ html+='</g>'}
+ return html+'<g fill="#ff603f"><circle cx="106" cy="25" r="5"/><circle cx="106" cy="55" r="5"/></g></g></svg>'
+}
+let state='home',code='4826',player=0,solo=false,peek=false,stage=0,miss=0,end=0,audio,sound=true,prev=-1,timeoutId,pass='',idx=0,order=[],pick=-1,game,win=false,remain=300
+const time=()=>Math.max(0,Math.ceil((end-Date.now())/1000))
+function display(sec){return '<div class="display"><div class="digits" id="clock">'+seg(sec)+'</div><div class="leds"><span>LIFE</span><div>'+[0,1,2].map(i=>'<i class="'+(i<3-miss?'':'off')+'"></i>').join('')+'</div></div></div>'}
+function tone(f=500,d=.115,t=0,type='sine'){
+ if(!sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();const o=audio.createOscillator(),g=audio.createGain(),a=audio.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.045,a);g.gain.exponentialRampToValueAtTime(.0001,a+d);o.connect(g);g.connect(audio.destination);o.start(a);o.stop(a+d)}catch{}
+}
+function toast(s){clearTimeout(timeoutId);$('toast').textContent=s;timeoutId=setTimeout(()=>$('toast').textContent='',2200)}
+function frame(body){
+ const home=state==='home'
+ root.innerHTML='<header><div class="row"><div class="gig"><i class="bars"></i>GIG</div>'+(home?'':'<div class="brand">SYN<b>C</b></div>')+'</div><div class="tools">'+(home?'':'<button class="icon" aria-label="ホーム" onclick="quit()">'+icon('home')+'</button>')+'<button class="ghost" onclick="help()">'+icon('help')+'遊び方</button><button class="icon" id="sound" aria-label="効果音切替" onclick="toggleSound()">'+icon(sound?'sound':'mute')+'</button>'+(document.fullscreenEnabled?'<button class="icon" aria-label="全画面" onclick="full()">'+icon('full')+'</button>':'')+'</div></header><main>'+body+'</main><footer>'+(home?'<span>'+team+'人用　/　5分　/　通信不要</span><button class="inline" onclick="download()">'+icon('download')+'オフライン版</button>':'<span class="meta">CODE '+code+' / '+groupText()+'</span><span>'+(solo?'1人で試す':'PLAYER '+letter(player))+'</span>')+'</footer>'
+ window.scrollTo(0,0);background()
+}
+function toggleSound(){sound=!sound;$('sound').innerHTML=icon(sound?'sound':'mute');toast(sound?'効果音 ON':'効果音 OFF');tone()}
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('この画面では全画面に切り替えられません')}}
+function dialog(s){dlg.innerHTML='<div class="guide">'+s+'</div>';dlg.showModal()}
+function quit(){if(['ready','finish'].includes(state))return home();dialog('<h2>ゲームを終了しますか？</h2><p>この端末の進行がリセットされます。</p><div class="row"><button class="ghost" onclick="dlg.close()">続ける</button><button class="next" onclick="home()">終了する</button></div>')}
+const titles=['Missing Piece','Find the Bot','Power Route','Time Lock']
+const reports=[
+[['The zoo is free.','You can enter the zoo for free.','It costs nothing to visit the zoo.'],['The zoo charges an entry fee.','You must pay to enter the zoo.','Visiting the zoo costs money.']],
+[['Lily passed the test.','Lily got a passing grade on the test.','Lily did well enough to pass the test.'],['Lily failed the test.','Lily didn’t pass the test.','Lily’s test score was too low to pass.']],
+[['The library is closed today.','You can’t visit the library today. It’s closed.','The library won’t open at all today.'],['The library is open today.','You can visit the library today.','The library is open to visitors today.']],
+[['Ben got to school early.','Ben arrived before school started.','Ben was already at school when classes began.'],['Ben was late for school.','Ben arrived after school started.','Classes had already started when Ben got to school.']],
+[['Mika took the bus home.','Mika went home by bus.','Mika rode the bus home.'],['Mika walked all the way home.','Mika went home on foot.','Mika walked home instead of taking the bus.']],
+[['The café accepts cash only.','You must pay in cash at the café.','Cash is the only way to pay at the café.'],['The café accepts cards only.','You must pay by card at the café.','The café takes cards but not cash.']],
+[['Leo won the tennis match.','Leo beat his opponent in the tennis match.','Leo was the winner of the tennis match.'],['Leo lost the tennis match.','Leo’s opponent won the tennis match.','Leo was beaten in the tennis match.']],
+[['The store is next to the bank.','The store is right beside the bank.','The bank is next door to the store.'],['The store is far from the bank.','The bank is a long way from the store.','The store is nowhere near the bank.']],
+[['Yui has an older brother.','Yui has a brother older than her.','Yui is younger than her brother.'],['Yui is an only child.','Yui has no brothers or sisters.','Yui’s parents have just one child, Yui.']],
+[['Sam sold his bike.','Someone bought Sam’s bike from him.','Sam got money for selling his bike.'],['Sam gave his bike away.','Sam gave someone his bike for free.','Someone got Sam’s bike without paying for it.']],
+[['I found the movie boring.','I found the movie dull.','The movie didn’t interest me at all.'],['I found the movie exciting.','I found the movie thrilling.','The movie kept me excited from start to finish.']],
+[['Hana finished the book.','Hana read the entire book.','Hana read the book from beginning to end.'],['Hana stopped halfway through the book.','Hana read only half the book.','Hana gave up in the middle of the book.']],
+[['Nina turned down the offer.','Nina refused the offer.','Nina said no to the offer.'],['Nina agreed to the offer.','Nina accepted the offer.','Nina said yes to the offer.']],
+[['Jo was the one who borrowed the camera from Kai.','Jo borrowed a camera from Kai.','Kai let Jo use his camera for a while.'],['Kai was the one who borrowed the camera from Jo.','Kai borrowed a camera from Jo.','Jo let Kai use her camera for a while.']],
+[['The flight was called off.','The airline canceled the flight.','The flight was canceled, not delayed.'],['The flight took off late.','The plane left later than scheduled.','The flight departed after a delay.']],
+[['The shirt costs half as much as the coat.','The coat costs twice as much as the shirt.','The price of the coat is double that of the shirt.'],['The coat costs half as much as the shirt.','The shirt costs twice as much as the coat.','The shirt is double the price of the coat.']],
+[['Every ticket for the show has been sold.','The show is sold out.','There are no tickets left for the show.'],['There are still tickets for the show.','You can still buy tickets for the show.','The show hasn’t sold out yet.']],
+[['Lunch is included in the tour price.','The tour fee covers lunch.','Lunch costs nothing extra on this tour.'],['Lunch costs extra on this tour.','The tour fee doesn’t cover lunch.','You have to pay separately for lunch on the tour.']],
+[['Noah quit playing soccer.','Noah gave up playing soccer.','Noah no longer plays soccer.'],['Noah still plays soccer.','Noah continues to play soccer.','Noah keeps playing soccer.']],
+[['You need a reservation for dinner.','Booking a table for dinner is required.','You can’t have dinner here without a reservation.'],['You don’t need a reservation for dinner.','Booking a table for dinner is optional.','You can have dinner here without booking a table.']],
+[['The meeting will start earlier than planned.','They changed the meeting to an earlier time.','The meeting has been moved to an earlier time.'],['The meeting will start later than planned.','They pushed the meeting back.','The meeting has been postponed.']],
+[['Ada hardly ever eats out.','Ada rarely eats at restaurants.','Ada almost never goes out to eat.'],['Ada often eats out.','Ada frequently eats at restaurants.','Ada goes out to eat quite often.']],
+[['The package arrived before the deadline.','The package was delivered ahead of the deadline.','The package came before it was due.'],['The package arrived after the deadline.','The package was delivered too late.','The package missed the delivery deadline.']],
+[['The museum allows visitors to take photos.','Photography is permitted in the museum.','You’re welcome to take pictures inside the museum.'],['Visitors must not take photos in the museum.','Photography is prohibited in the museum.','You’re not allowed to take pictures inside the museum.']]
+]
+const profiles=[
+['Emma','Why did Emma miss her train?','I got up early, but I couldn’t find my wallet. I missed my train while I was looking for it.','I woke up before my alarm. By the time I found my wallet under the sofa and reached the station, my train had gone.',['She spent too long looking for her wallet.','She woke up late.','She got off at the wrong station.','She couldn’t buy a ticket.']],
+['Leo','Where did Leo find his phone?','I looked in my bag first. Then I found my phone under my desk.','My bag was empty. I was about to check the kitchen when I saw my phone on the floor beneath my desk.',['Under his desk.','In his bag.','In the kitchen.','On his desk.']],
+['Nina','How did Nina get to the concert?','I wanted to walk, but it started raining. My brother drove me to the concert.','The concert hall was close enough to walk to, but it was pouring. My brother gave me a lift in his car.',['Her brother drove her.','She walked.','She took the bus.','She rode her bike.']],
+['Ken','What did Ken buy for his mother?','I wanted to buy flowers for my mom. The shop was closed, so I bought her a scarf instead.','The flower shop was shut. At the next store I chose a scarf for Mom and a pair of gloves for myself.',['A scarf.','Some flowers.','A pair of gloves.','A hat.']],
+['Hana','Who taught Hana how to swim?','My dad took me to the pool. My aunt taught me how to swim there.','Dad drove me to the pool each week, but it was his sister who gave me my first swimming lessons.',['Her aunt.','Her father.','Her sister.','Her coach at school.']],
+['Tony','Why did Tony leave the party early?','I felt fine, but I had to catch the last bus home. That’s why I left the party early.','I was having a great time. If I’d stayed another ten minutes, I would have missed the last bus home.',['He needed to catch the last bus.','He felt sick.','He was bored.','He had to finish his homework.']],
+['Mia','What did Mia do after lunch?','I visited the museum before lunch. Right after lunch, I went to the library.','I spent the morning at the museum and had lunch at noon. My next stop was the library, where I stayed until dinner.',['She visited the library.','She went to the museum.','She played tennis.','She went home.']],
+['Ben','When will Ben visit his grandparents?','I usually visit my grandparents on Sunday. This week I’ll visit them on Saturday instead.','I normally see my grandparents on Sundays. This week, though, I’ll go a day earlier because I have a match on Sunday.',['On Saturday.','On Sunday.','On Friday.','On Monday.']],
+['Sara','Where did Sara leave her umbrella?','I left my umbrella at the café. I only noticed it was missing when I got on the bus.','I noticed my umbrella was gone on the bus. The waiter later called to say it was still next to my table at the café.',['At the café.','On the bus.','At school.','In the park.']],
+['Tom','Why did Tom return the shoes?','I loved the color, but the shoes were too small. I took them back to the store.','The shoes were the color I wanted and the price was right. My toes hurt as soon as I put them on, so I took them back for a larger pair.',['They were too small.','They cost too much.','He didn’t like the color.','They were too big.']],
+['Lisa','Who helped Lisa with her speech?','My teacher was busy, so my older sister helped me practice my speech.','My teacher was away, and my friend had practice. In the end, I rehearsed with my older sister, who helped me speak more clearly.',['Her older sister.','Her teacher.','Her friend.','Her mother.']],
+['Max','How did Max get his new bike?','I saved some money, but my uncle gave me a new bike for my birthday.','I had been saving up for a bike. On my birthday, my uncle surprised me with one, so I kept all my savings.',['It was a gift from his uncle.','He bought it with his savings.','He won it in a contest.','He borrowed it from his friend.']],
+['Amy','What did Amy order to drink?','I usually have tea, but today I ordered apple juice.','I asked for my usual tea, but they had run out. I changed my order to apple juice. The coffee was for my friend.',['Apple juice.','Coffee.','Tea.','Orange juice.']],
+['Ren','When does Ren’s shift start today?','I usually start work at nine. Today my shift starts at ten.','My shift normally starts at nine. My manager asked me to come in an hour later today, so I’ll start then.',['At ten.','At nine.','At eight.','At eleven.']],
+['Ella','Why did Ella cancel the picnic?','The weather was nice, but I felt sick. I had to cancel the picnic.','The forecast was wrong and the sun came out. Unfortunately, I woke up with a fever and had to call off the picnic.',['She was ill.','It was raining.','She missed the bus.','The park was closed.']],
+['Jay','Where did Jay meet his friend?','We planned to meet at the station. We changed our plans and met outside the cinema.','The station was too crowded, so we agreed to meet somewhere else. I finally saw my friend just outside the cinema entrance.',['Outside the cinema.','Inside the cinema.','At the station.','At a restaurant.']]
+]
+// Each numeric scale runs from most to least suitable. A requirement is a cutoff on that scale.
+function matchCatalog(){
+ const scale=(title,values,question,jp,normal,advanced,strict)=>({title,values,question,jp,normal,advanced,strict})
+ const yes=(title,question,jp,...lines)=>scale(title,['Yes','No'],question,jp,lines.slice(0,2),lines.slice(2),[])
+ const series=(start,step,unit='',prefix='')=>Array.from({length:10},(_,i)=>prefix+(start+i*step)+unit)
+ const dollars=(start,step,title='Price')=>scale(title,series(start,step,'','$'),'How much does each option cost?','それぞれいくらですか？',
+ ['I can spend up to #.','My budget is #.'],['I can’t spend more than #.','The cost must not exceed #.'],['The price must be less than #.','I need to spend under #.'])
+ const mins=(title,start,step,what,ask,jp)=>scale(title,series(start,step,' min'),ask,jp,
+ ['The '+what+' can take up to #.','I can spend up to # on the '+what+'.'],['The '+what+' must take no more than #.'],['The '+what+' must take less than #.'])
+ const min=(title,values,q,jp,subject)=>scale(title,values,q,jp,
+ ['I need at least # '+subject+'.','I need # '+subject+' or more.'],['I can’t accept less than # '+subject+'.'],['I need more than # '+subject+'.'])
+ const hour=(title,start,step,what,q,jp)=>scale(title,series(start,step,':00'),q,jp,
+ what==='delivery'?['My package must arrive by #.','I need it delivered by #.']:['I need to arrive by #.','The flight must land by #.'],[what==='delivery'?'It must be delivered no later than #.':'I need to land no later than #.'],[what==='delivery'?'It must arrive before #.':'I need to land before #.'])
+ const wifi=yes('Wi-Fi','Which ones include free Wi-Fi?','無料Wi-Fi付きはどれですか？','I need free Wi-Fi.','Wi-Fi must be free.','I don’t want to pay extra for Wi-Fi.')
+ const parking=yes('Parking','Is parking free?','駐車場は無料ですか？','I need free parking.','Parking must be free.','I don’t want to pay extra for parking.')
+ const insurance=yes('Insurance','Is insurance included?','保険は含まれますか？','I need insurance included.','Insurance must be included.','Insurance must be included at no extra cost.')
+ const walk=mins('Station',3,3,'walk to the station','How long is the walk to the station?','駅まで歩いて何分ですか？')
+ const cap=scale('Seats',series(12,-1),'How many people can it seat?','何人座れますか？',['We need at least # seats.','It must seat # people or more.'],['It must have room for at least # people.'],['We need more than # seats.'])
+ return [
+ ['HOTEL','宿泊先を選ぶ','Hotel',[
+ dollars(60,10,'Per night'),walk,
+ yes('Breakfast','Which hotels include breakfast?','朝食付きはどこですか？','I need breakfast included.','Breakfast must be included.','I want a room rate that includes breakfast.'),
+ parking,wifi]],
+ ['FLIGHT','航空便を選ぶ','Flight',[
+ dollars(120,30,'Fare'),hour('Arrival',10,1,'arrival','What time does each flight arrive?','それぞれ何時に着きますか？'),
+ yes('Nonstop','Which flights are nonstop?','直行便はどれですか？','I need a nonstop flight.','I want to fly nonstop.','I can’t take a flight with a stopover.'),
+ yes('Meal','Is a meal included?','食事付きですか？','I need a meal included.','The ticket must include a meal.','I want the fare to cover a meal.'),
+ scale('Baggage',series(30,-2,' kg'),'How much baggage is allowed?','荷物は何キロまでですか？',['My bags weigh # in total.','I need to take # of baggage.'],['The baggage allowance must be at least #.'],['The baggage allowance must be more than #.'])]],
+ ['RESTAURANT','食事の場所を決める','Restaurant',[
+ dollars(10,5,'Per person'),walk,cap,
+ yes('Private room','Is a private room available?','個室はありますか？','We need a private room.','We want a room of our own.','We need a room we don’t have to share.'),
+ yes('Vegetarian','Do they offer vegetarian dishes?','菜食メニューはありますか？','We need vegetarian options.','We need a vegetarian menu.','There must be a dish suitable for vegetarians.')]],
+ ['DELIVERY','配送業者を選ぶ','Courier',[
+ dollars(5,5,'Fee'),hour('Arrival',10,1,'delivery','When can they deliver it?','何時に配達できますか？'),insurance,
+ yes('Tracking','Can we track the package?','荷物は追跡できますか？','I need tracking.','I want to track my package.','I need to be able to check where the package is.'),
+ scale('Max weight',series(12,-1,' kg'),'What is the weight limit?','重さの上限は？',['My package weighs #.','I need to send a package weighing #.'],['The weight limit must be at least #.'],['The weight limit must be higher than #.'])]],
+ ['LAPTOP','パソコンを選ぶ','Laptop',[
+ dollars(450,100),scale('Weight',series(9,2).map(x=>(x/10).toFixed(1)+' kg'),'How much does it weigh?','重さはどれくらいですか？',['It can weigh up to #.','My weight limit is #.'],['It must weigh no more than #.'],['It must weigh less than #.']),
+ min('Battery',series(16,-1,' h'),'How long does the battery last?','バッテリーは何時間もちますか？','of battery life'),
+ min('Storage',series(1280,-128,' GB'),'How much storage does it have?','保存容量はどれくらいですか？','of storage'),
+ yes('Touchscreen','Does it have a touchscreen?','タッチパネル式ですか？','I need a touchscreen.','The screen must support touch.','I need to be able to tap the screen.')]],
+ ['APARTMENT','住まいを探す','Apartment',[
+ dollars(400,80,'Rent / month'),walk,
+ min('Floor area',series(70,-5,' m²'),'How large is it?','広さはどれくらいですか？','of floor space'),
+ yes('Pets','Are pets allowed?','ペットを飼えますか？','Pets must be allowed.','I need a place that allows pets.','I need a place where I can keep my cat.'),parking]],
+ ['PART-TIME JOB','アルバイト先を探す','Job',[
+ scale('Hourly pay',series(20,-1,'','$'),'How much does it pay per hour?','時給はいくらですか？',['I need at least # an hour.','My minimum hourly pay is #.'],['I won’t work for less than # an hour.'],['I need to earn more than # an hour.']),
+ mins('Commute',5,5,'commute','How long is the commute?','通勤には何分かかりますか？'),
+ scale('End time',series(12,1,':00'),'What time does the shift end?','何時に仕事が終わりますか？',['I need to finish by #.','I can only work until #.'],['My shift must end no later than #.'],['I have to finish before #.']),
+ yes('Sunday off','Can I have Sundays off?','日曜日は休めますか？','I need Sundays off.','I can’t work on Sundays.','I’m unavailable on Sundays.'),
+ yes('Training','Do they offer training?','研修はありますか？','I need training.','Training must be available.','I need a job that offers training.')]],
+ ['RENTAL CAR','レンタカーを選ぶ','Car',[
+ dollars(30,10,'Per day'),cap,insurance,
+ scale('Bags',series(10,-1),'How many bags will fit?','荷物は何個積めますか？',['It must fit at least # bags.','I need space for # bags or more.'],['There must be room for at least # bags.'],['More than # bags must fit in the car.']),
+ yes('GPS','Does it come with GPS?','カーナビは付いていますか？','I need GPS.','The car must have GPS.','I need a car with a navigation system.')]],
+ ['MOBILE PLAN','通信プランを選ぶ','Plan',[
+ dollars(10,5,'Per month'),min('Data',series(20,-2,' GB'),'How much data do I get?','データ容量は？','of data per month'),
+ min('Calls',series(120,-10,' min'),'How many call minutes are included?','無料通話は何分ですか？','of calls per month'),
+ yes('5G','Is 5G available?','5Gに対応していますか？','I need 5G.','The plan must include 5G.','I need a plan with access to 5G.'),
+ yes('Roaming','Is international roaming included?','海外ローミング込みですか？','I need international roaming.','Roaming abroad must be included.','I need to use the plan abroad at no extra cost.')]],
+ ['SCHOOL TRIP','校外学習の行き先を選ぶ','Trip',[
+ dollars(15,5,'Per person'),mins('Bus ride',15,10,'bus ride','How long is the bus ride?','バスで何分かかりますか？'),
+ yes('Workshop','Is there a workshop?','体験講座はありますか？','We need a workshop.','We want a hands-on workshop.','The trip must include a hands-on activity.'),
+ yes('Lunch','Is lunch included?','昼食込みですか？','We need lunch included.','The price must include lunch.','We don’t want to pay extra for lunch.'),
+ yes('Tour guide','Will a guide join us?','ガイドは同行しますか？','We need a tour guide.','A guide must come with us.','We need someone to guide us on the tour.')]]
+ ]
+}
+const matchScenes=matchCatalog()
+const pmNames=['情報','質問・決定','情報']
+// Each group of 100 codes uses a shuffled itinerary. Advancing by 37 visits all ten scenes.
+const pmRoutes=Array.from({length:100},(_,group)=>{
+ let k=group*40503+8
+ const order=matchScenes.map((_,i)=>i)
+ for(let j=9;j>0;j--){
+  k=(Math.imul(k,1664525)+1013904223)>>>0
+  const i=Math.floor(k/4294967296*(j+1))
+  ;[order[i],order[j]]=[order[j],order[i]]
+ }
+ return order
+})
+const pmIndex=c=>pmRoutes[Math.floor(Number(c)/100)][Number(c)%10]
+const pmAdvance=c=>String(Math.floor(Number(c)/100)*100+(Number(c)+37)%100).padStart(4,'0')
+const pmLabel=i=>'0'+(i+1)
+function makeMatch(c,rand,shuffle){
+ const [name,task,type,catalog]=matchScenes[pmIndex(c)],count=hard?4:3
+ const pick=a=>a[rand(a.length)],fields=shuffle(catalog)
+ // Two independently adjustable measurements are required for an emergency update.
+ const numeric=fields.filter(f=>f.values.length>2).slice(0,2)
+ const used=shuffle([...numeric,...fields.filter(f=>!numeric.includes(f)).slice(0,count-2)])
+ const order=shuffle(used.map((_,i)=>i)),roles=shuffle(used.map((_,i)=>team===2?0:(i%2)*2))
+ const loose=used.indexOf(numeric[0]),tight=used.indexOf(numeric[1])
+ const dimensions=used.map((f,i)=>{
+  const binary=f.values.length===2,strict=hard&&!binary&&rand(2)===1
+  const limit=binary?0:3+rand(3)
+  const next=hard&&!binary?limit+(loose===i?1+rand(2):tight===i?-1-rand(2):0):limit
+  const template=pick(strict?f.strict:hard?[...f.normal,...f.advanced]:f.normal)
+  const phrase=k=>template.replace('#',f.values[k+Number(strict)].replace(/ min$/,' minutes').replace(/ h$/,' hours').replace(/ m²$/,' square meters'))
+  return {...f,limit,next,strict,owner:roles[i],lines:[phrase(limit),phrase(next)]}
+ })
+ // Each condition has a near miss that meets every other condition, in either phase.
+ const variants=[-1,...used.map((_,i)=>i),...(hard?[count]:[])]
+ const rows=shuffle(variants.map(fail=>dimensions.map((d,i)=>{
+  const low=Math.min(d.limit,d.next),high=Math.max(d.limit,d.next),end=d.values.length-1
+  if(hard&&i===tight&&fail===-1)return high
+  if(hard&&i===loose&&fail===i)return high
+  if(fail===i||fail===count&&i===loose)return high+1
+  if(d.strict&&rand(3)===0)return low
+  return rand(low+1)
+ })))
+ const choices=rows.map((_,i)=>i)
+ const answers=['limit','next'].map(k=>choices.find(j=>rows[j].every((v,i)=>v<=dimensions[i][k])))
+ const remaining=order.filter(i=>i!==loose&&i!==tight)
+ const updates=[...shuffle([loose,tight]),...remaining]
+ const pins=[shuffle(Array.from({length:90},(_,i)=>i+10)).slice(0,4)]
+ return {name,task,type,dimensions,rows,answers,orders:[order,updates],pins}
+}
+let pmPhase=0,pmOpen=0,pmStep=0,pmExcluded=[],pmNotice=false
+function pmReset(round=0){
+ pmPhase=round;pmOpen=0;pmStep=0;pmExcluded=[];pmNotice=round===1;view=1
+}
+function pmNext(){
+ // Every 10 advances cover the full catalog. All devices can compute the next code offline.
+ code=pmAdvance(code)
+ ready(player,solo)
+}
+function pmAgenda(){
+ const number=game.orders[pmPhase][pmStep],dim=game.dimensions[number]
+ return {dim,number,line:dim.lines[pmPhase]}
+}
+function pmCardStep(delta){
+ if(!canPlay()||pmNotice)return
+ const n=pmStep+delta
+ if(n<0||n>=game.dimensions.length)return
+ pmStep=n;pmOpen=Math.max(pmOpen,n);tone(600,.06);pmPaint()
+}
+function pmToggle(i){
+ if(!canPlay()||pmNotice)return
+ const toRestore=pmExcluded.includes(i)
+ if(!toRestore&&pmExcluded.length===game.rows.length-1){toast('先に、戻したい候補を押そう');return}
+ pmExcluded=toRestore?pmExcluded.filter(x=>x!==i):[...pmExcluded,i]
+ tone(toRestore?580:360,.05);pmPaint()
+}
+function pmSubmit(){
+ if(!canPlay()||pmNotice||pmOpen!==game.dimensions.length-1||pmExcluded.length!==game.rows.length-1)return
+ const answer=game.answers[pmPhase]
+ if(pmExcluded.includes(answer)){
+  pmExcluded=[];pmStep=0;wrong()
+  if(state==='play'){pmPaint();toast('ミス！ 候補を戻しました。残りライフ '+(3-miss))}
+  return
+ }
+ if(hard&&!pmPhase){pmReset(1);tone(760);tone(520,.2,.18);pmPaint();return}
+ solved()
+}
+function pmPaint(){renderMatch()}
+function pmAccept(){if(canPlay()){pmNotice=false;tone(660);pmPaint()}}
+function pmTable(p){
+ const js=game.dimensions.map((_,i)=>i).filter(i=>game.dimensions[i].owner===p)
+ return '<div class="pm-data" style="--cols:'+js.length+'"><table><thead><tr><th>'+game.type+'</th>'+js.map(i=>'<th>'+game.dimensions[i].title+'</th>').join('')+'</tr></thead><tbody>'+game.rows.map((r,j)=>'<tr><th scope="row">'+pmLabel(j)+'</th>'+js.map(i=>{
+  const d=game.dimensions[i],x=d.values[r[i]]
+  return '<td class="'+(x==='No'?'pm-no':x==='Yes'?'pm-yes':'')+'">'+x+'</td>'
+ }).join('')+'</tr>').join('')+'</tbody></table></div>'
+}
+function pmBoard(){
+ if(!operator())return '<h3>Bの質問に、表を見て英語で答えよう</h3>'+pmTable(seat())+(team===3?'<p class="helptext">ほかの項目は'+(seat()===0?'C':'A')+'が担当。</p>':'')
+ if(pmNotice)return '<div class="pm-alert"><b>REQUIREMENTS UPDATED</b><h3>条件が2つ変わりました</h3><p>最初の選択は正解！<br>同じ一覧から、もう一度選び直そう。<br>最初の2枚が新しい条件です。</p><button class="next" onclick="pmAccept()">変更を確認する</button></div>'
+ const {dim,line}=pmAgenda(),count=game.dimensions.length,last=pmStep===count-1,left=game.rows.length-pmExcluded.length
+ const progress=Array.from({length:count},(_,i)=>'<i class="'+(i===pmStep?'active':i<=pmOpen?'seen':'')+'"></i>').join('')
+ const status=pmPhase?(pmStep<2?'変更あり':'変更なし'):'条件'
+ const cells=game.rows.map((_,i)=>{
+  const out=pmExcluded.includes(i)
+  return '<button class="pm-choice '+(out?'out':left===1?'kept':'')+'" aria-pressed="'+out+'" aria-label="候補 '+pmLabel(i)+' を'+(out?'戻す':'除外')+'" onclick="pmToggle('+i+')"><span>'+pmLabel(i)+'</span><i>'+(out?'×':left===1?'✓':'')+'</i></button>'
+ }).join('')
+ return '<div class="pm-condition '+(pmPhase&&pmStep<2?'pm-change':'')+'"><div class="pm-kicker"><b>'+status+'　'+(pmStep+1)+' / '+count+'</b><span>'+progress+'</span></div><div class="pm-line" lang="en">'+line+'</div><div class="pm-ask"><strong>PLAYER '+letter(dim.owner)+'</strong> に質問　·　'+dim.title+'</div></div>'+
+ '<div class="pm-pool"><div class="split"><span>合わない候補を押して除外</span><b>残り '+left+' 件</b></div><div class="pm-list" style="--num:'+game.rows.length+'">'+cells+'</div><div class="split pm-hint"><span>もう一度押すと戻せます</span><button onclick="if(canPlay()){pmExcluded=[];pmPaint()}" '+(left===game.rows.length?'disabled':'')+'>すべて戻す</button></div></div>'+
+ '<div class="pm-actions"><button class="ghost" onclick="pmCardStep(-1)" '+(!pmStep?'disabled':'')+'>‹ 前へ</button>'+
+ (last?'<button class="next" onclick="pmSubmit()" '+(left===1?'':'disabled')+'>'+(left===1?pmLabel(game.rows.findIndex((_,j)=>!pmExcluded.includes(j)))+' に決定':'1つに絞ろう')+'</button>':'<button class="next" onclick="pmCardStep(1)">次の条件へ ›</button>')+'</div>'
+}
+// Practice only. Candidate 7 never appears in the four- or six-option puzzle.
+// B states a need, the table owner reports a fact, B checks, then the owner confirms.
+const pmPractice={
+ 'Per night':['We can spend $100 a night. Is any hotel over budget?','1泊100ドルまでだよ。予算を超えるホテルはある？','Number seven is $120 a night.','7番は1泊120ドルだよ。','Did you say $120?','120ドルって言った？'],
+ Station:['Is any place more than a ten-minute walk from the station?','駅から歩いて10分を超えるところはある？','It’s a 15-minute walk from number seven to the station.','7番から駅までは歩いて15分だよ。','Fifteen, not five?','5分じゃなくて15分？'],
+ Breakfast:['We need breakfast included. Which hotel should we rule out?','朝食付きがいいな。どのホテルを外せばいい？','Number seven. Breakfast isn’t included.','7番だね。朝食が付いていないよ。','So seven doesn’t include breakfast?','じゃあ、7番は朝食なしってこと？'],
+ Parking:['We need free parking. Do we have to pay anywhere?','駐車場は無料がいいな。有料のところはある？','Parking costs extra at number seven.','7番は駐車料金が別にかかるよ。','Did you say number seven?','7番って言った？'],
+ 'Wi-Fi':['We need free Wi-Fi. Does every hotel have it?','無料Wi-Fiが必要だよ。どのホテルにもある？','No. Number seven doesn’t have free Wi-Fi.','ううん。7番には無料Wi-Fiがないよ。','So we should skip that one?','じゃあ、そこは外そうか？'],
+ Fare:['My budget is $300. Are any flights too expensive?','予算は300ドルだよ。高すぎる便はある？','Number seven costs $330.','7番は330ドルだよ。','So that’s $30 over budget?','じゃあ、予算を30ドル超えてる？'],
+ 'Flight/Arrival':['We need to land by noon. Which flight gets in too late?','正午までに着きたいんだ。間に合わない便はどれ？','Number seven lands at one.','7番は午後1時に着くよ。','One in the afternoon?','午後1時ってこと？'],
+ Nonstop:['We need a nonstop flight. Do any flights make a stop?','直行便がいいな。途中でどこかに寄る便はある？','Number seven makes a stop.','7番は途中で寄るよ。','So seven isn’t nonstop?','じゃあ、7番は直行便じゃないんだね？'],
+ Meal:['We want a meal included. Do all the tickets include one?','食事付きがいいな。どのチケットも食事付き？','No. A meal isn’t included on number seven.','ううん。7番には食事が付いていないよ。','Seven is the one without a meal?','食事が付いていないのは7番？'],
+ Baggage:['My bags weigh 20 kilos. Is that too much for any flight?','荷物は20キロあるよ。重さの上限を超える便はある？','Number seven only allows 16 kilos.','7番は16キロまでだよ。','Sixteen, did you say?','16キロって言った？'],
+ 'Per person':['We can spend $25 each. Is anything over budget?','1人25ドルまでだよ。予算を超えるのはある？','Number seven costs $35 per person.','7番は1人35ドルだよ。','Is that $35 each?','1人で35ドルなの？'],
+ Seats:['There are six of us. Is there room for all of us?','6人いるよ。どの候補でも全員座れる？','No. Number seven only seats four.','ううん。7番は4人しか座れないよ。','So we’re two seats short?','じゃあ、2席足りないね？'],
+ 'Private room':['We need a private room. Does every restaurant have one?','個室が必要だよ。どのお店にもある？','No. Number seven has no private rooms.','ううん。7番には個室がないよ。','Then we should skip seven?','それなら7番は外そうか？'],
+ Vegetarian:['One of us is vegetarian. Can we eat at all these places?','1人ベジタリアンなんだ。どのお店でも食べられる？','Number seven has no vegetarian dishes.','7番にはベジタリアン向けの料理がないよ。','Sorry, was that seven?','ごめん、7番だった？'],
+ Fee:['I can spend $20 on delivery. Do any of them charge more?','送料は20ドルまでだよ。それより高いところはある？','Number seven charges $25.','7番は25ドルだよ。','That’s $5 too much, right?','5ドルオーバーだよね？'],
+ 'Courier/Arrival':['I need it by three. Can they all deliver it by then?','午後3時までに欲しいんだ。どこも間に合う？','No. Number seven can’t get it there until four.','ううん。7番は午後4時まで届かないよ。','So that’s an hour late?','じゃあ、1時間遅いね？'],
+ Insurance:['We need insurance. Is it included in every price?','保険が必要だよ。どの料金にも含まれてる？','No. Number seven doesn’t include insurance.','ううん。7番は保険が含まれていないよ。','So we should leave that one out?','じゃあ、それは候補から外そうか？'],
+ Tracking:['I want to track my package. Can all of them do that?','荷物を追跡したいんだ。どの会社でもできる？','No. Number seven doesn’t offer tracking.','ううん。7番は追跡サービスがないよ。','Did you say seven?','7番って言った？'],
+ 'Max weight':['My package weighs eight kilos. Is that over anyone’s limit?','荷物は8キロあるよ。重すぎて送れない会社はある？','Number seven has a six-kilo limit.','7番は6キロまでだよ。','So it’s two kilos too heavy?','じゃあ、2キロオーバーだね？'],
+ Price:['I can spend up to $800. Which laptop costs more?','800ドルまで出せるよ。それより高いパソコンはどれ？','Number seven is $950.','7番は950ドルだよ。','Did you say $950?','950ドルって言った？'],
+ Weight:['I need a laptop under two kilos. Are any too heavy?','2キロ未満がいいな。重すぎるのはある？','Number seven weighs 2.3 kilos.','7番は2.3キロだよ。','Two point three?','2.3キロ？'],
+ Battery:['I need ten hours of battery life. Will they all last that long?','バッテリーは10時間必要だよ。全部それくらいもつ？','No. Number seven only lasts eight hours.','ううん。7番は8時間しかもたないよ。','So that’s two hours short?','じゃあ、2時間足りないね？'],
+ Storage:['I need at least 500 GB. Do they all have enough space?','最低500GB必要だよ。どれも容量は足りる？','No. Number seven has just 256 GB.','ううん。7番は256GBしかないよ。','Was that number seven?','それは7番だった？'],
+ Touchscreen:['I need a touchscreen. Do all the laptops have one?','タッチパネルが必要だよ。どれも付いてる？','No. Number seven doesn’t have one.','ううん。7番には付いていないよ。','So I can’t tap the screen on seven?','じゃあ、7番は画面をタップして操作できないんだね？'],
+ 'Rent / month':['My limit is $700 a month. Is any rent higher?','月700ドルまでだよ。それより家賃が高いところはある？','Number seven is $800 a month.','7番は月800ドルだよ。','That’s $100 over my limit, right?','上限を100ドル超えてるよね？'],
+ 'Floor area':['We need at least 40 square meters. Is any place too small?','最低40平方メートル必要だよ。狭すぎるところはある？','Number seven is only 30 square meters.','7番は30平方メートルしかないよ。','Thirty, did you say?','30って言った？'],
+ Pets:['I have a cat. Do all these apartments allow cats?','猫を飼ってるんだ。どの物件でも飼える？','Number seven doesn’t allow pets.','7番はペット禁止だよ。','So I can’t live there with my cat?','じゃあ、そこでは猫と暮らせないんだね？'],
+ 'Hourly pay':['I need at least $15 an hour. Does any job pay less?','時給は最低15ドル必要だよ。それより安い仕事はある？','Number seven pays $12 an hour.','7番は時給12ドルだよ。','Twelve dollars an hour?','1時間で12ドル？'],
+ Commute:['I can commute up to 20 minutes. Is any job too far?','通勤は20分までだよ。遠すぎる仕事はある？','It takes 30 minutes to get to number seven.','7番の職場までは30分かかるよ。','So that’s ten minutes too long?','じゃあ、10分オーバーだね？'],
+ 'End time':['I have to finish by six. Do any shifts end later?','6時までに仕事を終えたいんだ。それより遅く終わるのはある？','The shift at number seven ends at eight.','7番は8時に終わるよ。','Eight in the evening?','夜の8時？'],
+ 'Sunday off':['I can’t work on Sundays. Would that be a problem anywhere?','日曜は働けないんだ。困るところはある？','You have to work Sundays at number seven.','7番は日曜も勤務だよ。','So I can’t get Sundays off there?','じゃあ、そこは日曜に休めないんだね？'],
+ Training:['I need training. Do all the jobs offer it?','研修が必要なんだ。どの仕事にもある？','No. There’s no training at number seven.','ううん。7番は研修がないよ。','So seven won’t work for me?','じゃあ、7番は条件に合わないね？'],
+ 'Per day':['We can spend $60 a day. Does any car cost more?','1日60ドルまでだよ。それより高い車はある？','Number seven is $80 a day.','7番は1日80ドルだよ。','That’s $20 extra each day, right?','毎日20ドルオーバーだよね？'],
+ Bags:['We have four bags. Will they fit in every car?','バッグが4つあるよ。どの車にも積める？','No. Number seven only fits three bags.','ううん。7番は3つしか積めないよ。','So one bag won’t fit?','じゃあ、1つ載らないね？'],
+ GPS:['We need GPS. Does every car have it?','カーナビが必要だよ。どの車にも付いてる？','No. Number seven has no GPS.','ううん。7番には付いていないよ。','Was that number seven?','7番だった？'],
+ 'Per month':['I can spend $30 a month. Are any plans over budget?','月30ドルまでだよ。予算を超えるプランはある？','Number seven is $40 a month.','7番は月40ドルだよ。','That’s $10 too much, right?','10ドルオーバーだね？'],
+ Data:['I use ten gigs a month. Do all the plans cover that?','月に10ギガ使うんだ。どのプランでも足りる？','No. Number seven only gives you six gigs.','ううん。7番は6ギガしか使えないよ。','Only six gigs?','6ギガだけ？'],
+ Calls:['I need an hour of calls a month. Is that included in every plan?','月に1時間は通話したいんだ。どのプランでも無料で話せる？','Number seven only includes 40 minutes.','7番は40分しか付いていないよ。','So I’d be 20 minutes short?','じゃあ、20分足りないね？'],
+ '5G':['I need 5G. Do all the plans include it?','5Gを使いたいんだ。どのプランでも使える？','No. Number seven doesn’t include 5G.','ううん。7番は5Gに対応していないよ。','So seven won’t work?','じゃあ、7番は条件に合わないね？'],
+ Roaming:['I need international roaming. Is it included in every plan?','海外ローミングが必要だよ。どのプランにも付いてる？','No. It’s not included in number seven.','ううん。7番には付いていないよ。','Seven is the one without roaming?','ローミングが付いていないのは7番？'],
+ 'Bus ride':['We can spend up to 45 minutes on the bus. Is any ride longer?','バスは45分までだよ。それより長く乗るのはある？','The ride to number seven takes 55 minutes.','7番までは55分かかるよ。','Fifty-five, not forty-five?','45分じゃなくて55分？'],
+ Workshop:['We want a hands-on workshop. Does every trip include one?','体験講座がいいな。どの行き先にもある？','No. There’s no workshop on trip seven.','ううん。7番には体験講座がないよ。','Then we should skip seven?','それなら7番は外そうか？'],
+ Lunch:['We need lunch included. Do all the trips include lunch?','昼食付きがいいな。どの料金にも昼食が含まれる？','Lunch isn’t included on trip seven.','7番は昼食が付いていないよ。','So seven doesn’t cover lunch?','じゃあ、7番は昼食代が含まれないんだね？'],
+ 'Tour guide':['We need a guide. Will we have one on every trip?','ガイドが必要だよ。どの行き先でも同行してくれる？','No. Trip seven doesn’t include a guide.','ううん。7番にはガイドが付かないよ。','Did you say trip seven?','7番って言った？']
+}
+function pmConversation(p,selected){
+ const topics=game.dimensions.filter(d=>d.owner===p)
+ const current=(solo||p===1)?pmAgenda().dim:null
+ const d=p===1?current:topics[selected]||(topics.includes(current)?current:topics[0])
+ const lines=pmPractice[game.type+'/'+d.title]||pmPractice[d.title]
+ const turns=[[1,lines[0],lines[1]],[d.owner,lines[2],lines[3]],[1,lines[4],lines[5]],[d.owner,'Right. Cross out number seven.','そう。7番を除外してね。']]
+ const options=topics.length>1?'<div class="pm-topics" role="group" aria-label="会話例の項目">'+topics.map((t,i)=>'<button aria-pressed="'+(t===d)+'" onclick="pmPickTopic('+i+')">'+t.title+'</button>').join('')+'</div>':'<b class="pm-topic">'+d.title+'</b>'
+ return '<div id="pm-example"><div class="split"><b>会話例</b><span>タップで訳を見る</span></div>'+options+'<div class="pm-note">練習用の7番での会話です。<br>本番は画面の条件と番号で話そう。</div>'+
+ turns.map(([who,en,ja])=>'<button class="phrase pm-turn'+(who===p?' pm-own':'')+'" style="--who:'+teamColors[who]+'" aria-expanded="false" onclick="pmTranslate(this)"><b>'+letter(who)+'</b><span lang="en">'+en+'</span><small hidden>'+ja+'</small></button>').join('')+'</div>'
+}
+function pmPickTopic(i){
+ const box=document.getElementById('pm-example')
+ box.outerHTML=pmConversation(seat(),i)
+ document.querySelector('#pm-example button[aria-pressed=true]').focus({preventScroll:true})
+}
+function pmTranslate(button){
+ const translation=button.lastElementChild
+ translation.hidden=!translation.hidden
+ button.setAttribute('aria-expanded',String(!translation.hidden))
+}
+function renderMatch(){
+ const p=seat(),b=operator()
+ const support=solo?'<div class="triotabs" role="group" aria-label="画面を切り替える">'+pmNames.slice(0,team).map((name,i)=>'<button aria-pressed="'+(i===p)+'" onclick="look('+i+')"><b>'+letter(i)+'</b>'+name+'</button>').join('')+'</div>':b?'<p>最後に表示される2桁を'+(team===3?'AとC':'A')+'に伝えよう。</p>':'<p>Bが解除したら、聞いた2桁を入力。</p><form class="entry" onsubmit="event.preventDefault();receive()"><input id="pin" aria-label="解除番号" class="slot" inputmode="numeric" maxlength="2" oninput="digits(this)" placeholder="00" autocomplete="off"><button class="next">受け取る</button></form>'
+ frame('<section class="game pm-game" style="--t:'+teamColors[p]+'"><div class="bar"><div><small>PERFECT MATCH</small><h2>'+game.name+'</h2></div><div class="tag">PLAYER '+letter(p)+'　'+pmNames[p]+'</div>'+display(time())+'</div><div class="zone"><div class="board" id="board">'+pmBoard()+'</div><aside class="side">'+support+(pmNotice?'':pmConversation(p))+'</aside></div></section>')
+}
+function matchReady(){
+ const info=team===3?'A・C':'A',role=solo?'SOLO TEST':'PLAYER '+letter(player)+'　'+pmNames[player]
+ const message=solo?'Bの画面から開始。上の役割ボタンで'+info+'の表を確認し、Bに戻って候補を絞ります。':player===1?info+'に英語で質問し、条件に合わない候補を押して外そう。最後に1つだけ残し、決定します。':'表を見て、Bの質問に英語で答えよう。最後にBが伝える2桁を入力します。'
+ frame('<section class="panel enter" style="--t:'+teamColors[solo?1:player]+'"><div class="meta">CODE '+code+'　/　'+groupText()+'</div><h1 class="accent">'+game.name+'</h1><p>'+game.task+'　｜　'+role+'</p><div class="summary">'+message+'<br>'+(hard?'6候補・4条件。正解後に2条件が変わります。':'4候補・3条件。条件は1枚ずつ開きます。')+(solo?'':'<br>全員で設定をそろえ、同時にスタート。')+'</div><p>制限時間 5分　/　ミス3回で終了</p><div class="row"><button class="ghost" onclick="home()">戻る</button><button class="next" onclick="start()">スタート</button></div></section>')
+}
+function matchSummary(ok,tell){
+ const goal=ok?'条件に合う候補を見つけました。':miss===3?'ミスが3回に達しました。':'時間切れです。'
+ const pin=tell?'<div class="summary" style="text-align:center">この2桁を'+(team===3?'AとC':'A')+'に伝えよう<div class="passcode">'+sendPin()+'</div></div>':''
+ const result=ok?'<p class="accent">'+game.type+'　'+game.answers.slice(0,hard?2:1).map(pmLabel).join(' → ')+'</p>':''
+ frame('<section class="panel enter '+(ok?'success':'fail')+'"><div class="meta">CODE '+code+'　/　'+game.name+'</div><h1 class="'+(ok?'accent':'error')+'">'+(ok?'SYSTEM SAFE':miss===3?'LOCKED OUT':'TIME UP')+'</h1><p>'+goal+'</p>'+result+pin+'<p>ミス '+miss+' 回　/　残り '+Math.floor(remain/60)+'分'+String(remain%60).padStart(2,'0')+'秒</p><div class="pm-final"><button class="ghost" onclick="home()">ホーム</button><button class="ghost" onclick="ready('+(solo?0:(player+1)%team)+','+solo+')">'+(solo?'同じ問題':'役を替えて再挑戦')+'</button><button class="next" onclick="pmNext()">次の場面へ ›</button></div></section>')
+}
+
+let match=true,talk=false,marked=[],focusReport=-1,queryNo=0,filesSeen=[[],[],[]],blocked=[]
+const setName=()=>match?'Perfect Match':talk?'会話編':'基本編'
+const stageNames=()=>match?['Perfect Match']:talk?['Odd One Out','Who Knows?']:titles
+const totalStages=()=>stageNames().length
+const lastStage=()=>stage===totalStages()-1
+const namesOfJobs=()=>talk?[['判定','照合','照合'],['質問','情報','情報']][stage]:jobNames[stage]
+const gameSeat=()=>team===3?seat():(operator()?stage:1-stage)
+function pickSet(v){
+ if(v===(match?2:talk))return
+ const saved=$('seed').value
+ match=v===2;talk=v===true;home();$('seed').value=saved;tone(v?630:410)
+}
+function setMenu(){
+ return '<div class="course" role="group" aria-label="出題セット"><button aria-pressed="'+(!talk&&!match)+'" onclick="pickSet(false)">基本編 <span>4問</span></button><button aria-pressed="'+talk+'" onclick="pickSet(true)">会話編 <span>2問</span></button><button aria-pressed="'+match+'" onclick="pickSet(2)">Perfect Match</button></div>'+(match?'<div class="pm-intro">10場面から1問（代表者のみ）　<button onclick="randomCode()">ランダム出題 ↻</button></div>':'')
+}
+function talkGame(g,rand,shuffle){
+ const n=hard?6:4,bad=hard?2:1,ids=Array.from({length:n},(_,i)=>i)
+ const pool=shuffle(hard?reports:reports.slice(0,12)).slice(0,n)
+ const flags=shuffle(ids).slice(0,bad)
+ const lines=pool.map((pair,i)=>{
+  const other=flags.includes(i)?(team===2?1:rand(3)):-1
+  const normal=rand(2),forms=shuffle([0,1,2])
+  return Array.from({length:team},(_,p)=>{
+   const side=normal^(p===other?1:0)
+   return {topic:i,text:pair[side][forms[p]],side}
+  })
+ })
+ const lists=Array.from({length:team},(_,p)=>(p===0?ids:shuffle(ids)).map(i=>lines[i][p]))
+ const truth=flags.map(i=>[i,team===2?lists[1].findIndex(x=>x.topic===i):lines[i].findIndex((x,j,a)=>a.filter(y=>y.side===x.side).length===1)])
+ const fileCount=hard?5:3,qCount=hard?3:2
+ const docs=shuffle(profiles).slice(0,fileCount)
+ const holders=Array.from({length:fileCount},(_,i)=>team===2?0:(i%2===0?2:0))
+ const files=Array.from({length:team},(_,p)=>shuffle(docs.filter((_,i)=>holders[i]===p).map(d=>({name:d[0],text:d[hard?3:2]}))))
+ let questions=docs.slice(0,qCount)
+ if(new Set(questions.map(q=>q[1].split(' ')[0])).size===1){
+  const word=questions[0][1].split(' ')[0],k=docs.findIndex((q,i)=>i>=qCount&&q[1].split(' ')[0]!==word&&holders[i]===holders[qCount-1])
+  if(k>=0)questions[qCount-1]=docs[k]
+ }
+ questions=shuffle(questions).map(d=>{
+  const options=shuffle(d[4])
+  return {name:d[0],ask:d[1],options,correct:options.indexOf(d[4][0])}
+ })
+ return {...g,lists,truth,questions,files}
+}
+function talkIntro(p){
+ if(solo)return (team===3?'A・B・Cのボタン':'画面の切替ボタン')+'で全員の情報を確認できます。<br>最初の判定はA、次の質問はBの画面で行います。'
+ return '同じ話題の英文を読み合い、意味が違う'+(hard?'2組':'1組')+'を探します。<br>'+(p===0?(team===2?'自分の文を選び、Bの番号を指定しよう。':'自分の文を選び、1人だけ意味が違う人を指定しよう。'):(team===2?'Aに自分の英文と番号を伝えよう。':'自分の英文を読み、Aに内容を伝えよう。'))+'<br>解除番号を'+(team===2?'Bが':'BとCが')+'入力したら、次の操作役はBです。'
+}
+function talkPhrases(a){
+ if(!stage)return a?[
+ ['Mine says ___. What does yours say?','私の文は〇〇だよ。そっちは何て書いてある？'],
+ ['Do they mean the same thing?','同じ意味かな？'],
+ team===2?['Which number is that?','それは何番？']:['Whose sentence is different?','誰の文だけ意味が違う？']
+ ]:[
+ ['Could you read that again?','もう一度読んでくれる？'],
+ ['My sentence says ___.','私の文には〇〇と書いてあるよ。'],
+ team===2?['That’s number ___.','それは〇番だよ。']:['I agree with ___.','〇〇と同じ意見だよ。']
+ ]
+ return a?[
+ ['Who has information about ___?','〇〇のことを知っているのは誰？'],
+ ['What happened next?','その後どうなった？'],
+ ['So you’re saying ___, right?','つまり〇〇ということだね？']
+ ]:[
+ ['I have that information.','その情報は私が持っているよ。'],
+ ['According to the report, ___.','記録によると、〇〇だよ。'],
+ ['Could you repeat the question?','質問をもう一度言ってくれる？']
+ ]
+}
+function toggleRead(i){
+ const p=gameSeat(),v=filesSeen[p]
+ filesSeen[p]=v.includes(i)?v.filter(x=>x!==i):v.concat(i)
+ $('board').innerHTML=talkBoard(false)
+}
+function setLine(i){
+ if(!canPlay())return
+ if(marked.some(x=>x[0]===i)){marked=marked.filter(x=>x[0]!==i);focusReport=-1}
+ else focusReport=focusReport===i?-1:i
+ tone(495,.07);repaint()
+}
+function bindLine(i){
+ if(!canPlay()||focusReport<0||marked.length>=game.truth.length)return
+ if(team===2&&marked.some(x=>x[1]===i))return
+ marked.push([focusReport,i]);focusReport=-1;tone(720,.09);repaint()
+}
+function oddBoard(a){
+ const p=gameSeat(),rows=game.lists[p],need=game.truth.length
+ const label=i=>String.fromCharCode(65+i)
+ const clue=team===2?'意味が食い違う文を選び、Bの番号を指定':'意味が食い違う話題を選び、1人だけ違う人を指定'
+ const lineButtons=rows.map((x,i)=>{
+  const match=marked.find(y=>y[0]===i)
+  const seen=!a&&filesSeen[p].includes(i),active=a&&focusReport===i
+  const id=a?label(i):team===2?i+1:''
+  let assigned=match?(team===2?'Bの'+(match[1]+1)+'番':'PLAYER '+letter(match[1])):''
+  return '<button class="report '+(match?'chosen':active?'active':seen?'seen':'')+'" aria-pressed="'+!!(match||active||seen)+'" onclick="'+(a?'setLine':'toggleRead')+'('+i+')" '+(a&&!match&&marked.length===need?'disabled':'')+'>'+(id?'<b>'+id+'</b>':'')+'<span>'+x.text+'</span>'+(assigned?'<strong>'+assigned+' ×</strong>':seen?'<strong>✓</strong>':'')+'</button>'
+ }).join('')
+ const guide=a?'<div class="objective"><span>'+clue+'</span><b>'+marked.length+' / '+need+'組</b></div>':'<h3>同じ話題を探し、'+(team===2?'文と番号をAに':'自分の文を2人に')+'伝えよう</h3>'
+ const choices=Array.from({length:team===2?rows.length:3},(_,i)=>'<button class="key" onclick="bindLine('+i+')" '+(team===2&&marked.some(z=>z[1]===i)?'disabled':'')+'>'+(team===2?(i+1):letter(i))+'</button>').join('')
+ const bar=focusReport>=0?'<div class="attach"><span>文 '+label(focusReport)+'　'+(team===2?'Bの何番？':'誰だけ違う？')+'</span><div>'+choices+'</div></div>':'<div class="split verify"><small>'+(marked.length?'選んだ文をタップで解除':'同じ話題の文を読み合おう')+'</small><button class="next" onclick="talkCheck()" '+(marked.length!==need?'disabled':'')+'>決定</button></div>'
+ return guide+'<div class="reports">'+lineButtons+'</div>'+(a?bar:'<p class="helptext">タップで確認済みの印を付けられます。</p>')
+}
+function knowsBoard(a){
+ if(!a){
+  const list=game.files[gameSeat()]
+  return '<h3>Bの質問に合う記録を探し、英語で答えよう</h3><div class="reports dossiers">'+list.map((x,i)=>'<button class="report '+(filesSeen[gameSeat()].includes(i)?'seen':'')+'" onclick="toggleRead('+i+')"><b>'+x.name+'</b><span>'+x.text+'</span>'+(filesSeen[gameSeat()].includes(i)?'<strong>✓</strong>':'')+'</button>').join('')+'</div><p class="helptext">'+(team===3?'情報はAとCで分担。':'')+'タップで確認済みの印を付けられます。</p>'
+ }
+ const q=game.questions[queryNo]
+ return '<div class="objective"><span>英語で質問し、答えを聞いて選ぼう</span><b>'+(queryNo+1)+' / '+game.questions.length+'問</b></div><div class="query">'+q.ask+'</div><div class="reports answers">'+q.options.map((v,i)=>'<button class="report '+(pick===i?'active':'')+'" onclick="selectPick('+i+')" aria-pressed="'+(pick===i)+'" '+(blocked.includes(i)?'disabled':'')+'><b>'+String.fromCharCode(i+65)+'</b><span>'+v+'</span></button>').join('')+'</div><button class="next" onclick="talkCheck()" '+(pick<0?'disabled':'')+'>決定</button>'
+}
+function talkBoard(a){return stage===0?oddBoard(a):knowsBoard(a)}
+function talkCheck(){
+ if(!canPlay())return
+ if(!stage){
+  if(marked.length!==game.truth.length)return
+  const right=game.truth.every(([i,j])=>marked.some(([x,y])=>i===x&&j===y))
+  if(right)return solved()
+  marked=[];focusReport=-1;return wrong()
+ }
+ if(pick<0)return
+ if(game.questions[queryNo].correct!==pick){blocked.push(pick);return wrong()}
+ if(++queryNo===game.questions.length)return solved()
+ tone(700);tone(960,.2,.1);pick=-1;blocked=[];repaint()
+}
+
+let team=2,view=0,marker=[0,0,0]
+const letter=i=>'ABC'[i]
+const seat=()=>solo?view:player
+const job=()=> (seat()-stage%team+team)%team
+const who=r=>letter((stage+r)%team)
+const groupText=()=>team+'人 / '+mode()+' / '+setName()
+const teamColors=['#60ebca','#ffab6b','#bcaaff']
+function roster(){
+ return '<div class="levels count" role="group" aria-label="プレイ人数">'+[2,3].map(n=>'<button aria-pressed="'+(n===team)+'" onclick="setTeam('+n+')">'+n+'人</button>').join('')+'</div>'
+}
+function setTeam(n){
+ const val=$('seed').value
+ team=n;home();$('seed').value=val;tone(n===3?690:480)
+}
+function seats(){
+ return '<div class="roles '+(team===3?'triple':'')+'">'+Array.from({length:team},(_,i)=>'<button class="role '+('abc'[i])+'" onclick="ready('+i+')"><strong>PLAYER '+letter(i)+'</strong>'+(match?pmNames[i]:talk?(i?'照合':'判定')+'から始める':team===2?(i?'分析':'操作')+'から始める':['操作','照合','変換'][i])+'</button>').join('')+'</div>'
+}
+const guideTitles=['はじめての SYNC',...titles,'Odd One Out','Who Knows?','解除番号の渡し方','1人で試す','Perfect Match']
+const guideSubs=['','記号を探す','ロボットを選ぶ','道を案内する','行動を並べる','違う意味を探す','質問して答える','','','条件に合うものを選ぶ']
+const guideSymbols=[
+ 'M4 5h16v14H4z M9 9l6 3-6 3z',
+ 'M3 3h18v18H3z M3 9h18M9 3v18M15 3v18M3 15h18M11 12h2',
+ 'M4 9h16v11H4zM12 9V4M10 4h4M8 14h1M15 14h1M2 12v5M22 12v5',
+ 'M7 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0M7 19h9a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h12m-3-3 3 3-3 3',
+ 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 6v6l4 2',
+ 'M3 8h18M3 16h18M17 3 7 21',
+ 'M3 4h18v13H9l-5 4v-4H3zM10 9a2 2 0 1 1 3 1.7q-1 .5-1 1.3M12 14h.1',
+ 'M3 10h18v11H3zM7 10V7a5 5 0 0 1 10 0M12 14v3',icons.solo,'M4 6h2l2 2 4-5M14 6h6M4 14h2l2 2 4-5M14 14h6M4 21h16'
+]
+const gIcon=i=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+guideSymbols[i]+'"/></svg>'
+const gRow=(...items)=>'<div class="g-row">'+items.join('')+'</div>'
+const gStack=(...items)=>'<div class="g-stack">'+items.join('')+'</div>'
+const gTile=(str,hi=false)=>'<span class="g-tile'+(hi?' g-hi':'')+'">'+str+'</span>'
+const gWho=p=>'<b class="g-who" style="--gc:'+teamColors['ABC'.indexOf(p)]+'">'+p+'</b>'
+const gSay=(p,str)=>'<div class="g-say">'+gWho(p)+'<span lang="'+(/[ぁ-鿿]/.test(str)?'ja':'en')+'">'+str+'</span></div>'
+const gArrow='<span class="g-arrow">→</span>'
+const gFlow=(...items)=>gRow(...items.flatMap((x,i)=>i?[gArrow,x]:[x]))
+const gCard=(title,visual,detail)=>({title,visual,detail})
+function guidePages(id){
+ const t=team===3,h=hard,players=t?['A','B','C']:['A','B'],members=t?'A・B・C':'A・B',partner=t?'ほかの2人':'相手',n=h?2:1
+ const card=gCard,ball=gWho,tile=gTile,say=gSay,stack=gStack,row=gRow,flow=gFlow
+ const turn=id===3?(t?'C':'A'):id===4?(t?'A':'B'):''
+ if(id===9)return [
+  card('条件に合う1つを選ぶ',row(...Array.from({length:h?6:4},(_,i)=>tile(pmLabel(i)))),'10場面から1つ出題。Bは条件を持ち、'+(t?'AとCは分担して':'Aは')+'候補の情報を持ちます。'),
+  card('代表者がランダム出題',flow(tile('ランダム出題'),tile('4桁',true)),'代表者だけがホームで「ランダム出題」を押そう。ほかの人は新しい4桁を入力します。'),
+  card('Bが条件を1つ読む',stack(tile('1 / '+(h?4:3)), 'I can spend up to $100.'),'たとえばホテル選び。最初の条件は「100ドルまで」です。'),
+  card('表示された担当に聞く',stack(say('B','We can spend $100 a night. Is any hotel over budget?'),say('A','Number one is $120 a night.')),'相手の画面は見ずに、英語で質問します。会話例はタップすると日本語訳が開きます。'),
+  card('除外する番号をBに伝える',stack(say('B','Did you say $120?'),say('A','Right. Cross out number one.')),'01は予算を超えるので、Bに除外するよう伝えます。'),
+  card('Bが合わない候補を外す',flow(tile('01　$120'),tile('01 ×',true)),'予算を超える01を押して除外。もう一度押すと候補に戻せます。'),
+  card('次の条件に進む',stack(tile('次の条件へ',true),say('B','Which hotels include breakfast?')),'外した候補はそのまま。次の条件を開いて、また質問します。前の条件も見直せます。'),
+  card('最後に1つ残して決定',tile('02 に決定',true),'全部の条件を確かめたら、Bが1つだけ残して「決定」を押します。'),
+  ...(h?[card('正解すると条件が2つ変更',tile('REQUIREMENTS UPDATED',true),'候補はすべて復活。最初の2枚が変更された条件です。同じ表を使って、もう一度選ぼう。')]:[]),
+  card('別の場面で遊ぶ',tile('次の場面へ',true),'結果画面で全員が「次の場面へ」を選ぶと、そろって新しいコードに進みます。同じコード・設定なら同じ問題です。')
+ ]
+ if(id===0)return [
+  card('5分以内に全ロックを解除',stack('<strong class="g-time">05:00</strong>',row(...stageNames().map((_,i)=>tile(gIcon(7)+' 0'+(i+1))))),setName()+'は全部で'+totalStages()+'問。全員で協力して、最後のロックまで解除しよう。'),
+  card('4桁のコードをそろえる',flow(...players.map(s=>stack(ball(s),tile('4826',true)))),'1人1台で遊びます。Aがコードを読み上げ、'+partner+'はホームの数字をタップして同じ4桁を入力します。'),
+  card('ほかの設定も同じにする',stack(row(tile(team+'人'),tile(mode()),tile(setName())),'全員の画面で確認'),'人数・難易度・出題セットをそろえると、全員に同じ問題の手がかりが配られます。'),
+  card('1人ずつ別の役を選ぶ',row(...players.map(s=>stack(ball(s),'PLAYER '+s))),members+'を分担します。ここからは自分の画面だけを見よう。'),
+  card('合図で一緒にスタート',say('A','Three, two, one, go!'),'全員で「スタート」を押そう。端末同士は通信しないので、時計がずれたらAの残り時間を基準にします。'),
+  card('手がかりを英語で伝える',stack(say('A','Could you say that again?'),'<span>もう一度言ってくれる？</span>'),'画面の「会話例」をタップすると、日本語訳も見られます。'),
+  match?card('Bが質問して決定',row(ball('B'),tile('決定',true)),'Bが条件を1枚ずつ開き、'+(t?'AとC':'A')+'の情報を聞いて1つに絞ります。'):card('答えを決める人は交代',flow(...stageNames().map((_,i)=>ball('ABC'[i%team]))),'最初はAが操作役。解除するたびに、次の人が答えを入力します。'),
+  card('ミスが3回でゲーム終了',row(...[1,2,3].map(i=>tile('× '+i))),'ミスはチーム全員の合計です。迷ったら、答える前に聞き返そう。'),
+  card('解除したら2桁を伝える',flow(tile('UNLOCKED'),tile('37',true)),'操作役に表示された番号を、'+partner+'が入力します。最後の問題も同じです。')
+ ]
+ if(id===7)return [
+  card('操作役が2桁を読み上げる',stack(tile('37',true),say(match?'B':'A','Three, seven.')),'解除後に出た番号を'+partner+'に伝えます。スタート時の4桁のチームコードとは別です。'),
+  card('聞いた人が番号を入力',flow(tile('37'),tile('受け取る',true)),(t?'聞いた2人はそれぞれの':'聞いた人は自分の')+'画面で、2桁を入力して「受け取る」を押します。'),
+  match?card('全員で次の場面へ',tile('次の場面へ',true),'結果画面で「次の場面へ」を選ぶと、次の共通コードになります。'):card('入力を待ってから次へ',stack(say('B','Ready!'),tile('次のミッションへ',true)),partner+'が入力したら、操作役が「次のミッションへ」を押します。'),
+  card('最後も番号を伝えて終了',tile('SYSTEM SAFE',true),'成功時もミスが3回に達したときも、最後の2桁を共有すると全員の結果がそろいます。')
+ ]
+ if(id===8)return [
+  card('1台で全員の画面を見る',row(...players.map(s=>ball(s))),'ホームで「1人で試す」を選ぶと、端末を切り替えずに全員の手がかりを確認できます。'),
+  card('手がかりを見に行く',tile(t?'A　 B　 C':match?'A　 B':talk?'PLAYER B の画面を見る':'分析画面を見る',true),match?'役割ボタンで情報を確認し、Bの画面で答えます。':t?'A・B・Cのボタンで、見たい人の画面に切り替えます。':'切替ボタンで相手の画面を確認したら、操作役に戻って答えます。'),
+  card('正解したらそのまま次へ',tile(match?'次の場面へ':'次のミッションへ',true),'1人で試すときは解除番号の入力は不要です。')
+ ]
+ if(id===1){
+  const matrix=k=>'<div class="g-matrix">'+[null,0,1,3,2,5,4,3,0].map((x,i)=>'<span class="'+([k===1?1:2,k===1?3:6,k===1?4:8].includes(i)?(k===1?'g-hit':'g-pair2'):i%3===0||i<3?'g-axis':'')+'">'+(x===null?'':shape(x))+'</span>').join('')+'</div>'
+  const center='<div class="g-cross">'+[null,0,null,3,'?',4,null,1,null].map((x,i)=>'<span class="'+(x===null||!h&&[5,7].includes(i)?'':i===5||i===7?'g-pair2':'g-hit')+'">'+(x===null?'':x==='?'?'?':shape(x))+'</span>').join('')+'</div>'
+  const dest=t?'C':'A',result=t?[1,3]:[2,0]
+  return [
+   card('Aが「？」のまわりを見る',center,h?'まず上と左、次に下と右。この2組を使います。':'使うのは「？」のすぐ上とすぐ左の2つです。'),
+   card('AがBに記号を伝える',stack(say('A','Above is a star. On the left is a cloud.'),...(h?[say('A','Below is a moon. On the right is a heart.')]:[])),h?'① 上と左、② 下と右の順に、位置と記号をセットで言おう。':'位置も一緒に言うと、Bが表で探しやすくなります。'),
+   card(h?'Bが「上と左」を表で探す':'Bが同じ組を探す',h?matrix(1):stack(row('上',shape(0),'左',shape(3)),flow(row(shape(0),shape(3)),tile(shape(2),true))),h?'表の上から星、左から雲を探そう。星の列と雲の行が交わる「太陽」が1つ目です。':'「上」が星で「左」が雲の行を探します。この例の右端は太陽です。'),
+   ...(h?[card('次にBが「下と右」を探す',matrix(2),'表の上から月、左からハートを探そう。月の列とハートの行が交わる「星」が2つ目です。')]:[]),
+   card('Bが'+dest+'に記号を伝える',say('B',h?'First, the sun. Then, a star.':'It’s the sun.'),t?'Bの記号は変換前の手がかり。Cに伝えよう。':'表で見つけた記号を'+(h?'順番に':'')+'Aに伝えよう。'),
+   ...(t?[card('Cが記号を変換してAに伝える',stack(flow(shape(2,true),tile(shape(1,true),true)),...(h?[flow(shape(0,true),tile(shape(3,true),true))]:[])),'Bから聞いた記号を左側で探し、矢印の右側の記号をAに伝えます。')]:[]),
+   card('Aが記号を選んで決定',flow(row(...result.slice(0,n).map(x=>tile(shape(x)))),tile('決定',true)),(t?'C':'B')+'から聞いた記号を'+(h?'2つ、聞いた順に':'1つ')+'選んで「決定」を押します。')
+  ]
+ }
+ if(id===2){
+  const bot=x=>robot(x,['blue','gold']),p=t?'C':'A'
+  return [
+   card('Bが8体から1体を探す',row(bot(0),bot(2),bot(6)), '見分けるポイントは、色・目の数・頭のマークの3つです。'),
+   ...(h?[card('Bが信号を伝える',flow(shape(2,true),say('B','The signal is the sun.')),'信号は太陽か月。'+partner+'に、どちらの列を見るか伝えます。'),
+    card('信号の列だけを読む',stack(row(shape(2),'Color',tile('Different',true)),row('Eyes',tile('Same')),row('Head',tile('Same'))),'Same は見本と同じ、Different は見本と違うという意味です。')]:[]),
+   card(p+'が'+(t?'色と目の数':'3つの特徴')+'を伝える',say(p,h?(t?'Different color. Same eyes.':'Different color. Same eyes and head symbol.'):(t?'It’s gold. It has two eyes.':'It’s gold. It has two eyes and a star.')),h?'表を見て、どの特徴が見本と違うかBに伝えよう。':'自分の画面に出ている特徴をBに伝えよう。'),
+   ...(t?[card('Aが頭のマークを伝える',say('A',h?'The head symbol is the same.':'It has a star on its head.'),h?'Aも同じ信号の列で、頭のマークが見本と同じかどうかを確認します。':'頭のマークは星か丸。最後の手がかりをBに伝えよう。')]:[]),
+   card('Bがロボットを選んで決定',h?flow(stack(bot(6),'見本'),tile(bot(7),true)):row(bot(5),tile(bot(7),true),bot(3)),h?'この例では色だけを変えます。目が2つで、頭に星がある金色のロボットを選びます。':'この例では金色・目が2つ・頭に星のロボットを選びます。')
+  ]
+ }
+ if(id===3){
+  const lead=t?'A':'B'
+  const map=face=>'<div class="g-map">'+['','','','★','','','','2','3','','',face?'▶':'●','1','',''].map(x=>'<span class="'+(x==='●'||x==='▶'?'g-hit':x?'g-axis':'')+'">'+x+'</span>').join('')+'</div>'
+  return [
+   card(lead+'が道順を確認する',map(false),'スタートから番号の小さい順に進み、星を目指します。'+turn+'の画面には先の道が見えません。'),
+   ...(h?[card(turn+'が今の向きを伝える',stack(row(tile('▶　RIGHT')),say(turn,'I’m facing right.')),'矢印が向いている方が「前」です。案内する人に向きを伝えます。')]:[]),
+   card(lead+'が1歩ずつ案内する',stack(map(h),say(lead,h?'Go straight.':'Go right.')),h?'この例では右を向いているので、右のマスへは直進です。':'画面の上・下・左・右を使います。この例では、まず右へ1マス進みます。'),
+   card(turn+'が方向を押して進む',h?flow(tile('▶'),tile('LEFT',true),tile('▲')):row(...['UP','DOWN','LEFT','RIGHT'].map(x=>tile(x,x==='RIGHT'))),h?'左折・右折は曲がって1マス進みます。右向きから上のマスへ行くなら LEFT です。':'方向を押すとすぐに1マス動きます。聞き取れなかったら、押す前に確認しよう。'),
+   card('進んだら返事をする',stack(say(turn,'Done!'),say(lead,h?'Turn left.':'Go up.')),h||t?'返事を聞いたら、案内役も「進める」で地図の目印を1つ動かします。':'案内役は返事を聞いてから、次の方向を伝えます。'),
+   ...(t?[card((h?6:4)+'歩目で案内を交代',flow(ball('A'),tile((h?6:4)+'歩目'),ball('B')),'オレンジの枠に着いたら、Bが案内を引き継ぎます。'+(h?'Cは今の向きをBにも伝えよう。':'Cはそのまま操作を続けます。'))]:[]),
+   card('星に着いたら解除',flow(tile((h?11:7)+' 歩'),tile('★',true)),turn+'が正しい道を最後まで進むと、自動でクリアになります。')
+  ]
+ }
+ if(id===4){
+  const q=t?'B':'A'
+  return [
+   card('行動を早い順に並べる',row(...Array.from({length:h?6:4},(_,i)=>tile(i+1))),turn+'が'+(h?6:4)+'つの行動を並べます。手がかりは英文の記録です。'),
+   card('記録を声に出して読む',say(q,'I called Tom before I read a book.'),t?'A・B・Cがそれぞれ自分の記録を読み上げます。':h?'Aの記録は3つ、Bの記録は2つ。お互いに読み上げます。':'Aが3つの記録を1つずつBに読み上げます。'),
+   card('before で先の行動を探す',stack('<span>I called Tom <b>before</b> I read a book.</span>',flow(tile('Call Tom',true),tile('Read a book'))),'本を読む前にトムに電話したので、電話が先です。'),
+   card('after で後の行動を探す',stack('<span>I took a walk <b>after</b> I read a book.</span>',flow(tile('Read a book'),tile('Take a walk',true))),'本を読んだ後に散歩したので、散歩が後です。'),
+   card('共通の行動でつなげる',flow(tile('Call Tom'),tile('Read a book',true),tile('Take a walk')),'両方に出てきた「本を読む」を真ん中に置くと、3つの順番がわかります。'),
+   card(turn+'が早い順にタップ',tile('決定',true),'順番を直すときは「1つ戻す」。'+(h?6:4)+'つ全部を選んだら「決定」を押します。')
+  ]
+ }
+ if(id===5)return [
+  card('Aが英文を1つ読む',say('A','The pool is open every day.'),'Aの画面にある'+(h?6:4)+'文のうち、1つを読み上げます。この例の話題はプールの営業日です。'),
+  card('同じ話題の文を探す',stack(say('B','The pool is closed on Mondays.'),...(t?[say('C','You can swim there seven days a week.')]:[])),(t?'BとCは':'Bは')+'同じ話題の英文を探して読みます。文の並び順は人によって違います。'),
+  card('意味の違いを見つける',stack(say('A','毎日開いている'),say('B','月曜日は休み'),...(t?[say('C','週7日泳げる')]:[])),t?'AとCは言い方が違っても同じ意味。Bだけが違います。AやCだけが違う場合もあります。':'「毎日開いている」と「月曜日は休み」は矛盾しています。言い方だけが違い、意味が同じ文は選びません。'),
+  card(t?'Aが違う人を指定する':'AがBの番号を指定する',flow(tile('文 A'),tile(t?'PLAYER B':'Bの3番',true)),t?'Aは自分の画面でその話題の文を押し、1人だけ違うことを言った人を選びます。':'Bは「That’s number three.」のように番号を伝えます。Aは自分の文を押してから、その番号を選びます。'),
+  card(n+'組そろえたら決定',flow(tile(n+' / '+n+'組'),tile('決定',true)),'Aが'+n+'組を登録して「決定」を押します。選んだ文をもう一度押すと、その組を取り消せます。')
+ ]
+ return [
+  card('Bが質問を読み上げる',say('B','What did Dan have for lunch?'),'質問は1問ずつ表示されます。まず、誰の何を聞かれているか伝えます。'),
+  card((t?'AとC':'A')+'が名前で記録を探す',row(tile('Ren'),tile('Dan',true),tile('Max')),t?'AとCには別々の記録があります。ダンの記録を持つ人が答えます。':'Aの手元には'+(h?5:3)+'人分の記録があります。質問に出てきたダンを探そう。'),
+  card('記録から答えを探す',stack('<b>Dan</b>','I wanted pizza, but I had a sandwich instead.'),'食べたかったのはピザ。実際に食べたのはサンドイッチです。'),
+  card('答えを英語で伝える',say('A','He had a sandwich.'),'質問に合う部分を短い英語にして、Bに伝えよう。'),
+  card('Bが4択から選んで決定',flow(tile('A sandwich.',true),tile('決定')),'聞いた内容に合う選択肢を押します。全部で'+(h?3:2)+'問に正解すると解除できます。')
+ ]
+}
+
+let deckId=-1,deckPage=0,deckTouch=null
+function help(){
+ const live=state==='play'||state==='pass'
+ deckId=match&&['ready','play'].includes(state)?9:state==='play'?(talk?5:1)+stage:state==='pass'&&!solo?7:-1
+ deckPage=0
+ dlg.classList.add('manual')
+ dlg.setAttribute('aria-labelledby','guideTitle')
+ dlg.innerHTML='<div class="g-head"><button class="g-back" onclick="guideOpen(-1)">‹ 一覧</button><b>'+team+'人用　/　'+mode()+'</b><button class="g-close" aria-label="閉じる" onclick="dlg.close()">×</button></div>'+
+ (live?'<div class="g-warn">説明中も残り時間は減ります</div>':'')+'<div id="guideBody" aria-live="polite" aria-atomic="true"></div>'
+ drawGuide()
+ dlg.showModal()
+}
+function guideOpen(id){deckId=id;deckPage=0;drawGuide()}
+function guideMove(by){
+ if(deckId<0)return
+ const len=guidePages(deckId).length
+ const next=deckPage+by
+ if(next>=0&&next<len){deckPage=next;drawGuide(by)}
+}
+function drawGuide(dir=0){
+ const box=$('guideBody')
+ dlg.querySelector('.g-back').hidden=deckId<0
+ if(deckId<0){
+  const group=(title,ids,active)=>'<div class="g-label">'+title+(active?' <span>選択中</span>':'')+'</div><div class="g-items">'+ids.map(i=>'<button onclick="guideOpen('+i+')">'+gIcon(i)+'<span>'+guideTitles[i]+'<small>'+guideSubs[i]+'</small></span></button>').join('')+'</div>'
+  const base=group('基本編',[1,2,3,4],!talk&&!match),chat=group('会話編',[5,6],talk),pm=group('個別ミッション',[9],match)
+  box.innerHTML='<div class="g-index"><h2 id="guideTitle" tabindex="-1">遊び方</h2><button class="g-start" onclick="guideOpen(0)">'+gIcon(0)+' はじめての SYNC <span>準備からクリアまで ›</span></button>'+(match?pm+base+chat:talk?chat+base+pm:base+chat+pm)+'<div class="g-links">'+[7,8].map(i=>'<button onclick="guideOpen('+i+')">'+gIcon(i)+guideTitles[i]+'</button>').join('')+'</div></div>'
+ }else{
+  const cards=guidePages(deckId),c=cards[deckPage],last=deckPage===cards.length-1
+  box.innerHTML='<div class="g-topic">'+gIcon(deckId)+'<b>'+guideTitles[deckId]+'</b><span>'+(deckPage+1)+' / '+cards.length+'</span></div>'+
+  '<div class="g-progress" aria-hidden="true">'+cards.map((_,i)=>'<i class="'+(i<=deckPage?'lit':'')+'"></i>').join('')+'</div>'+
+  '<div class="g-page '+(dir<0?'g-reverse':'')+'"><h2 id="guideTitle" tabindex="-1">'+c.title+'</h2><div class="g-visual">'+c.visual+'</div><p>'+c.detail+'</p></div>'+
+  '<div class="g-nav"><button class="ghost" onclick="guideMove(-1)" '+(!deckPage?'disabled':'')+'>‹ 前へ</button><button class="next" onclick="'+(last?(state==='play'||state==='pass'?'dlg.close()':'guideOpen(-1)'):'guideMove(1)')+'">'+(last?(state==='play'||state==='pass'?'ゲームに戻る':'一覧に戻る'):'次へ ›')+'</button></div>'
+ }
+ dlg.scrollTop=0
+ if(dlg.open)$('guideTitle').focus({preventScroll:true})
+}
+dlg.addEventListener('keydown',e=>{
+ if(!dlg.classList.contains('manual')||deckId<0)return
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();guideMove(e.key==='ArrowRight'?1:-1)}
+})
+dlg.addEventListener('touchstart',e=>{deckTouch=e.touches.length===1&&e.target.closest('.g-page')?e.touches[0]:null},{passive:true})
+dlg.addEventListener('touchend',e=>{
+ if(!deckTouch)return
+ const dx=e.changedTouches[0].clientX-deckTouch.clientX,dy=e.changedTouches[0].clientY-deckTouch.clientY
+ deckTouch=null
+ if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))guideMove(dx<0?1:-1)
+},{passive:true})
+dlg.addEventListener('close',()=>{dlg.classList.remove('manual');dlg.removeAttribute('aria-labelledby');deckTouch=null})
+
+function home(){
+ dlg.close();state='home';miss=0;document.body.classList.remove('danger')
+ frame('<section class="home enter">'+logo+'<p class="subtitle">'+team+'人の英語で、暴走するシステムを止めろ。</p><div class="machine">'+['top:11px;left:11px','top:11px;right:11px','bottom:11px;left:11px','bottom:11px;right:11px'].map(x=>'<i class="screw" style="'+x+'"></i>').join('')+display(300)+'<div class="line"></div><div class="code"><label for="seed"><small>TEAM CODE</small>チームコード</label><div class="row"><input id="seed" class="slot" inputmode="numeric" maxlength="4" autocomplete="off" value="'+code+'" onfocus="this.select()" oninput="digits(this)"><button class="icon" aria-label="コードを変更" onclick="randomCode()">'+icon('refresh')+'</button></div></div><p class="tip">全員で人数・コード・難易度・出題セットをそろえよう。</p><div class="options">'+roster()+levels()+'</div>'+setMenu()+seats()+'</div><button class="solo" onclick="ready(0,true)">'+icon('solo')+'1人で試す</button></section>')
+}
+function digits(e){e.value=e.value.normalize('NFKC').replace(/[^0-9]/g,'')}
+function randomCode(){let n,old=$('seed').value;do{n=String(1000+Math.floor(Math.random()*9000))}while(n===old||match&&old.length===4&&pmIndex(n)===pmIndex(old));$('seed').value=code=n;tone()}
+function ready(p,s=false){
+ if($('seed')){digits($('seed'));if($('seed').value.length!==4){toast('チームコードは数字4桁です');return}code=$('seed').value}
+ player=p;solo=s;state='ready';miss=0;game=createGame(code);tone();if(match)return matchReady()
+ const first=['操作役。記号の位置をBに伝えよう。','照合役。表で調べた記号をCに伝えよう。','変換役。Bの記号を変換してAに伝えよう。']
+ const others=Array.from({length:team},(_,i)=>i).filter(i=>p!==i).map(letter).join('・')
+ let msg=solo?(team===3?'A・B・C のボタンで画面を切り替えよう。<br>最初はAが説明、Bが照合、Cが変換。答えはAの画面で入力します。':'「分析画面を見る」で手がかりを確認。<br>「操作画面に戻る」で答えを選びます。'):'他のメンバーは <b>'+others+'</b> を選択。<br>全員の設定を確認し、合図で一緒にスタート。<br>解除後は、操作役の2桁を'+(team===3?'残りの2人がそれぞれ':'相手が')+'入力します。'
+ if(talk)msg=talkIntro(p)+(solo?'':'<br>'+others+'と設定を合わせて、同時に開始しよう。')
+ frame('<section class="panel enter" style="--t:'+teamColors[player]+'"><div class="meta">CODE '+code+'　/　'+groupText()+'</div><h1 class="accent">'+(solo?'SOLO TEST':'PLAYER '+letter(p))+'</h1><p>'+(solo?team+'人分の画面を切り替えて遊べます。':talk?'最初は '+(p===0?'判定役':'照合役')+' ／ Odd One Out':'最初は'+(team===3?first[p]:player?'分析役。手がかりを伝えよう。':'操作役。相手に状況を伝えよう。'))+'</p><div class="summary">'+msg+'</div><p>制限時間 5分　/　全'+totalStages()+'問　/　ミス3回で終了</p><div class="row"><button class="ghost" onclick="home()">戻る</button><button class="next" onclick="start()">スタート</button></div></section>')
+}
+let hard=true,guideStep=0
+const mode=()=>hard?'HARD':'NORMAL'
+function levels(){
+ return '<div class="levels" role="group" aria-label="難易度"><button aria-pressed="'+!hard+'" onclick="changeLevel(false)">NORMAL</button><button aria-pressed="'+hard+'" onclick="changeLevel(true)">HARD</button></div>'
+}
+function changeLevel(v){
+ hard=v
+ document.querySelector('.levels:not(.count)').outerHTML=levels()
+ tone(v?740:460)
+}
+function makeHard(rand,shuffle){
+ const axes=shuffle([0,1,2,3,4,5]),heads=axes.slice(0,3),sides=axes.slice(3),results=shuffle(axes)
+ let square=Array.from({length:3},(_,y)=>Array.from({length:3},(_,x)=>results[(2*y+x)%6]))
+ let grid=shuffle([0,1,2,3,4,5,0,1,2]),[x,u]=shuffle([0,1,2]),[y,v]=shuffle([0,1,2])
+ grid[1]=heads[x];grid[3]=sides[y];grid[7]=heads[u];grid[5]=sides[v]
+ const keys=[square[y][x],square[v][u]]
+ const bots=shuffle([0,1,2,3,4,5,6,7]),ref=bots[rand(8)],signal=rand(2),masks=shuffle([1,2,4,3,5,6]).slice(0,2)
+ let route
+ do{
+  route=[rand(25)]
+  while(route.length<12){
+   const p=route.at(-1)
+   const q=shuffle([p-5,p+1,p+5,p-1]).find(n=>n>=0&&n<25&&!route.includes(n)&&(Math.abs(p-n)===5||Math.floor(n/5)===Math.floor(p/5)))
+   if(q===undefined)break
+   route.push(q)
+  }
+ }while(route.length<12)
+ const facing=(direction(route[1]-route[0])+(rand(2)?1:3))%4
+ const timeline=shuffle([['Take a walk','took a walk'],['Buy a ticket','bought a ticket'],['Call Tom','called Tom'],['Read a book','read a book'],['Check my email','checked my email'],['Take a photo','took a photo'],['Visit the park','visited the park'],['Buy a gift','bought a gift'],['Meet Lisa','met Lisa'],['Eat lunch','ate lunch'],['Get a coffee','got a coffee'],['Go shopping','went shopping']]).slice(0,6)
+ const entries=timeline.map(x=>x[1])
+ let links=Array.from({length:5},(_,i)=>{
+   let a=entries[i],b=entries[i+1]
+   return ['I '+a+' before I '+b+'.','After I '+a+', I '+b+'.','I '+b+' after I '+a+'.','Before I '+b+', I '+a+'.'][rand(4)]
+ })
+ const clues=[shuffle([links[1],links[3]]),shuffle([links[0],links[2],links[4]])]
+ let sequence=shuffle([0,1,2,3,4,5]);if(sequence.join('')==='012345')sequence.reverse()
+ return {heads,sides,square,grid,keys,bots,ref,signal,masks,target:ref^masks[signal],route,facing,timeline,clues,sequence}
+}
+const shifts=[-5,1,5,-1],direction=n=>shifts.indexOf(n)
+function heading(g,i){return i?direction(g.route[i]-g.route[i-1]):g.facing}
+const hardPhrases=[
+ [[['The symbol above it is a ___.','上の記号は〇〇だよ。'],['On the left, I see a ___.','左には〇〇が見える。'],['What should I press first?','最初は何を押せばいい？']],[['What’s above it? What’s on its left?','上と左には何がある？'],['What’s below it? What’s on its right?','下と右はどう？'],['Press the ___ first, then the ___.','〇〇を押して、次に△△を押して。']]],
+ [[['The signal is ___.','信号は〇〇だよ。'],['Should I keep the same color?','色は同じでいい？'],['What about the shape on its head?','頭の形はどう？']],[['Is the signal a sun or a moon?','信号は太陽？ それとも月？'],['The number of eyes is ___ (the same / different).','目の数は〇〇（同じ／違う）だよ。'],['The ___ should be different.','〇〇は違うものにして。']]],
+ [[['I’m facing ___.','〇〇を向いているよ。'],['Should I turn or go straight?','曲がる？ まっすぐ？'],['I’m at step ___.','今〇歩目だよ。']],[['Which way are you facing?','どちらを向いている？'],['Turn ___ and move one space.','〇〇を向いて1マス進んで。'],['Go straight for ___ spaces.','まっすぐ〇マス進んで。']]],
+ [[['What happened before that?','その前は何をした？'],['My clue says I ___ after I ___.','私の記録では△△の後に〇〇したよ。'],['So ___ comes first, right?','じゃあ〇〇が先だね？']],[['What does your log say?','そちらの記録には何と書いてある？'],['Before I ___, I ___.','〇〇をする前に△△をしたよ。'],['Which one comes last?','最後はどれになる？']]]
+]
+function hardPuzzle(a){
+ const g=game
+ if(stage===0){
+  if(!a)return '<h3>上下の記号で列、左右の記号で行を探そう</h3><p class="instruction">① 上と左　② 下と右<br>交わるマスの記号を順番に伝えよう。</p><div class="matrix"><div>列＝上下<br>行＝左右</div>'+g.heads.map(x=>'<div class="axis">'+shape(x,true)+'</div>').join('')+g.sides.map((y,i)=>'<div class="axis">'+shape(y,true)+'</div>'+g.square[i].map(n=>'<div>'+shape(n,true)+'</div>').join('')).join('')+'</div>'
+  return '<h3>「？」のまわりを2組に分けて伝えよう</h3><p class="instruction">① 上と左　② 下と右</p><div class="grid signs">'+g.grid.map((x,i)=>'<div class="tile '+(i===4?'on glyph':'')+'">'+(i===4?'?':shape(x,true))+'</div>').join('')+'</div><div class="keyline">'+[0,1].map(i=>'<span>'+(i+1)+' '+(order[i]===undefined?'＿':shape(order[i]))+'</span>').join('')+'<button class="ghost" onclick="undo()" '+(!order.length?'disabled':'')+'>1つ戻す</button></div><div class="choice lockkeys">'+[0,1,2,3,4,5].map(x=>'<button class="key" onclick="addMark('+x+')" '+(order.length>=2?'disabled':'')+'>'+shape(x)+'</button>').join('')+'</div>'+confirmBtn()
+ }
+ if(stage===1){
+  if(!a)return '<h3>信号を聞いて、見本との違いを伝えよう</h3><div class="comparison"><div>特徴</div>'+[2,1].map(x=>'<div>'+shape(x,true)+'</div>').join('')+['Color','Eyes','Head shape'].map((name,i)=>'<div>'+name+'</div>'+g.masks.map(mask=>'<div class="'+(mask&(1<<i)?'diff':'same')+'">'+(mask&(1<<i)?'Different':'Same')+'</div>').join('')).join('')+'</div><p class="helptext">Same ＝ 同じ　 /　 Different ＝ 違う<br>色・目の数・頭のマークの3つを確認しよう。</p>'
+  return '<h3>信号を伝えて、見本と比べて選ぼう</h3><div class="sample"><div>信号'+shape(g.signal?1:2,true)+'</div><div>見本'+robot(g.ref)+'</div></div><div class="grid botlist">'+g.bots.map(n=>'<button class="key botkey '+(pick===n?'selected':'')+'" onclick="selectPick('+n+')">'+robot(n)+'</button>').join('')+'</div>'+confirmBtn()
+ }
+ if(stage===2){
+  const pos=a?idx:guideStep,face=heading(g,idx)
+  return '<h3>'+(a?'矢印の向きを伝え、指示どおりに進もう':'最初の向きを聞き、進行方向を基準に案内しよう')+'</h3><div class="map hardmap">'+Array.from({length:25},(_,i)=>{
+   const j=g.route.indexOf(i),active=j>=0&&(!a||j<=idx)
+   return '<div class="cell '+(active?(j===pos?'here':'route'):'')+'">'+(!active?'':a?(j===idx?['▲','▶','▼','◀'][face]:'·'):j===0?'●':j===11?'★':j)+'</div>'
+  }).join('')+'</div>'+(a?'<div class="instruction">'+idx+' / 11 歩　向き '+['UP','RIGHT','DOWN','LEFT'][face]+'<br>左右は曲がって1マス、直進はそのまま1マス。</div><div class="keyline turns">'+['左折','直進','右折'].map((v,i)=>'<button class="key" onclick="move('+(shifts[(face+i+3)%4])+')">'+['LEFT','STRAIGHT','RIGHT'][i]+'<small>'+v+'</small></button>').join('')+'</div>':'<p class="helptext">丸から番号順に星まで。左右は曲がって1マス。<br>緑のマスは手動で動かす目印です。</p><div class="keyline"><button class="ghost" onclick="markStep(-1)" '+(!guideStep?'disabled':'')+'>戻す</button><b>'+guideStep+' / 11 歩</b><button class="ghost" onclick="markStep(1)" '+(guideStep===11?'disabled':'')+'>進める</button></div>')
+ }
+ const log='<div class="logs">'+g.clues[+!a].map(s=>'<div class="clue">'+s+'</div>').join('')+'</div>'
+ if(!a)return '<h3>3つの記録を読み、相手の2つとつなげよう</h3>'+log+'<p class="helptext">全部で6つの行動。記録の表示順はバラバラです。</p>'
+ return '<h3>2人の記録を合わせて、早い順に選ぼう</h3>'+log+'<div class="history">'+g.sequence.map(n=>'<button class="key '+(order.includes(n)?'filled':'')+'" onclick="addWord('+n+')" '+(order.includes(n)?'disabled':'')+'><i>'+(order.includes(n)?order.indexOf(n)+1:'')+'</i>'+g.timeline[n][0]+'</button>').join('')+'</div><div class="row"><button class="ghost" onclick="undo()" '+(!order.length?'disabled':'')+'>1つ戻す</button>'+confirmBtn()+'</div>'
+}
+function markStep(n){guideStep=Math.min(11,Math.max(0,guideStep+n));$('board').innerHTML=puzzle(false)}
+function addMark(x){if(order.length<2)order.push(x);tone(550+order.length*115);repaint()}
+
+function createGame(c){
+ let seed=Number(c)+23579+(hard?12037:0)+(team===3?36401:0)+(talk?50003:0)
+ function rand(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)}
+ function shuffle(ar){let a=ar.slice();for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+ if(match){seed+=95833;for(let n=0;n<5;n++)rand(100);return makeMatch(c,rand,shuffle)}
+ let shapes=shuffle([0,1,2,3,4,5]),out=shuffle([0,1,2,3]),rows=shuffle(out.map((n,i)=>[shapes[i%2],shapes[2+(i>>1)],n])),correct=rand(4)
+ let grid=shuffle([0,1,2,3,4,5,2,3,4]);grid[1]=rows[correct][0];grid[3]=rows[correct][1]
+ const bots=shuffle([0,1,2,3,4,5,6,7]),target=rand(8),color=shuffle([['blue','gold'],['green','pink'],['purple','orange']])[0]
+ let route
+ do{route=[rand(25)];while(route.length<8){let x=route.at(-1),a=shuffle([x+1,x-1,x+5,x-5]).filter(n=>n>=0&&n<25&&!route.includes(n)&&(Math.abs(n-x)===5||Math.floor(x/5)===Math.floor(n/5)));if(!a.length)break;route.push(a[0])}}while(route.length!==8)
+ let timeline=shuffle([['Take a walk','took a walk'],['Have breakfast','had breakfast'],['Call Tom','called Tom'],['Read a book','read a book'],['Check my email','checked my email'],['Take a shower','took a shower'],['Feed the cat','fed the cat'],['Play a game','played a game']]).slice(0,4)
+ let clues=shuffle([0,1,2].map(i=>rand(2)?'I '+timeline[i][1]+' before I '+timeline[i+1][1]+'.':'I '+timeline[i+1][1]+' after I '+timeline[i][1]+'.'))
+ let sequence=shuffle([0,1,2,3]);if(sequence.join('')==='0123')sequence.reverse()
+ let offset=rand(9),ones=rand(10);const base={grid,rows,answer:rows[correct][2],bots,target,color,route,timeline,clues,sequence,pins:shuffle([0,1,2,3]).map(i=>shuffle([0,1,2,3].map(m=>10*((offset+m+2*i)%9+1)+(ones+m+3*i)%10)))};const g=hard?{...base,...makeHard(rand,shuffle)}:base;if(talk)return talkGame(g,rand,shuffle);return team===3?trioGame(g,shuffle):g
+}
+
+const phrases=[
+[[['What do you need to know?','何を教えたらいい？'],['There’s a ___ above it.','その上に〇〇があるよ。'],['Which symbol should I choose?','どの記号を選べばいい？']],[['What’s above the question mark?','「？」の上には何がある？'],['What’s to its left?','その左には何がある？'],['Choose the ___.','〇〇を選んで。']]],
+[[['What color is the robot?','ロボットは何色？'],['How many eyes does it have?','目はいくつある？'],['What’s on its head?','頭には何がついている？']],[['It’s ___.','〇〇色だよ。'],['It has ___ eye(s).','目が〇個あるよ。'],['There’s a ___ on its head.','頭に〇〇があるよ。']]],
+[[['Which way should I go?','どちらに進めばいい？'],['How many spaces?','何マス？'],['What comes next?','次はどうする？']],[['Start at the circle.','丸からスタートして。'],['Move ___ one space.','〇〇に1マス進んで。'],['Go ___, then ___.','〇〇に進んでから△△に進んで。']]],
+[[['What did you do first?','最初に何をした？'],['What did you do after that?','その後に何をした？'],['Could you say that again?','もう一度言ってくれる？']],[['I ___ first.','最初に〇〇したよ。'],['I ___ after that.','その後、〇〇したよ。'],['I ___ before I ___.','△△する前に〇〇したよ。']]]
+]
+const shapes=['Star','Moon','Sun','Cloud','Heart','Bolt']
+function shape(n,label=false){
+ const paths=['M20 2 25 14 38 15 28 24 31 37 20 30 9 37 12 24 2 15 15 14Z','M30 32A17 17 0 1 1 20 3A16 16 0 0 0 34 28Z','M20 1L24 8 33 7 32 16 39 20 32 24 33 33 24 32 20 39 16 32 7 33 8 24 1 20 8 16 7 7 16 8Z M28 20A8 8 0 1 0 12 20A8 8 0 1 0 28 20','M10 32C-1 32-1 16 9 15C13 1 30 4 31 17C41 17 42 32 30 32Z','M20 36C13 30 1 22 2 13C2 4 14 0 20 10C26 0 38 4 38 13C39 22 27 30 20 36Z','M21 2H34L23 15H34L10 39 16 23H6Z']
+ return '<span class="shape"><svg viewBox="0 0 40 40" role="img" aria-label="'+shapes[n]+'"><path fill-rule="evenodd" d="'+paths[n]+'" fill="'+['#ffd46e','#c0acff','#ff9056','#99deff','#ff88a7','#64f1ca'][n]+'"/></svg>'+(label?'<em>'+shapes[n]+'</em>':'')+'</span>'
+}
+function robot(n,palette=game.color){
+ const col=palette[n&1],ink={blue:'#56acff',gold:'#ffd25e',pink:'#ff98bf',green:'#5fe3a8',purple:'#bb8aff',orange:'#ff863e'}[col]
+ return '<svg class="bot" viewBox="0 0 108 92" role="img" aria-label="'+col+' robot, '+(n&2?'two eyes':'one eye')+', '+(n&4?'star':'circle')+'"><path stroke="#abbdc8" stroke-width="5" d="M54 16V35"/><g fill="'+ink+'">'+(n&4?'<path d="M54 0 58 7 66 9 60 15 61 23 54 19 47 23 48 15 42 9 50 7Z"/>':'<circle cx="54" cy="12" r="10"/>')+'<rect x="3" y="44" width="102" height="26" rx="6"/><rect x="13" y="29" width="82" height="58" rx="17" stroke="#151f29" stroke-width="4"/></g><rect x="22" y="39" width="64" height="34" rx="12" fill="#0c1924"/><g fill="#e9ffff">'+(n&2?'<circle cx="40" cy="56" r="8"/><circle cx="68" cy="56" r="8"/>':'<circle cx="54" cy="56" r="11"/>')+'</g><path stroke="#243840" stroke-width="3" d="M47 79H61"/></svg>'
+}
+function trioGame(g,shuffle){
+ const marks=Array.from({length:hard?6:4},(_,i)=>i)
+ do{g.convert=shuffle(marks)}while(g.convert.some((x,i)=>x===i))
+ if(hard)g.keys=g.keys.map(x=>g.convert[x])
+ else g.answer=g.convert[g.answer]
+ const logs=shuffle(g.clues.flat())
+ g.records=hard?[[logs[0]],[logs[1],logs[2]],[logs[3],logs[4]]]:logs.map(x=>[x])
+ if(hard){
+  g.masks=shuffle([1,2,3,4,5,6,7,0]).slice(0,2)
+  g.target=g.ref^g.masks[g.signal]
+ }
+ return g
+}
+const jobNames=[['操作','照合','変換'],['操作','色・目','頭の印'],['操作','前半の案内','後半の案内'],['操作','記録','記録']]
+function soloTabs(){
+ return '<div class="triotabs" role="group" aria-label="画面を切り替える">'+[0,1,2].map(i=>'<button aria-pressed="'+(i===view)+'" onclick="look('+i+')"><b>'+letter(i)+'</b>'+namesOfJobs()[(i-stage+3)%3]+'</button>').join('')+'</div>'
+}
+function look(i){view=i;render()}
+function trioTalk(r,f){
+ if(stage===0){
+  if(r===0)return [f[0],f[1],hard?['C, which one comes first?','C、どちらが先？']:['C, which symbol should I press?','C、どの記号を押せばいい？']]
+  if(r===1)return [f[0],f[1],[hard?'C, I got ___ and ___, in that order.':'C, I got ___.',hard?'C、〇〇、△△の順だよ。':'C、〇〇だよ。']]
+  return [['B, what did you get?','B、何が出た？'],['A, press the ___.','A、〇〇を押して。'],hard?['Then press the ___.','次に△△を押して。']:['Which one did you press?','どれを押した？']]
+ }
+ if(stage===1){
+  if(!r)return f
+  if(hard)return [f[0],r===1?['The color is ___.','色は〇〇だよ。']:['Look at the shape on its head.','頭のマークを見て。'],r===1?f[1]:['The shape is ___ (the same / different).','マークは〇〇（同じ／違う）だよ。']]
+  return r===1?[f[0],f[1],['A, what’s on its head?','A、頭には何がある？']]:[['Look at the mark on its head.','頭のマークを見て。'],f[2],['B, did you find it?','B、見つけた？']]
+ }
+ if(stage===2&&r)return [hard?f[0]:f[1],hard?f[1]:f[2],r===1?['B, take over from here.','B、ここから交代して。']:['C, which step are you on?','C、今何歩目？']]
+ if(stage===3)return [['What does your log say?','そっちの記録は何て書いてある？'],['I ___ before I ___.','△△する前に〇〇したよ。'],['So what came next?','それで、次は何？']]
+ return f
+}
+function splitMap(r){
+ const mid=hard?6:4,last=game.route.length-1,from=r===1?0:mid,to=r===1?mid:last
+ const pos=marker[r]
+ return '<h3>'+(r===1?'丸から'+mid+'歩目まで案内し、Bに交代しよう':mid+'歩目から星まで案内しよう')+'</h3><div class="map hardmap partial">'+Array.from({length:25},(_,i)=>{
+ const j=game.route.indexOf(i);if(j<from||j>to)return '<div class="cell"></div>'
+ return '<div class="cell '+(j===pos?'here':'route')+(j===mid?' endpt':'')+'">'+(j===0?'●':j===last?'★':j)+'</div>'
+ }).join('')+'</div><p class="helptext">'+(hard?'Cの向きを聞いて、左折・直進・右折で案内。':'上下左右でCを案内。')+'<br><span class="moveHint">オレンジの枠で案内を交代。</span> 目印は手動。</p><div class="keyline"><button class="ghost" onclick="stepMarker(-1)" '+(pos===from?'disabled':'')+'>戻す</button><b>'+pos+' / '+last+' 歩</b><button class="ghost" onclick="stepMarker(1)" '+(pos===to?'disabled':'')+'>進める</button></div>'
+}
+function stepMarker(n){
+ const r=job(),mid=hard?6:4
+ marker[r]=Math.max(r===1?0:mid,Math.min(r===1?mid:game.route.length-1,marker[r]+n))
+ $('board').innerHTML=splitMap(r)
+}
+function trioPuzzle(){
+ const g=game,r=job()
+ if(stage===0){
+  if(!r)return pairPuzzle(true).replace(/<h3>.*?<\/h3>/,'<h3>Bに位置を伝え、Cから聞いた記号を'+(hard?'順に':'')+'選ぼう</h3>')
+  if(r===1)return pairPuzzle(false).replace('「？」の上と左を聞き、答えを伝えよう','Aに「？」の上と左を聞き、中間記号をCに伝えよう').replace('答え / Pick','中間記号').replace('上下の記号で列、左右の記号で行を探そう','Aに位置を聞き、上下で列、左右で行を探そう').replace('交わるマスの記号を順番に伝えよう。','交わるマスの記号を順番にCに伝えよう。')
+  return '<h3>Bから聞いた記号を変換し、Aに伝えよう</h3><p class="instruction">各組の左がBの記号、右がAの答え。'+(hard?'順番はそのまま。':'')+'</p><div class="relay">'+g.convert.map((n,i)=>'<div>'+shape(i,true)+'<i>→</i>'+shape(n,true)+'</div>').join('')+'</div>'
+ }
+ if(stage===1){
+  if(!r)return pairPuzzle(true).replace(/<h3>.*?<\/h3>/,'<h3>'+(hard?'信号を2人に伝え、見本と比べよう':'Cに色と目の数、Aに頭のマークを聞こう')+'</h3>')
+  const features=r===1?['Color','Eyes']:['Head symbol']
+  if(!hard){
+   let attr=[g.color[g.target&1],g.target&2?'Two eyes':'One eye',g.target&4?'Star':'Circle']
+   return '<h3>Bに'+(r===1?'色と目の数':'頭のマーク')+'を伝えよう</h3><div class="signals">'+features.map((name,i)=>'<div><span>'+name+'</span><b>'+attr[r===1?i:2]+'</b></div>').join('')+'</div>'
+  }
+  return '<h3>Bに信号を聞き、'+(r===1?'色と目の数':'頭のマーク')+'を伝えよう</h3><div class="comparison"><div>特徴</div>'+[2,1].map(n=>'<div>'+shape(n,true)+'</div>').join('')+features.map((name,i)=>'<div>'+name+'</div>'+g.masks.map(mask=>mask&(1<<(r===1?i:2))?'<div class="diff">Different</div>':'<div class="same">Same</div>').join('')).join('')+'</div><p class="helptext">見本と同じなら Same、違うなら Different。</p>'
+ }
+ if(stage===2){
+  if(r)return splitMap(r)
+  const turn=hard?6:4
+  return pairPuzzle(true).replace(/<h3>.*?<\/h3>/,'<h3>'+(idx<turn?'Aの案内で'+turn+'歩目まで進もう':'ここからはBの案内で進もう')+(hard?'。今の向きを伝えよう':'')+'</h3>')
+ }
+ const log='<div class="logs">'+g.records[r].map(s=>'<div class="clue">'+s+'</div>').join('')+'</div>'
+ if(r)return '<h3>自分の記録を読み、Aに順番を伝えよう</h3>'+log+'<p class="helptext">3人で'+g.timeline.length+'つの行動を早い順に並べます。</p>'
+ let board=pairPuzzle(true)
+ if(hard)board=board.replace(/<div class="logs">.*?<div class="history">/,'<div class="history">')
+ return board.replace(/<h3>.*?<\/h3>/,'<h3>3人の記録を合わせて、早い順に選ぼう</h3>'+log)
+}
+function puzzle(a){if(talk)return talkBoard(a);return team===3?trioPuzzle():pairPuzzle(a)}
+
+function pairPuzzle(a){
+ if(hard)return hardPuzzle(a)
+ let g=game
+ if(stage===0){
+ if(!a)return '<h3>「？」の上と左を聞き、答えを伝えよう</h3><div class="table"><div class="tr th"><span>上 / Above</span><span>左 / Left</span><span>答え / Pick</span></div>'+g.rows.map(r=>'<div class="tr">'+r.map(n=>shape(n,true)).join('')+'</div>').join('')+'</div>'
+ return '<h3>「？」のまわりを説明し、入る記号を選ぼう</h3><div class="grid">'+g.grid.map((x,i)=>'<div class="tile '+(i===4?'on glyph':'')+'">'+(i===4?'?':shape(x,true))+'</div>').join('')+'</div><div class="choice">'+[0,1,2,3].map(n=>'<button class="key '+(pick===n?'selected':'')+'" onclick="selectPick('+n+')">'+shape(n)+'</button>').join('')+'</div>'+confirmBtn()
+ }
+ if(stage===1){
+ if(!a)return '<h3>探しているロボットの特徴を伝えよう</h3><div style="width:210px;max-width:80%">'+robot(g.target).replace('class="bot"','style="width:100%;height:auto"')+'</div><p>'+g.color[g.target&1].toUpperCase()+'　/　'+(g.target&2?'Two eyes':'One eye')+'　/　'+(g.target&4?'Star':'Circle')+'</p>'
+ return '<h3>3つの特徴を聞いて、ロボットを特定しよう</h3><div class="grid" style="grid-template-columns:repeat(4,1fr);width:min(100%,510px)">'+g.bots.map(n=>'<button class="key botkey '+(pick===n?'selected':'')+'" onclick="selectPick('+n+')">'+robot(n)+'</button>').join('')+'</div><p class="helptext">色・目の数・頭のマークを確認</p>'+confirmBtn()
+ }
+ if(stage===2){
+ const r=g.route
+ return '<h3>'+(a?'指示を聞いて、丸をゴールまで動かそう':'丸から星まで、番号順に1マスずつ案内しよう')+'</h3><div class="map">'+Array.from({length:25},(_,i)=>{
+ let j=r.indexOf(i),active=a?j>=0&&j<=idx:j>=0
+ return '<div class="cell '+(active?(j===(a?idx:0)?'here':'route'):'')+'">'+(!active?'':j===(a?idx:0)?'●':j===7?'★':a?'·':j)+'</div>'}).join('')+'</div>'+(a?'<div class="pad"><span></span><button class="key" onclick="move(-5)">UP</button><span></span><button class="key" onclick="move(-1)">LEFT</button><button class="key" onclick="move(5)">DOWN</button><button class="key" onclick="move(1)">RIGHT</button></div><span class="helptext">'+idx+' / 7 歩　方向を押すとすぐに動きます</span>':'<p>Up・Down・Left・Right<br><span class="helptext">1マス進むたびに相手の返事を聞こう。</span></p>')
+ }
+ if(!a)return '<h3>3つの記録を読んで、前後関係を伝えよう</h3>'+g.clues.map(s=>'<div class="clue">'+s+'</div>').join('')
+ return '<h3>4つの行動を、早い順にタップしよう</h3><div class="wordline">'+[0,1,2,3].map(i=>'<span>'+(order[i]===undefined?i+1:g.timeline[order[i]][0])+'</span>').join('')+'</div><div class="words">'+g.sequence.map(n=>'<button class="key" onclick="addWord('+n+')" '+(order.includes(n)?'disabled':'')+'>'+g.timeline[n][0]+'</button>').join('')+'</div><div class="row"><button class="ghost" onclick="undo()">1つ戻す</button>'+confirmBtn()+'</div>'
+}
+function confirmBtn(){return '<button class="next" onclick="check()" '+((stage===3?order.length<game.timeline.length:hard&&stage===0?order.length<2:pick===-1)?'disabled':'')+'>決定</button>'}
+function operator(){return match?seat()===1:team===3?job()===0:solo?!peek:player===stage%2}
+function render(){
+ if(match)return renderMatch()
+ let a=operator(),f=(hard?hardPhrases:phrases)[stage][+!a]
+ let support=solo?'<button class="next wide" onclick="peek=!peek;render()">'+(a?'分析画面を見る':'操作画面に戻る')+'</button>':a?'<p>解除したら、表示される2桁の番号を相手に伝えよう。</p>':'<p>相手が解除したら、聞いた2桁の番号を入力。</p><form class="entry" onsubmit="event.preventDefault();receive()"><input id="pin" aria-label="解除番号" class="slot" inputmode="numeric" maxlength="2" oninput="digits(this)" placeholder="00" autocomplete="off"><button class="next">受け取る</button></form>'
+ let tag=a?'操作役 / OPERATOR':'分析役 / ANALYST'
+ if(team===3){
+  const r=job()
+  f=trioTalk(r,f)
+  tag='PLAYER '+letter(seat())+'　'+jobNames[stage][r]
+  if(solo)support=soloTabs()
+  else if(a)support='<p>解除したら、同じ番号を'+who(1)+'と'+who(2)+'に伝えよう。</p>'
+  else support=support.replace('相手が解除したら、聞いた2桁の番号を入力。','操作役の'+who(0)+'が解除したら、聞いた2桁を入力。')
+ }
+ if(talk){
+  f=talkPhrases(a)
+  tag='PLAYER '+letter(gameSeat())+'　'+namesOfJobs()[a?0:1]
+  if(solo&&team===2)support='<button class="next wide" onclick="peek=!peek;render()">PLAYER '+letter(1-gameSeat())+' の画面を見る</button>'
+ }
+ frame('<section class="game '+(talk?'talkgame ':'')+(team===3?'trioGame':'')+'" style="--t:'+(team===3?teamColors[seat()]:a?'#60ebca':'#ffab6b')+'"><div class="bar"><div><div class="track">'+stageNames().map((s,i)=>'<i class="'+(stage===i?'now':i<stage?'past':'')+'"></i>').join('')+'</div><h2>0'+(stage+1)+'　'+stageNames()[stage]+'</h2></div><div class="tag trioTag">'+tag+'</div>'+display(time())+'</div><div class="zone"><div class="board '+(hard?'hardboard':'')+'" id="board">'+puzzle(a)+'</div><aside class="side">'+support+'<div class="split"><b>会話例</b><span>タップで訳を見る</span></div>'+f.map(x=>'<button class="phrase" onclick="let s=this.lastElementChild;s.hidden=!s.hidden">'+x[0]+'<small hidden>'+x[1]+'</small></button>').join('')+'</aside></div></section>')
+}
+function repaint(){$('board').innerHTML=puzzle(true)}
+function selectPick(n){pick=n;tone(590,.08);repaint()}
+function addWord(n){if(!order.includes(n))order.push(n);tone(450+order.length*90);repaint()}
+function undo(){order.pop();repaint()}
+function start(){end=Date.now()+300000;miss=0;stage=0;prev=-1;tone(410);tone(790,.2,.12);begin()}
+function begin(){if(match){state="play";pmReset();return renderMatch()}marked=[];focusReport=-1;queryNo=0;blocked=[];filesSeen=[[],[],[]];view=stage%team;marker=[0,0,hard?6:4];guideStep=0;idx=0;order=[];peek=false;pick=-1;state='play';render()}
+function move(n){if(!canPlay())return
+ if(game.route[idx]+n!==game.route[idx+1])return wrong()
+ idx++;tone(420+idx*55);if(idx===game.route.length-1)solved();else repaint()}
+function canPlay(){if(state!=='play'||!operator())return false;if(!time()){finish(false);return false}return true}
+function check(){if(!canPlay())return
+ const correct=stage===3?order.length===game.timeline.length&&order.every((v,i)=>v===i):stage===0&&hard?order.join(',')===game.keys.join(','):pick===(stage===0?game.answer:game.target)
+ if(correct)solved();else wrong()}
+function wrong(){miss++;tone(135,.4,0,'sawtooth');pick=-1;order=[]
+ if(miss>=3)return finish(false)
+ if(match)return
+ repaint();document.querySelectorAll('.leds i')[3-miss].classList.add('off');toast('ミス！　残りライフ '+(3-miss))}
+function sendPin(){return String(game.pins[stage][miss])}
+function receive(){
+ if(state!=='play'||operator())return
+ const pin=$('pin').value,v=game.pins[stage].indexOf(Number(pin))
+ if(pin.length!==2||!Number.isInteger(v)||v<miss||v>3){toast('番号が違います。全員の設定と問題番号を確認しよう。');$('pin').select();return}
+ miss=v;if(miss===3)return finish(false)
+ tone(810);advance()
+}
+function solved(){tone(640);tone(900,.25,.13);tone(1100,.28,.27)
+ if(lastStage())return finish(true)
+ state='pass';frame('<section class="panel enter success"><small>LOCK 0'+(stage+1)+' / 0'+totalStages()+'</small><h1 class="accent">UNLOCKED</h1>'+(solo?'<p>次のロックに進みます。</p>':'<p>'+(team===3?who(1)+'と'+who(2)+'の両方に同じ番号を伝えよう。':'相手にこの2桁を伝えよう。')+'</p><div class="passcode">'+sendPin()+'</div><p>'+(team===3?'2人が入力したら次へ。次の操作役は'+who(1)+'です。':'相手が入力したら、あなたは分析役に交代。')+'</p>')+'<button class="next wide" onclick="advance()">次のミッションへ</button><div style="margin-top:18px">'+display(time())+'</div></section>')}
+function advance(){if(lastStage())return finish(true);stage++;begin()}
+function finish(ok){
+ dlg.close();const tell=!solo&&operator()&&(ok||miss>=3);remain=time();state='finish';win=ok;document.body.classList.remove('danger');clearTimeout(timeoutId);$('toast').textContent=''
+ if(ok){[523,659,784,1047].forEach((f,i)=>tone(f,.4,i*.13))}else{tone(220,.45);tone(130,.65,.3)}
+ if(match)return matchSummary(ok,tell)
+ frame('<section class="panel enter '+(ok?'success':'fail')+'"><div class="meta">SYNC　/　'+code+'　/　'+groupText()+'</div><h1 class="'+(ok?'accent':'error')+'">'+(ok?'SYSTEM SAFE':miss===3?'LOCKED OUT':'TIME UP')+'</h1><p>'+(ok?'全ロック解除！ システムは停止しました。':miss===3?'ミスが3回に達しました。':'時間切れです。')+'</p>'+(tell?'<div class="summary" style="text-align:center;margin:10px 0">最後にこの2桁を'+(team===3?'残りの2人':'相手')+'に伝えよう<div class="passcode">'+sendPin()+'</div></div>':'')+'<p>解除 '+(ok?totalStages():stage)+' / '+totalStages()+'　　ミス '+miss+' 回　　残り '+Math.floor(remain/60)+':'+String(remain%60).padStart(2,'0')+'</p><div class="row"><button class="ghost" onclick="home()">ホーム</button><button class="next" onclick="ready('+(solo?0:(player+1)%team)+','+solo+')">'+(solo?'再挑戦':'役を替えて再挑戦')+'</button></div></section>')
+}
+function tick(){if(!['play','pass'].includes(state))return
+ let s=time();if(!s){if(!solo&&state==='play'&&lastStage()&&!operator()){if(prev!==0){prev=0;$('clock').innerHTML=seg(0);toast('相手が解除済みなら番号を入力できます。')}if(Date.now()-end<15000)return}return finish(false)}
+ if(s===prev)return;prev=s;$('clock').innerHTML=seg(s)
+ document.body.classList.toggle('danger',s<=30);if(s<=10)tone(890,.085)
+}
+setInterval(tick,150)
+function download(){
+ let html='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SYNC ｜ GIG</title>'+document.querySelector('style').outerHTML+'</head><body>'+$('back').outerHTML+'<div id="root"></div><div id="toast" role="status"></div><dialog id="dlg"></dialog>'+document.querySelector('script#game-js').outerHTML+'</body></html>'
+ const d=new DOMParser().parseFromString(html,'text/html')
+ d.querySelectorAll('script[src],script:not([src])').forEach(e=>{if(!e.textContent.includes('function createGame(c)'))e.remove()})
+ d.getElementById('root').innerHTML='';d.getElementById('toast').textContent=''
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+d.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));a.download='GIG-SYNC.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)
+}
+home()
+</script></body></html>
